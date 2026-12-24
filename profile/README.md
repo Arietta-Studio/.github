@@ -10,10 +10,10 @@
 Write to your assistant, send it a voice note, or call it.<br>
 It does the work on your studio's computer and keeps it in your own private GitHub repository.
 
-![Telegram](https://img.shields.io/badge/runs%20from-Telegram-26A5E4?logo=telegram&logoColor=white)
-![Docker](https://img.shields.io/badge/runs%20on-macOS%20%7C%20Windows%20%7C%20Linux-2496ED?logo=docker&logoColor=white)
-![Studio types](https://img.shields.io/badge/studios-content%20%7C%20general%20%7C%20co--worker-8957e5)
-![Sign-ups](https://img.shields.io/badge/sign--ups-opening%20soon-f59e0b)
+![Telegram](https://img.shields.io/badge/runs%20from-Telegram-417CA7?labelColor=141227&logo=telegram&logoColor=white)
+![Docker](https://img.shields.io/badge/runs%20on-macOS%20%7C%20Windows%20%7C%20Linux-417CA7?labelColor=141227&logo=docker&logoColor=white)
+![Studio types](https://img.shields.io/badge/studios-content%20%7C%20general%20%7C%20co--worker-AF95C2?labelColor=141227)
+![Sign-ups](https://img.shields.io/badge/sign--ups-opening%20soon-417CA7?labelColor=141227)
 
 </div>
 
