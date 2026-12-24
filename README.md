@@ -1,5 +1,8 @@
-# Arietta Studio's profile
+<div align="center">
 
-The text on [Arietta Studio's page](https://github.com/Arietta-Studio) is [`profile/README.md`](profile/README.md),
-and its logo, picture and icons are in `profile/assets/`. Edit it there. The readmes of the other repositories show
-the logo from here too, so a new one goes under the same file name.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/logo-dark.webp">
+  <img width="400" alt="Arietta Studio" src="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/logo-light.webp">
+</picture>
+
+</div>
