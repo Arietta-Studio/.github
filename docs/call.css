@@ -96,7 +96,8 @@
 /* the light grows out of the first screen into the call */
 ::view-transition-group(light) { animation-duration: .8s; animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
 
-@media (max-width: 860px) and (min-height: 480px) {
+/* a phone upright, or a narrow window: all in one column */
+@media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 600px) {
   .floor { flex-direction: column-reverse; justify-content: center; gap: 6px; }
   .talk { flex: 0 1 auto; width: 100%; }
   .light { width: min(44vh, 380px); }
@@ -116,6 +117,7 @@
   .share { position: absolute; top: 11px; right: 14px; margin: 0; padding: 5px 12px; font-size: 14px; }
   /* something is shown: the light makes room, and what to ask next is one row that slides */
   .windows { width: 100%; }
+  .windows:has(.deck:not([hidden])) { width: clamp(min(100%, 380px), (100vh - 430px) * 1.6, 100%); }
   .windows:has(.win:not([hidden])), .windows:has(.deck:not([hidden])) { flex-basis: auto; }
   .room:has(.win:not([hidden])) .light { width: clamp(74px, 14vh, 150px); margin-block: 0; }
   .room:has(.win:not([hidden])) .said { min-height: 6em; }
@@ -125,15 +127,16 @@
   /* a question waits: room for it, and nothing else to tap */
   .room:has(#w-ask:not([hidden])) :is(.ideas, .you), .floor:has(#w-ask:not([hidden]), #w-anna:not([hidden])) #w-day li:not(#anna, :first-child) { display: none !important; }
 }
-@media (max-width: 860px) and (min-height: 480px) and (max-height: 720px) {
+@media (max-width: 860px) and (orientation: portrait) and (max-height: 820px), (max-width: 860px) and (min-height: 600px) and (max-height: 820px) {
   .room:has(.win:not([hidden])) .said { min-height: 4.2em; }
+  .room:has(.win:not([hidden])) .it span:not(.now) { display: none; }  /* only the sentence that is being said */
   .room:has(.win:not([hidden])) .you, .floor:has(#w-ask:not([hidden])) #w-day { display: none; }
   .win h2 { padding-block: 10px 6px; }
   .share { top: 7px; }
   .dock { padding: 7px; }
   .dock button { width: 48px; height: 48px; }
 }
-@media (max-width: 860px) and (min-height: 480px) and (max-height: 600px) {
+@media (max-width: 860px) and (orientation: portrait) and (max-height: 650px) {
   .light { width: 25vh; }
   .said { min-height: 5em; }
   .room header img { height: 26px; }
@@ -148,8 +151,28 @@
   .list h2 { font-size: 18px; }
   .share { padding-inline: 10px; font-size: 13px; }
 }
+/* a low window on a computer: everything a little tighter, and a slide no taller than its place */
+@media (min-width: 861px) and (min-height: 600px) and (max-height: 800px) {
+  .room header { padding-block: 12px; }
+  .light { width: 46vh; }
+  .windows:has(.deck:not([hidden])) { flex-basis: min(640px, (100vh - 300px) * 1.7); }
+  .win h2 { padding-block: 11px 8px; }
+  .win { padding-bottom: 14px; }
+  .windows { gap: 10px; }
+  .warm .keys { margin-top: 12px; }
+  #w-day li { padding-block: 3px; }
+  .slide .bars { height: 5.6em; }
+  .turn { position: absolute; top: 0; right: 6px; gap: 2px; margin: 0; }
+  .list label span { padding-block: 9px; }
+  .list label span::before { top: 10px; }
+  .ideas { padding-bottom: 12px; }
+  .ideas button { padding-inline: 16px; font-size: 15px; }
+  .dock { padding: 7px; }
+  .dock button { width: 48px; height: 48px; }
+  .made { padding: 8px 18px 10px; }
+}
 /* a phone on its side: the call's buttons go up beside the state, what it shows stays beside its words */
-@media (max-height: 479px) {
+@media (orientation: landscape) and (max-height: 599px) {
   .room[open] { grid-template-rows: auto minmax(0, 1fr) auto; }
   .room header { padding-block: 10px; }
   .room header img { height: 26px; }
@@ -166,7 +189,7 @@
   .win { padding-bottom: 12px; }
   .warm .keys { margin-top: 10px; }
   #w-day li { padding-block: 3px; }
-  .room:has(.win:not([hidden])) .you, .floor:has(#w-ask:not([hidden])) #w-day, .floor:has(#w-anna:not([hidden])) #w-day li:not(#anna, :first-child) { display: none; }
+  .room:has(.win:not([hidden])) :is(.you, .it span:not(.now)), .floor:has(#w-ask:not([hidden])) #w-day, .floor:has(#w-anna:not([hidden])) #w-day li:not(#anna, :first-child) { display: none; }
   .deck { padding-bottom: 10px; }
   .slide { aspect-ratio: auto; padding: 12px 22px; font-size: 15px; }
   .slide h3 { font-size: 20px; }

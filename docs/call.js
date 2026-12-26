@@ -35,6 +35,8 @@ window.Call = (() => {
   // Says one clip and shows its words; true when it was said to its end
   async function say(key, mine, cue) {
     const clip = book[key], words = clip.text.split(" ").map((word) => Object.assign(document.createElement("span"), { textContent: word, className: "later" }));
+    let sentence = 0, saying = -1;
+    const sentences = clip.text.split(" ").map((word) => (/[.?!]$/.test(word) ? sentence++ : sentence));
     $("it").replaceChildren(...words.flatMap((word) => [word, " "]));
     let since = 0;  // a browser that will not play it: the words come by the clock
     if (key !== "hello" || sound.paused || sound.error) {
@@ -49,7 +51,10 @@ window.Call = (() => {
         if (sound.error) since ||= performance.now();
         const now = since ? (performance.now() - since) / 1000 : sound.currentTime;
         if (clip.from && now >= clip.from && room.dataset.state === "connecting") { state("speaking"); $("ideas").hidden = false; }
-        words.forEach((word, n) => { if (now >= clip.at[n]) word.className = ""; });
+        const said = clip.at.filter((from) => now >= from).length, current = sentences[Math.max(0, said - 1)];
+        words.forEach((word, n) => { if (n < said) word.classList.remove("later"); });
+        if (current !== saying) words.forEach((word, n) => word.classList.toggle("now", sentences[n] === current));  // where there is little room, only these show
+        saying = current;
         if (cue && now >= clip.cue) { cue(); cue = null; }
         const at = Math.floor(now * 20) * 5;
         light?.voice([...clip.move.slice(at, at + 5)].map((letter) => parseInt(letter, 36) / 35));
