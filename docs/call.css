@@ -1,7 +1,8 @@
 /* The example call (#room), the studio's call page in small: the light in the middle, the words under it, and what it shows
    beside it. site.js loads this with call.js once somebody wants to try it. */
 .room {
-  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--white);
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; overflow: hidden; color: var(--white);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);  /* clear of a phone's notch, and of the bar at its bottom */
   background: radial-gradient(70vmax 60vmax at 16% 20%, rgba(65, 124, 167, .22), transparent 70%), radial-gradient(60vmax 60vmax at 92% 70%, rgba(150, 120, 200, .2), transparent 70%), radial-gradient(120% 90% at 50% 38%, var(--deep), var(--navy) 72%);
 }
 .room[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; }
@@ -17,7 +18,7 @@
 
 .floor { display: flex; justify-content: center; align-items: center; padding-inline: clamp(18px, 4vw, 72px); }
 .talk { flex: 1 1 0; display: grid; justify-items: center; }
-.light { width: min(54vh, 560px); aspect-ratio: 1; margin-block: -4% -8%; transition: width .7s var(--rise); }
+.light { width: min(54dvh, 560px); aspect-ratio: 1; margin-block: -4% -8%; transition: width .7s var(--rise); }
 .light canvas { width: 100%; height: 100%; }
 .light.still { background: url("img/sun.webp") center / 62% no-repeat; }
 .calling .light { view-transition-name: light; }
@@ -100,7 +101,7 @@
 @media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 600px) {
   .floor { flex-direction: column-reverse; justify-content: center; gap: 6px; }
   .talk { flex: 0 1 auto; width: 100%; }
-  .light { width: min(44vh, 380px); }
+  .light { width: min(44dvh, 380px); }
   .said { min-height: 7em; }
   .said .it { font-size: 19px; }
   .room header { padding-block: 14px; }
@@ -117,9 +118,9 @@
   .share { position: absolute; top: 11px; right: 14px; margin: 0; padding: 5px 12px; font-size: 14px; }
   /* something is shown: the light makes room, and what to ask next is one row that slides */
   .windows { width: 100%; }
-  .windows:has(.deck:not([hidden])) { width: clamp(min(100%, 380px), (100vh - 430px) * 1.6, 100%); }
+  .windows:has(.deck:not([hidden])) { width: clamp(min(100%, 380px), (100dvh - 430px) * 1.6, 100%); }
   .windows:has(.win:not([hidden])), .windows:has(.deck:not([hidden])) { flex-basis: auto; }
-  .room:has(.win:not([hidden])) .light { width: clamp(74px, 14vh, 150px); margin-block: 0; }
+  .room:has(.win:not([hidden])) .light { width: clamp(74px, 14dvh, 150px); margin-block: 0; }
   .room:has(.win:not([hidden])) .said { min-height: 6em; }
   .room:has(.win:not([hidden])) .ideas { display: flex; flex-wrap: nowrap; justify-content: start; overflow-x: auto; scrollbar-width: none; }
   .room:has(.win:not([hidden])) .ideas button { flex: none; min-height: 46px; }
@@ -128,7 +129,7 @@
   .room:has(#w-ask:not([hidden])) :is(.ideas, .you), .floor:has(#w-ask:not([hidden]), #w-anna:not([hidden])) #w-day li:not(#anna, :first-child) { display: none !important; }
 }
 @media (max-width: 860px) and (orientation: portrait) and (max-height: 820px), (max-width: 860px) and (min-height: 600px) and (max-height: 820px) {
-  .light { width: 36vh; }
+  .light { width: 36dvh; }
   .room:has(.win:not([hidden])) .said { min-height: 4.2em; }
   .room:has(.win:not([hidden])) .it span:not(.now) { display: none; }  /* only the sentence that is being said */
   .room:has(.win:not([hidden])) .you, .floor:has(#w-ask:not([hidden])) #w-day { display: none; }
@@ -138,7 +139,7 @@
   .dock button { width: 48px; height: 48px; }
 }
 @media (max-width: 860px) and (orientation: portrait) and (max-height: 650px) {
-  .light { width: 25vh; }
+  .light { width: 25dvh; }
   .said { min-height: 5em; }
   .room header img { height: 26px; }
   .room .chip { padding: 6px 12px; }
@@ -155,8 +156,8 @@
 /* a low window on a computer: everything a little tighter, and a slide no taller than its place */
 @media (min-width: 861px) and (min-height: 600px) and (max-height: 800px) {
   .room header { padding-block: 12px; }
-  .light { width: 46vh; }
-  .windows:has(.deck:not([hidden])) { flex-basis: min(640px, (100vh - 300px) * 1.7); }
+  .light { width: 46dvh; }
+  .windows:has(.deck:not([hidden])) { flex-basis: min(640px, (100dvh - 300px) * 1.7); }
   .win h2 { padding-block: 11px 8px; }
   .win { padding-bottom: 14px; }
   .windows { gap: 10px; }
@@ -177,12 +178,12 @@
   .room[open] { grid-template-rows: auto minmax(0, 1fr) auto; }
   .room header { padding-block: 10px; }
   .room header img { height: 26px; }
-  .dock { position: absolute; top: 5px; left: 50%; translate: -50% 0; gap: 10px; padding: 4px; }
+  .dock { position: absolute; top: calc(5px + env(safe-area-inset-top)); left: 50%; translate: -50% 0; gap: 10px; padding: 4px; }
   .dock button { width: 44px; height: 44px; }
   .made { display: none; }
   .floor { gap: 24px; padding-inline: 20px; }
-  .light { width: 34vh; }
-  .room:has(.win:not([hidden])) .light { width: 24vh; }
+  .light { width: 34dvh; }
+  .room:has(.win:not([hidden])) .light { width: 24dvh; }
   .said { min-height: 6em; }
   .said .it { margin-top: 2px; font-size: 17px; }
   .windows:has(.win:not([hidden])), .windows:has(.deck:not([hidden])) { flex-basis: 400px; }
