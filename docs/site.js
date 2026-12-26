@@ -1,56 +1,59 @@
-// The call on the first screen: the film of the assistant's presence (img/orb), and under it a talk whose words come as
-// they are said. A round of the film is one talk: you ask, it thinks, it answers. Standing still (the first talk, all
-// its words) when the visitor asks for less motion or data, or the browser does not play a film by itself.
+// The page's small helpers: the light's film on the first screen, the voices to hear, and the example call, whose parts
+// (call.css, light.js, call.js) come only when somebody wants to try it.
 (() => {
   "use strict";
-  const $ = (id) => document.getElementById(id);
-  const film = $("orb"), button = $("pause"), says = $("state").dataset.says.split("|");
-  const talks = [...document.querySelectorAll("#talks li")].map((li) => [...li.children].map((p) => p.textContent));
-  const YOU = [0.4, 2.8], IT = [5.1, 10.2], THINKS = 3.1, SPEAKS = 4.9, RESTS = 10.6;  // seconds of the film
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
+  const $ = (id) => document.getElementById(id), room = $("room");
+  const here = document.currentScript.src;  // the Lithuanian page is a folder deeper: addresses go from this file
+  const file = (name) => new URL(name, here).href;
 
-  let talk = 0, before = 0, seconds = 0, wanted = true, seen = false;
-  const words = (box, text) => box.replaceChildren(...text.split(" ").flatMap((word, n) => {
-    const one = document.createElement("span");
-    one.textContent = word;
-    one.className = "later";
-    return n ? [" ", one] : [one];
-  }));
-  function begin() {
-    words($("you"), talks[talk][0]);
-    words($("it"), talks[talk][1]);
+  // ── The film ──
+  const film = $("film"), still = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+  let seen = false;
+  const roll = () => (seen && !document.hidden && !room.open ? film.play()?.catch(() => {}) : film.pause());  // (not allowed: its picture stays)
+  const watch = () => new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; roll(); }, { threshold: 0.1 }).observe(film);
+  if (!still) {
+    document.addEventListener("visibilitychange", roll);
+    document.readyState === "complete" ? watch() : addEventListener("load", watch, { once: true });  // the page's words first
   }
-  const said = (box, [from, to], now) => [...box.children].forEach((word, n, all) => {
-    word.className = now >= from + (to - from) * n / all.length ? "" : "later";
-  });
-  function show() {
-    const now = film.currentTime;
-    if (now + 1 < before) {  // the film began again: the next talk
-      talk = (talk + 1) % talks.length;
-      seconds += film.duration;
-      begin();
-    }
-    before = now;
-    said($("you"), YOU, now);
-    said($("it"), IT, now);
-    $("state").textContent = says[now < THINKS || now >= RESTS ? 0 : now < SPEAKS ? 1 : 2];
-    const all = Math.floor(seconds + now);
-    $("clock").textContent = `${Math.floor(all / 60)}:${String(all % 60).padStart(2, "0")}`;
-  }
-  const go = () => (wanted && seen && !document.hidden ? film.play() : film.pause());
 
-  film.addEventListener("playing", () => { if (button.hidden) { begin(); show(); button.hidden = false; setInterval(() => film.paused || show(), 80); } }, { once: true });
-  button.addEventListener("click", () => {
-    wanted = !wanted;
-    button.classList.toggle("paused", !wanted);
-    button.setAttribute("aria-label", wanted ? button.dataset.pause : button.dataset.play);
-    go()?.catch?.(() => {});
-  });
-  document.addEventListener("visibilitychange", () => go()?.catch?.(() => {}));
-  const watch = () => new IntersectionObserver(([entry]) => {
-    seen = entry.isIntersecting;
-    go()?.catch?.(() => {});  // (not allowed to play by itself: the still picture and the first talk stay)
-  }, { threshold: 0.2 }).observe(film);
-  // the page's words and pictures first, then the film
-  document.readyState === "complete" ? watch() : addEventListener("load", watch, { once: true });
+  // ── The voices ──
+  const voice = new Audio();
+  let on = null;
+  const quiet = () => { on?.classList.remove("on"); on?.setAttribute("aria-pressed", "false"); on = null; };
+  voice.addEventListener("ended", quiet);
+  for (const button of document.querySelectorAll("[data-voice]")) {
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => {
+      const again = on === button;
+      voice.pause();
+      quiet();
+      if (again) return;
+      on = button;
+      button.classList.add("on");
+      button.setAttribute("aria-pressed", "true");
+      voice.src = file(`voices/${button.dataset.voice}.mp3`);
+      voice.play().catch(() => { if (on === button) quiet(); });
+    });
+  }
+
+  // ── The example call ──
+  let parts = null;
+  const load = (tag, set) => new Promise((done, fail) => document.head.append(Object.assign(document.createElement(tag), set, { onload: done, onerror: fail })));
+  const fetchParts = () => parts ??= Promise.all([load("link", { rel: "stylesheet", href: file("call.css") }), load("script", { src: file("light.js") }), load("script", { src: file("call.js") })])
+    .catch((error) => { parts = null; throw error; });
+  const sound = new Audio();
+  sound.preload = "auto";
+  function call() {
+    voice.pause();
+    quiet();
+    // at once, while the tap still counts: a browser lets no page speak by itself. The clip begins with a soft ring
+    sound.src = file(`${room.dataset.folder}-hello.mp3`);
+    sound.play().catch(() => {});
+    fetchParts().then(() => { film.pause(); window.Call(room, sound, file); }, () => sound.pause());
+  }
+  for (const button of [$("try"), $("tap")]) {
+    button.addEventListener("click", call);
+    for (const near of ["pointerenter", "touchstart", "focus"]) button.addEventListener(near, () => fetchParts().catch(() => {}), { once: true, passive: true });
+  }
+  room.addEventListener("close", roll);
 })();

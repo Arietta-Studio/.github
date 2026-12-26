@@ -1,0 +1,185 @@
+/* The example call (#room), the studio's call page in small: the light in the middle, the words under it, and what it shows
+   beside it. site.js loads this with call.js once somebody wants to try it. */
+.room {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--white);
+  background: radial-gradient(70vmax 60vmax at 16% 20%, rgba(65, 124, 167, .22), transparent 70%), radial-gradient(60vmax 60vmax at 92% 70%, rgba(150, 120, 200, .2), transparent 70%), radial-gradient(120% 90% at 50% 38%, var(--deep), var(--navy) 72%);
+}
+.room[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; }
+.room::backdrop { background: var(--navy); }
+.calling body { overflow: hidden; }
+.room header { display: flex; justify-content: space-between; align-items: center; padding: 20px clamp(18px, 2.4vw, 36px); }
+.room header img { height: 32px; width: auto; }
+.chip { display: flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 22px; background: rgba(36, 34, 70, .7); border: 1px solid var(--edge); font-size: 15px; line-height: 1.4; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
+[data-state="listening"] .chip i { background: var(--blue); }
+[data-state="thinking"] .chip i { background: var(--coral); }
+#clock { color: var(--dim); font-variant-numeric: tabular-nums; }
+
+.floor { display: flex; justify-content: center; align-items: center; padding-inline: clamp(18px, 4vw, 72px); }
+.talk { flex: 1 1 0; display: grid; justify-items: center; }
+.light { width: min(54vh, 560px); aspect-ratio: 1; margin-block: -4% -8%; transition: width .7s var(--rise); }
+.light canvas { width: 100%; height: 100%; }
+.light.still { background: url("img/sun.webp") center / 62% no-repeat; }
+.calling .light { view-transition-name: light; }
+.calling #film { view-transition-name: none; }
+.said { position: relative; min-height: 9.2em; width: min(100%, 36rem); text-align: center; }
+.said .you { min-height: 1.6em; color: var(--dim); }
+.said .it { margin-top: 8px; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.4; text-wrap: balance; }
+.said span { transition: opacity .3s; }
+.said .later { opacity: 0; }
+
+/* what it shows */
+.windows { flex: 0 1 0; display: grid; gap: 14px; align-content: center; transition: flex-basis .7s var(--rise); }
+.windows:has(.win:not([hidden])) { flex-basis: 460px; }
+.windows:has(.deck:not([hidden])) { flex-basis: 640px; }
+.win { position: relative; padding: 0 22px 20px; border-radius: 24px; background: rgba(36, 34, 74, .82); border: 1px solid var(--edge); color: var(--white); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .6); animation: arrive .6s var(--rise); }
+@keyframes arrive { from { opacity: 0; transform: translate(-60px, 20px) scale(.86); } }
+.win h2 { display: flex; align-items: center; gap: 10px; margin-inline: -22px; padding: 15px 22px 12px; font: 600 16px/1.4 Manrope, sans-serif; letter-spacing: 0; color: var(--soft); }
+.win h2::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lilac); }
+.win.warm h2::before { background: var(--coral); }
+#w-day li { padding-block: 7px; }
+#w-day b { display: inline-block; width: 3.9em; font-variant-numeric: tabular-nums; }
+#anna.moved { color: var(--blue); }
+.warm .keys { margin-top: 18px; }
+.warm [data-do="allow"] { background: rgba(120, 214, 170, .2); color: #a9f0cd; }
+.warm [data-do="deny"] { background: rgba(255, 122, 133, .18); color: #ffb3ba; }
+.deck { padding: 0 14px 12px; }
+.deck h2 { margin-inline: -14px; }
+.slide { display: grid; align-content: center; aspect-ratio: 16 / 9.4; padding: 6% 8%; border-radius: 14px; background: linear-gradient(140deg, #f6f4ff, #e4eef7); color: #45425e; font-size: clamp(15px, 1.5vw, 20px); }
+.slide h3 { font-size: clamp(22px, 2.6vw, 36px); color: var(--navy); margin-bottom: .6em; }
+.slide ol { counter-reset: thing; }
+.slide li { position: relative; padding: .22em 0 .22em 2em; }
+.slide li::before { counter-increment: thing; content: counter(thing); position: absolute; left: 0; font-weight: 700; color: #417ca7; }
+.slide ul li::before { content: ""; top: .72em; width: 9px; height: 9px; border-radius: 2px; background: #417ca7; }
+.slide .bars { display: flex; gap: 6%; height: 7.5em; }
+.slide .bars li { flex: 1; display: flex; flex-direction: column; justify-content: end; padding: 0; text-align: center; font-weight: 700; }
+.slide .bars li::before { display: none; }
+.bars i { border-radius: 10px 10px 0 0; background: #c3bbdb; }
+.bars .best i { background: #417ca7; }
+.slide small { margin-top: 8px; }
+.turn { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.turn button { width: 44px; height: 44px; border-radius: 50%; font-size: 26px; line-height: 1; }
+.turn button:hover { background: rgba(199, 178, 219, .16); }
+.list { color: #3a3753; background: #f6f4ff; }
+.list h2 { font: 600 24px/1.3 Sora, Manrope, sans-serif; color: var(--navy); padding-top: 20px; }
+.list h2::before { display: none; }
+.share { width: fit-content; margin-bottom: 10px; padding: 6px 14px; border-radius: 16px; background: #e6e0f2; color: #3f3570; font-size: 15px; font-weight: 700; }
+.list label { display: block; cursor: pointer; }
+.list label span { display: block; position: relative; padding: 12px 0 12px 46px; font-size: 18px; border-top: 1px solid #e2dcee; }
+.list label span::before { left: 8px; }
+
+/* what to say, and the call's buttons */
+.ideas { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 18px 18px; }
+.ideas button { min-height: 48px; padding: 8px 22px; border-radius: 24px; border: 1.5px solid rgba(199, 178, 219, .5); background: rgba(36, 34, 74, .7); font-weight: 600; animation: arrive .5s var(--rise) backwards; transition: background .2s, opacity .3s; }
+.ideas button:nth-child(2) { animation-delay: .08s; } .ideas button:nth-child(3) { animation-delay: .16s; } .ideas button:nth-child(4) { animation-delay: .24s; }
+@media (hover: hover) { .ideas button:hover { background: rgba(199, 178, 219, .24); } }
+.ideas .done { border-color: transparent; color: var(--dim); }
+.dock { display: flex; justify-content: center; gap: 14px; width: fit-content; margin: 0 auto; padding: 10px; border-radius: 40px; background: rgba(36, 34, 70, .7); border: 1px solid var(--edge); }
+.dock button { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(242, 240, 250, .09); }
+.dock svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dock .off, [aria-pressed="false"] .on { display: none; }
+[aria-pressed="false"] .off { display: inline; }
+#sound[aria-pressed="false"] { color: var(--coral); }
+.dock #hangup { background: #e8505f; }
+#hangup svg { fill: #fff; stroke: none; }
+.made { padding: 14px 18px 18px; text-align: center; font-size: 14px; color: var(--dim); }
+
+/* it is over: the note that a call leaves */
+.after { grid-row: 2 / 5; display: grid; justify-items: center; align-content: safe center; gap: 22px; padding: 10px 20px; text-align: center; overflow: auto; }
+.after .msg { width: min(100%, 460px); text-align: left; font-size: 18px; animation: arrive .7s var(--rise); }
+.after li { position: relative; margin-top: 10px; padding-left: 24px; }
+.after li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 9px; border-radius: 2px; background: #417ca7; }
+.after > p { color: var(--soft); }
+.after .act { justify-content: center; margin-top: 8px; }
+.plain { min-height: 58px; padding-inline: 14px; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; }
+
+/* the light grows out of the first screen into the call */
+::view-transition-group(light) { animation-duration: .8s; animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
+
+@media (max-width: 860px) and (min-height: 480px) {
+  .floor { flex-direction: column-reverse; justify-content: center; gap: 6px; }
+  .talk { flex: 0 1 auto; width: 100%; }
+  .light { width: min(44vh, 380px); }
+  .said { min-height: 7em; }
+  .said .it { font-size: 19px; }
+  .room header { padding-block: 14px; }
+  .room header img { height: 28px; }
+  .made { padding: 7px 14px 9px; font-size: 13px; }
+  .ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 14px; }
+  .ideas button { min-height: 52px; padding: 6px 14px; border-radius: 20px; font-size: 15px; line-height: 1.25; }
+  .slide { aspect-ratio: 16 / 10; }
+  .slide .bars { height: 5em; }
+  .turn { position: absolute; top: 2px; right: 6px; gap: 2px; margin: 0; }
+  .list label span { padding-block: 9px; font-size: 17px; }
+  .list label span::before { top: 10px; }
+  .list h2 { font-size: 21px; padding: 14px 22px 8px; }
+  .share { position: absolute; top: 11px; right: 14px; margin: 0; padding: 5px 12px; font-size: 14px; }
+  /* something is shown: the light makes room, and what to ask next is one row that slides */
+  .windows { width: 100%; }
+  .windows:has(.win:not([hidden])), .windows:has(.deck:not([hidden])) { flex-basis: auto; }
+  .room:has(.win:not([hidden])) .light { width: clamp(74px, 14vh, 150px); margin-block: 0; }
+  .room:has(.win:not([hidden])) .said { min-height: 6em; }
+  .room:has(.win:not([hidden])) .ideas { display: flex; flex-wrap: nowrap; justify-content: start; overflow-x: auto; scrollbar-width: none; }
+  .room:has(.win:not([hidden])) .ideas button { flex: none; min-height: 46px; }
+  .ideas .done { order: 1; }
+  /* a question waits: room for it, and nothing else to tap */
+  .room:has(#w-ask:not([hidden])) :is(.ideas, .you), .floor:has(#w-ask:not([hidden]), #w-anna:not([hidden])) #w-day li:not(#anna, :first-child) { display: none !important; }
+}
+@media (max-width: 860px) and (min-height: 480px) and (max-height: 720px) {
+  .room:has(.win:not([hidden])) .said { min-height: 4.2em; }
+  .room:has(.win:not([hidden])) .you, .floor:has(#w-ask:not([hidden])) #w-day { display: none; }
+  .win h2 { padding-block: 10px 6px; }
+  .share { top: 7px; }
+  .dock { padding: 7px; }
+  .dock button { width: 48px; height: 48px; }
+}
+@media (max-width: 860px) and (min-height: 480px) and (max-height: 600px) {
+  .light { width: 25vh; }
+  .said { min-height: 5em; }
+  .room header img { height: 26px; }
+  .room .chip { padding: 6px 12px; }
+  .room:has(.win:not([hidden])) .light { display: none; }
+  .said .it { font-size: 17px; }
+  .slide .bars { height: 3.2em; }
+  .after { gap: 12px; }
+  .after .msg { font-size: 16px; }
+}
+@media (max-width: 350px) {
+  .list h2 { font-size: 18px; }
+  .share { padding-inline: 10px; font-size: 13px; }
+}
+/* a phone on its side: the call's buttons go up beside the state, what it shows stays beside its words */
+@media (max-height: 479px) {
+  .room[open] { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .room header { padding-block: 10px; }
+  .room header img { height: 26px; }
+  .dock { position: absolute; top: 5px; left: 50%; translate: -50% 0; gap: 10px; padding: 4px; }
+  .dock button { width: 44px; height: 44px; }
+  .made { display: none; }
+  .floor { gap: 24px; padding-inline: 20px; }
+  .light { width: 34vh; }
+  .room:has(.win:not([hidden])) .light { width: 24vh; }
+  .said { min-height: 6em; }
+  .said .it { margin-top: 2px; font-size: 17px; }
+  .windows:has(.win:not([hidden])), .windows:has(.deck:not([hidden])) { flex-basis: 400px; }
+  .win h2 { padding-block: 8px 4px; }
+  .win { padding-bottom: 12px; }
+  .warm .keys { margin-top: 10px; }
+  #w-day li { padding-block: 3px; }
+  .room:has(.win:not([hidden])) .you, .floor:has(#w-ask:not([hidden])) #w-day, .floor:has(#w-anna:not([hidden])) #w-day li:not(#anna, :first-child) { display: none; }
+  .deck { padding-bottom: 10px; }
+  .slide { aspect-ratio: auto; padding: 12px 22px; font-size: 15px; }
+  .slide h3 { font-size: 20px; }
+  .slide .bars { height: 4.4em; }
+  .slide small { font-size: 13px; }
+  .turn { position: absolute; top: -4px; right: 6px; gap: 2px; margin: 0; }
+  .list h2 { font-size: 18px; padding-block: 8px 4px; }
+  .list label span { padding-block: 5px; font-size: 16px; }
+  .list label span::before { top: 6px; }
+  .share { position: absolute; top: 5px; right: 14px; margin: 0; padding: 3px 12px; font-size: 13px; }
+  .ideas { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; scrollbar-width: none; padding: 6px 18px 12px; }
+  .ideas button { flex: none; min-height: 44px; padding: 6px 16px; font-size: 15px; line-height: 1.25; }
+  .after { gap: 10px; padding-block: 0 12px; }
+  .after .msg { font-size: 15px; }
+  .after li { margin-top: 4px; }
+}

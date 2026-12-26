@@ -15,7 +15,7 @@
 <meta property="og:title" content="An AI assistant you can call">
 <meta property="og:description" content="Call it or write to it in Telegram. It has its own computer to work on, and nothing goes public without your OK.">
 <meta property="og:url" content="https://arietta.studio/">
-<meta property="og:image" content="https://arietta.studio/og-image.png">
+<meta property="og:image" content="https://arietta.studio/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en">
@@ -27,7 +27,10 @@
 <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="day.css">
+<link rel="stylesheet" href="parts.css">
 <script src="site.js" defer></script>
+<noscript><style>.try, .tap, .hint { display: none !important; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -35,9 +38,10 @@
 <header class="top">
   <a class="logo" href="./"><img src="img/logo.svg" width="147" height="32" alt="Arietta Studio"></a>
   <nav aria-label="On this page">
-    <a href="#does">What it does</a>
+    <a href="#day">A day with it</a>
+    <a href="#voices">Its voice</a>
     <a href="#yours">What stays yours</a>
-    <a href="#start">How to start</a>
+    <a href="#questions">Questions</a>
   </nav>
   <a class="lang" href="lt/" hreflang="lt" lang="lt" aria-label="LT, lietuviškai">LT</a>
   <a class="go small" href="https://t.me/AriettaStudioBot">Open Telegram</a>
@@ -47,108 +51,237 @@
 <section class="hero">
   <div class="words">
     <h1>An AI assistant you can call</h1>
-    <p class="lead">Talk to it live, or send a text or a voice note in Telegram. It has its own computer to work on, so it does the work and comes back to you when a decision is yours.</p>
-    <p class="act"><a class="go" href="https://t.me/AriettaStudioBot">Start in Telegram</a></p>
-    <p class="fine">It opens @AriettaStudioBot. Setting up takes about five minutes of your time.</p>
+    <p class="lead">Talk to it like you would to a colleague. It has its own computer, so it does the work, shows you what it made and asks when a decision is yours.</p>
+    <p class="act">
+      <a class="go" href="https://t.me/AriettaStudioBot">Start in Telegram</a>
+      <button class="try" id="try" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Try a call</button>
+    </p>
+    <p class="fine">Start opens @AriettaStudioBot. Setting up takes about five minutes of your time.</p>
   </div>
-  <!-- A call, as the call page shows it. site.js plays the talks in #talks under the film; without it, the first one stands still. -->
-  <div class="stage" id="stage" role="group" aria-label="An example of a call">
-    <div class="bar">
-      <p class="chip" aria-hidden="true"><i></i><span id="state" data-says="Listening|Thinking|Speaking">Speaking</span><span id="clock">0:08</span></p>
-      <button class="pause" id="pause" type="button" hidden data-play="Play the example" data-pause="Pause the example" aria-label="Pause the example">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M9 6.5v11l8.5-5.5z"/></svg>
-      </button>
-    </div>
-    <video id="orb" width="640" height="640" muted loop playsinline preload="none" poster="img/orb.webp" aria-hidden="true" tabindex="-1">
-      <source src="img/orb.webm" type='video/webm; codecs="av01.0.05M.08"'>
+  <!-- The assistant's light, as on the call page: a film, until site.js starts the example call in #room below. -->
+  <div class="orb" id="stage">
+    <video id="film" width="720" height="720" muted loop playsinline preload="none" poster="img/orb.webp" aria-hidden="true" tabindex="-1">
+      <source src="img/orb.webm" type='video/webm; codecs="av01.0.04M.10"'>
       <source src="img/orb.mp4" type="video/mp4">
     </video>
-    <div class="captions">
-      <p class="you" id="you">What’s on for tomorrow?</p>
-      <p class="it" id="it">Two meetings before lunch, and the draft for Anna is due at four.</p>
-    </div>
-    <ul id="talks" hidden>
-      <li><p>What’s on for tomorrow?</p><p>Two meetings before lunch, and the draft for Anna is due at four.</p></li>
-      <li><p>Remind me to call the dentist at four.</p><p>I will. Shall I send you a message then, or a link to call me?</p></li>
-      <li><p>Make me a shopping list I can share with Anna.</p><p>It’s on your home screen now. Here is a link for Anna.</p></li>
-      <li><p>Plan next week’s videos.</p><p>Here are five ideas. Pick the ones you like, and I’ll write the scripts.</p></li>
-    </ul>
+    <button class="tap" id="tap" type="button" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call</span></button>
+    <p class="hint">An example call, with sound. You choose what to ask.</p>
   </div>
 </section>
 
-<section class="call" id="does">
-  <div class="head">
-    <p class="asked">“Let’s go through tomorrow.”</p>
-    <h2>It goes through it with you, and puts it on your screen</h2>
+<section class="dawn" id="day">
+  <img src="img/sun.webp" width="900" height="900" alt="" class="sun" loading="lazy" decoding="async">
+  <h2>One day with it</h2>
+  <p>In the chat, on a call and while you do something else, it is the same assistant and it remembers. This is a Tuesday.</p>
+</section>
+
+<section class="scene morning">
+  <div class="tell">
+    <time datetime="08:00">8:00</time>
+    <h3>Your day, before you ask</h3>
+    <p>When the day has something in it, one short message says what is on, what moved and who still owes you an answer. Read it, listen to it, or tap Call and talk it through.</p>
   </div>
-  <picture class="shot">
-    <source media="(max-width: 640px)" srcset="img/call-phone.webp" width="780" height="1688">
-    <img src="img/call-1120.webp" srcset="img/call-1120.webp 1120w, img/call-1920.webp 1920w" sizes="(max-width: 1240px) 92vw, 1160px" width="1920" height="1200" loading="lazy" decoding="async"
-         alt="The call page: the assistant speaks while tomorrow’s plan is open on the screen, and asks for a yes before it sends a message to Anna.">
-  </picture>
-  <ul class="facts">
-    <li><h3>Shows what it means</h3><p>Documents, slides, pictures and videos open right on the call, at the part it is talking about.</p></li>
-    <li><h3>Lets you cut in</h3><p>Start talking and it stops and listens. It can also keep working while the two of you talk.</p></li>
-    <li><h3>Shares its browser</h3><p>Watch it use the web live. Click, type or take over whenever you like, then give it back.</p></li>
+  <div class="see">
+    <div class="msg wide">
+      <p class="who"><img src="img/face.webp" width="160" height="160" alt="" loading="lazy">Vita <small>your bot in Telegram</small></p>
+      <p><b>☀️ Today</b></p>
+      <p>You’re at the dentist at 9:00, so I moved the call with Anna to 10:30. The budget review is at 11:00.</p>
+      <p>Tomas still owes you the quote for the kitchen.</p>
+      <p class="keys"><span>📞 Call</span><span>🔊 Listen</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="scene services">
+  <div class="tell">
+    <time datetime="09:50">9:50</time>
+    <p class="asked">“Did the payment from Jonas come in?”</p>
+    <h3>It looks in the services you use</h3>
+    <p>You connect them on your home screen, and your assistant never sees a password or a key. It asks before it changes or sends anything there, until you say otherwise.</p>
+  </div>
+  <div class="see">
+    <ul class="icons">
+      <li><img src="img/apps/gmail.svg" width="48" height="48" alt="Gmail" loading="lazy"></li>
+      <li><img src="img/apps/google-calendar.svg" width="48" height="48" alt="Google Calendar" loading="lazy"></li>
+      <li><img src="img/apps/google-drive.svg" width="48" height="48" alt="Google Drive" loading="lazy"></li>
+      <li><img src="img/apps/notion.svg" width="48" height="48" alt="Notion" loading="lazy"></li>
+      <li><img src="img/apps/todoist.svg" width="48" height="48" alt="Todoist" loading="lazy"></li>
+      <li class="lit"><img src="img/apps/stripe.svg" width="48" height="48" alt="Stripe" loading="lazy"></li>
+      <li><img src="img/apps/paypal.svg" width="48" height="48" alt="PayPal" loading="lazy"></li>
+      <li><img src="img/apps/github.svg" width="48" height="48" alt="GitHub" loading="lazy"></li>
+      <li><img src="img/apps/linear.svg" width="48" height="48" alt="Linear" loading="lazy"></li>
+      <li><img src="img/apps/airtable.svg" width="48" height="48" alt="Airtable" loading="lazy"></li>
+      <li><img src="img/apps/calendly.svg" width="48" height="48" alt="Calendly" loading="lazy"></li>
+      <li><img src="img/apps/zapier.svg" width="48" height="48" alt="Zapier" loading="lazy"></li>
+    </ul>
+    <div class="msg">
+      <p>Yes, 640 € at 8:52 this morning, in Stripe. That settles invoice 0141.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene guests">
+  <div class="tell">
+    <time datetime="11:40">11:40</time>
+    <p class="asked">“Make a link for Jonas about the website.”</p>
+    <h3>Other people can call it too</h3>
+    <p>Jonas opens the link and talks with your assistant in his browser, with no account and nothing to install. On that call it knows only what you wrote for him: none of your chats, files or mail.</p>
+    <p>What he asks for comes to you as a question. You can join the call, or end it, at any time.</p>
+  </div>
+  <div class="see phones">
+    <div class="phone"><img src="img/guest-invite.webp" width="780" height="1688" loading="lazy" decoding="async" alt="What a guest sees first: Alex invited you to talk with Vita, their AI assistant, about the new website."></div>
+    <div class="phone"><img src="img/guest-call.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A guest’s call: Jonas asks for a meeting on Tuesday, and the page shows that the question is waiting for Alex’s answer."></div>
+    <div class="msg">
+      <p><b>🙋 Jonas asks</b></p>
+      <p>Meet on Tuesday at 15:00, half an hour</p>
+      <p class="keys"><span>✅ Yes</span><span>❌ No</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="two">
+  <div class="scene">
+    <div class="tell">
+      <time datetime="13:15">13:15</time>
+      <p class="asked">“Make me a shopping list I can share with Anna.”</p>
+      <h3>It builds you a small app</h3>
+      <p>Expenses, a habit tracker, a price watch: ask for what you need. Your apps open inside Telegram and on a call, and Anna gets hers through a link.</p>
+    </div>
+    <div class="see cut">
+      <div class="phone"><img src="img/home.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The home screen inside Telegram: the integrations and the apps Reminders, Shopping, Water, Notes, Expenses and To do."></div>
+    </div>
+  </div>
+  <div class="scene">
+    <div class="tell">
+      <time datetime="14:30">14:30</time>
+      <p class="asked">“Why doesn’t this invoice add up?”</p>
+      <h3>It sees the screen you share</h3>
+      <p>On a computer, share a window, a tab or the whole screen, and ask out loud. It can only look, never click, and Pause hides what is private.</p>
+    </div>
+    <div class="see desk">
+      <div class="paper" role="img" aria-label="An invoice for website design 800, photos 420 and hosting 200, with 1,240 as its total. The total is ringed.">
+        <p><b>Invoice 0142</b><span>EUR</span></p>
+        <p>Website design<span>800</span></p>
+        <p>Photos, one day<span>420</span></p>
+        <p>Hosting, one year<span>200</span></p>
+        <p class="total"><b>Total</b><span><b>1,240</b></span></p>
+      </div>
+      <div class="float">
+        <img src="img/face.webp" width="160" height="160" alt="" loading="lazy">
+        <p>The three lines make 1,420. Two digits have changed places.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene ring">
+  <div class="tell">
+    <time datetime="16:10">16:10</time>
+    <h3>It calls you when it can’t wait</h3>
+    <p>Most things wait for you in the chat. When one can’t, your phone rings, locked or not, once you have allowed it. Tap Answer and the call begins with why.</p>
+    <p>If you don’t pick up, it goes quiet and writes to you instead.</p>
+  </div>
+  <div class="see">
+    <div class="lock">
+      <p class="clock">16:10<small>Tuesday, 2 March</small></p>
+      <div class="note">
+        <p class="who"><img src="img/face.webp" width="160" height="160" alt="" loading="lazy">Your studio <small>now</small></p>
+        <p><b>Vita is calling</b></p>
+        <p>The printer can’t do matte before Monday.</p>
+        <p class="keys"><span>Answer</span><span>Not now</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene recap">
+  <div class="tell">
+    <time datetime="17:30">17:30</time>
+    <h3>What you agreed gets done</h3>
+    <p>A minute after a call you get a short recap: what you decided, what it does and what you do. It ticks off its own part as it goes, and reminds you of yours at the time you said.</p>
+  </div>
+  <div class="see">
+    <div class="msg wide">
+      <p><b>📞 Our call, 12 min</b></p>
+      <p>Glossy it is. The poster goes out tonight.</p>
+      <p><b>Decided</b><br>Glossy paper, launch on Thursday at 10:00</p>
+      <p><b>I’m on it</b><br>✅ Send the poster to the printer: <i>42 €, ready on Wednesday</i><br>⏳ Book the studio for Wednesday</p>
+      <p><b>For you</b></p>
+      <label><input type="checkbox"><span>Send Anna the contract <small>by 17:00 tomorrow</small></span></label>
+      <label><input type="checkbox"><span>Pick the opening song</span></label>
+    </div>
+  </div>
+</section>
+
+<section class="night">
+  <img src="img/moon.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+  <time datetime="22:00">22:00</time>
+  <h3>At night it stays quiet</h3>
+  <p>Until eight, nothing that can wait makes a sound. What it finished meanwhile is in tomorrow’s message.</p>
+</section>
+
+<section class="voices" id="voices">
+  <div class="head">
+    <h2>Choose how it sounds</h2>
+    <p>It speaks seven languages, and answers in the one you use. Each comes with a voice of its own, and there are more to choose from in the settings. Tap one to hear it.</p>
+  </div>
+  <ul id="hellos">
+    <li><button type="button" data-voice="en"><span lang="en">Hey, it’s me.</span><small>English</small></button></li>
+    <li><button type="button" data-voice="lt"><span lang="lt">Labas, čia aš.</span><small>Lithuanian</small></button></li>
+    <li><button type="button" data-voice="de"><span lang="de">Hey, ich bin’s.</span><small>German</small></button></li>
+    <li><button type="button" data-voice="es"><span lang="es">Hola, soy yo.</span><small>Spanish</small></button></li>
+    <li><button type="button" data-voice="fr"><span lang="fr">Salut, c’est moi.</span><small>French</small></button></li>
+    <li><button type="button" data-voice="it"><span lang="it">Ciao, sono io.</span><small>Italian</small></button></li>
+    <li><button type="button" data-voice="pt"><span lang="pt">Oi, sou eu.</span><small>Portuguese</small></button></li>
   </ul>
 </section>
 
-<section class="light pair">
-  <div class="half">
-    <div class="head">
-      <p class="asked">“Make me a shopping list I can share with Anna.”</p>
-      <h2>It builds you a small app</h2>
-      <p>Reminders, expenses, a habit tracker, a price watch: ask for what you need. Your apps open inside Telegram and on a call. Share one with a link, and you see who changed what.</p>
-    </div>
-    <div class="phone"><img src="img/home.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The home screen inside Telegram: the integrations and the apps Reminders, Shopping, Water, Notes, Expenses and To do."></div>
-  </div>
-  <div class="half">
-    <div class="head">
-      <p class="asked">“Did the payment from Jonas come in?”</p>
-      <h2>It looks in the services you use</h2>
-      <p>Gmail, Google Calendar, Stripe, GitHub, Notion, Slack and many more. You connect them on your home screen, and your assistant never sees a password or a key. It asks you before it changes or sends anything there, until you say otherwise.</p>
-    </div>
-    <div class="phone"><img src="img/integrations.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The integrations page: Gmail, Google Calendar, Stripe and Notion are connected, each set to ask first."></div>
-  </div>
-</section>
-
-<section class="guest">
-  <div class="head">
-    <p class="asked">“Make a link for Jonas about the website.”</p>
-    <h2>Other people can call it too</h2>
-    <p>Send someone a link and they talk with your assistant in their browser, with no account and nothing to install. It knows only what you wrote for them: none of your chats, files or mail.</p>
-    <p>When they want something done, the question comes to you. You tap Yes or No, and you can join the call or end it at any time.</p>
-  </div>
-  <div class="phones">
-    <div class="phone first"><img src="img/guest-invite.webp" width="780" height="1688" loading="lazy" decoding="async" alt="What a guest sees first: Alex invited you to talk with Vita, their AI assistant, about the new website."></div>
-    <div class="phone"><img src="img/guest-call.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A guest’s call: Jonas asks for a meeting on Tuesday, and the page shows that the question is waiting for Alex’s answer."></div>
-  </div>
+<section class="jobs">
+  <h2>One studio, up to three jobs</h2>
+  <p class="lead">Pick one when you start and add another later.</p>
+  <ul>
+    <li><h3>Content</h3><p>Videos for YouTube, TikTok and Instagram, from the idea and the script to the voice, the picture and the numbers afterwards.</p>
+      <p class="asked">“Plan next week’s videos.”</p><p class="asked">“Which one did people watch to the end?”</p></li>
+    <li><h3>General</h3><p>A personal assistant for reminders, research, documents, projects and notes.</p>
+      <p class="asked">“Find three quiet hotels in Vilnius.”</p><p class="asked">“What did we say about the flat?”</p></li>
+    <li><h3>Co-worker</h3><p>A colleague that learns your job and your clients, does the work with you and follows up.</p>
+      <p class="asked">“Get the offer for Jonas ready.”</p><p class="asked">“Who still owes us an answer?”</p></li>
+  </ul>
 </section>
 
 <section class="yours" id="yours">
-  <h2>What stays yours</h2>
-  <ul>
+  <div class="head">
+    <h2>What stays yours</h2>
+    <p>Your studio lives on a computer of your own, or one you rent. It hears, speaks and works there.</p>
+  </div>
+  <ol class="map" aria-label="Where a call goes and where things are kept">
+    <li><h3>Your phone</h3><p>Telegram, or any browser</p></li>
+    <li class="relay"><h3>Our relay</h3><p>Passes calls on, sealed. Keeps no user data</p></li>
+    <li class="home"><h3>Your studio’s computer</h3><p>Hearing, voice, work and your encrypted keys</p></li>
+    <li class="kept"><h3>Your GitHub</h3><p>Your work, in a private repository</p></li>
+    <li class="kept"><h3>Your AI account</h3><p>Gets the words to think about, not your voice</p></li>
+  </ol>
+  <ul class="four">
     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z"/><path class="key" d="M15.5 25l6 6 11.5-13"/></svg>
       <h3>The last word</h3><p>Nothing goes public without your OK. On a call you say yes, or tap Allow.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5h15l11 11v22a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5zM27.5 5.5V13a3.5 3.5 0 0 0 3.5 3.500h7.500M16 35h15"/><rect class="dot" x="15" y="20.5" width="8.5" height="8.5" rx="1.7"/></svg>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5h15l11 11v22a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5zM27.5 5.5V13a3.5 3.5 0 0 0 3.5 3.5h7.5M16 35h15"/><rect class="dot" x="15" y="20.500" width="8.500" height="8.500" rx="1.700"/></svg>
       <h3>Your work</h3><p>It is saved to your own private GitHub repository, so you can move your studio to another computer at any time.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20h20a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5V25a5 5 0 0 1 5-5zM15.5 20v-6a8.500 8.500 0 0 1 17 0v6"/><rect class="dot" x="19.500" y="27" width="9" height="9" rx="1.800"/></svg>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20h20a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5V25a5 5 0 0 1 5-5zM15.5 20v-6a8.5 8.5 0 0 1 17 0v6"/><rect class="dot" x="19.500" y="27" width="9" height="9" rx="1.800"/></svg>
       <h3>Your keys</h3><p>Passwords and logins sit in an encrypted vault. Your assistant can use them without seeing them.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h5.500a3 3 0 0 1 2.800 2l2.200 6a3 3 0 0 1-.8 3.200L18.500 20A24 24 0 0 0 28 29.500l2.800-3.200a3 3 0 0 1 3.200-.8l6 2.200a3 3 0 0 1 2 2.800V36a6 6 0 0 1-6 6C19 42 6 29 6 12a6 6 0 0 1 6-6z"/><rect class="dot" x="32" y="6" width="10" height="10" rx="2"/></svg>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h5.5a3 3 0 0 1 2.8 2l2.2 6a3 3 0 0 1-.8 3.2L18.5 20A24 24 0 0 0 28 29.5l2.8-3.2a3 3 0 0 1 3.2-.8l6 2.2a3 3 0 0 1 2 2.8V36a6 6 0 0 1-6 6C19 42 6 29 6 12a6 6 0 0 1 6-6z"/><rect class="dot" x="32" y="6" width="10" height="10" rx="2"/></svg>
       <h3>Your calls</h3><p>The sound is encrypted from your phone to your studio. Our relay passes it on and keeps no user data.</p></li>
   </ul>
 </section>
 
-<section class="light types">
-  <div class="head">
-    <h2>One studio, up to three jobs</h2>
-    <p>Pick one when you start and add another later. It speaks English, German, Lithuanian, Spanish, French, Italian and Portuguese.</p>
+<section class="ask" id="questions">
+  <h2>Questions before you start</h2>
+  <div>
+    <details><summary>Who hears my calls?</summary><p>Your voice is turned into words, and its words into a voice, on your studio’s own computer. The call reaches your phone through our relay, which passes it on encrypted and keeps no user data. What you say goes as text, and what you show as a picture, to the AI service you signed in with, like anything you write to your assistant.</p></details>
+    <details><summary>Does my computer have to stay on?</summary><p>Yes, your studio lives on it. If it was asleep, your assistant answers what you wrote in the last day once it wakes up, and tells you why it was quiet. If you have no computer that can stay on, you can rent one from us by the month, and you see its price before you pay.</p></details>
+    <details><summary>What does it cost?</summary><p>On your own computer Arietta Studio is free today. The AI subscription or API key your assistant works with is yours, and you pay for it yourself.</p></details>
+    <details><summary>Do the people I invite know it is an AI?</summary><p>Yes. Before the call their page says that they talk with an AI, not a person, and that what is said is written down for you.</p></details>
+    <details><summary>Can I move my studio, or leave?</summary><p>Your studio is a private repository in your own GitHub account. Move it to another computer through @AriettaStudioBot whenever you like. If you stop, what you made stays with you.</p></details>
   </div>
-  <dl>
-    <div><dt>Content</dt><dd>Videos for YouTube, TikTok and Instagram, from the idea and the script to the voice, the picture and the numbers afterwards.</dd></div>
-    <div><dt>General</dt><dd>A personal assistant for reminders, research, documents, projects and notes.</dd></div>
-    <div><dt>Co-worker</dt><dd>A colleague that learns your job and your clients, does the work with you and follows up.</dd></div>
-  </dl>
 </section>
 
 <section class="start" id="start">
@@ -181,7 +314,63 @@
     <a href="https://github.com/Arietta-Studio/studio-template">What is in a studio</a>
     <a href="lt/" hreflang="lt" lang="lt">Lietuviškai</a>
   </nav>
-  <p>This page sets no cookies and loads nothing from other sites. The names and messages in the pictures are examples.</p>
+  <p>This page sets no cookies and loads nothing from other sites. The names, messages and calls on it are examples, and the voices are computer-made: Kokoro, Piper’s Thorsten, and Reginutė from Vilnius University’s <a href="https://huggingface.co/datasets/meldynamics/liepa-tts">LIEPA recordings</a> (CC BY 4.0). Product names and logos belong to their owners.</p>
 </footer>
+
+<!-- The example call: the studio's call page in small. call.js runs it; its words, sound and timing are in talk/. -->
+<dialog class="room" id="room" aria-label="An example call" data-says="Connecting|Listening|Thinking|Speaking|Ended" data-folder="talk/en">
+  <header>
+    <img src="img/logo.svg" width="147" height="32" alt="Arietta Studio">
+    <p class="chip"><i></i><span id="state">Connecting</span><span id="clock">0:00</span></p>
+  </header>
+  <div class="floor">
+    <div class="talk">
+      <div class="light"><canvas id="light" aria-hidden="true"></canvas></div>
+      <div class="said"><p class="you" id="you"></p><p class="it" id="it"></p></div>
+    </div>
+    <div class="windows" id="windows">
+      <section class="win" id="w-day" hidden><h2>Tomorrow</h2>
+        <ul><li><b>9:00</b> Dentist</li><li id="anna"><b data-then="10:30">9:30</b> Call with Anna</li><li><b>11:00</b> Budget review</li><li><b>16:00</b> Draft for Anna is due</li></ul></section>
+      <section class="win warm" id="w-ask" hidden><h2>Send this to Anna?</h2>
+        <p>“Hi Anna, could we talk at 10:30 instead of 9:30?”</p>
+        <p class="keys"><button type="button" data-do="allow">Allow</button><button type="button" data-do="deny">Deny</button></p></section>
+      <section class="win" id="w-anna" hidden><h2>Anna</h2><p>10:30 works, see you then!</p></section>
+      <section class="win deck" id="w-plan" hidden><h2>Autumn plan</h2>
+        <div class="slide" data-slide="1"><h3>Three things to decide</h3><ol><li>How many videos a week</li><li>Which day they go out</li><li>Who edits them</li></ol></div>
+        <div class="slide" data-slide="2" hidden><h3>How many videos a week?</h3><ul class="bars"><li><i style="height:34%"></i>1</li><li class="best"><i style="height:78%"></i>2</li><li><i style="height:86%"></i>3</li></ul><small>Views a week in spring, by videos a week</small></div>
+        <div class="slide" data-slide="3" hidden><h3>Next steps</h3><ul><li>Two videos a week from Monday</li><li>The long one goes out on Sunday</li></ul></div>
+        <p class="turn"><button type="button" data-turn="-1" aria-label="The slide before">‹</button><span id="slide">1 / 3</span><button type="button" data-turn="1" aria-label="The next slide">›</button></p></section>
+      <section class="win list" id="w-list" hidden><h2>Shopping</h2>
+        <p class="share">🔗 Share with Anna</p>
+        <label><input type="checkbox"><span>Oat milk</span></label><label><input type="checkbox"><span>Tomatoes</span></label><label><input type="checkbox"><span>Coffee beans</span></label><label><input type="checkbox"><span>Candles for Saturday</span></label></section>
+    </div>
+  </div>
+  <div class="ideas" id="ideas" hidden>
+    <button type="button" data-ask="day">What’s on for tomorrow?</button>
+    <button type="button" data-ask="plan">Show me the plan for autumn</button>
+    <button type="button" data-ask="list">Make me a shopping list</button>
+    <button type="button" data-ask="speak" lang="lt">Ar kalbi lietuviškai?</button>
+  </div>
+  <div class="after" id="after" hidden>
+    <div class="msg">
+      <p><b>📞 Our call, <span id="long">0:00</span></b></p>
+      <ul>
+        <li data-if="allow">Anna’s call is at 10:30 now, and she knows</li>
+        <li data-if="deny">Anna’s call stays at 9:30</li>
+        <li data-if="plan">Two videos a week to begin with. Still open: who edits them</li>
+        <li data-if="list">Your shopping list is ready to share</li>
+        <li data-if="speak">We can talk in Lithuanian, too</li>
+        <li data-if="none">You said hello. Next time, ask me for something</li>
+      </ul>
+    </div>
+    <p>After a real call, a note like this waits for you in Telegram.</p>
+    <p class="act"><a class="go" href="https://t.me/AriettaStudioBot">Get your own</a><button class="try" type="button" data-do="again">Call again</button><button class="plain" type="button" data-do="close">Back to the page</button></p>
+  </div>
+  <div class="dock" id="dock">
+    <button type="button" id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button type="button" id="hangup" aria-label="Hang up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 13.6c4.8-4.5 12.6-4.5 17.4 0 .4.4.4 1 0 1.4l-2 2a1 1 0 0 1-1.3.1l-2.3-1.6a1 1 0 0 1-.4-.8v-2a10.7 10.7 0 0 0-5.4 0v2a1 1 0 0 1-.4.8L6.6 17a1 1 0 0 1-1.3-.1l-2-2a1 1 0 0 1 0-1.3z"/></svg></button>
+  </div>
+  <p class="made">An example with made-up names, in the studio’s own voice.</p>
+</dialog>
 </body>
 </html>

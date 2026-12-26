@@ -15,7 +15,7 @@
 <meta property="og:title" content="DI asistentas, kuriam gali paskambinti">
 <meta property="og:description" content="Skambink jam arba rašyk per „Telegram“. Jis turi savo kompiuterį darbams, o vieša be tavo sutikimo nieko netampa.">
 <meta property="og:url" content="https://arietta.studio/lt/">
-<meta property="og:image" content="https://arietta.studio/og-image.png">
+<meta property="og:image" content="https://arietta.studio/og-image-lt.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="lt">
@@ -27,7 +27,10 @@
 <link rel="preload" href="../fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../day.css">
+<link rel="stylesheet" href="../parts.css">
 <script src="../site.js" defer></script>
+<noscript><style>.try, .tap, .hint { display: none !important; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Pereiti prie turinio</a>
@@ -35,9 +38,10 @@
 <header class="top">
   <a class="logo" href="./"><img src="../img/logo.svg" width="147" height="32" alt="Arietta Studio"></a>
   <nav aria-label="Šiame puslapyje">
-    <a href="#does">Ką jis daro</a>
+    <a href="#day">Diena su juo</a>
+    <a href="#voices">Jo balsas</a>
     <a href="#yours">Kas lieka tavo</a>
-    <a href="#start">Kaip pradėti</a>
+    <a href="#questions">Klausimai</a>
   </nav>
   <a class="lang" href="../" hreflang="en" lang="en" aria-label="EN, English">EN</a>
   <a class="go small" href="https://t.me/AriettaStudioBot">Į „Telegram“</a>
@@ -47,108 +51,237 @@
 <section class="hero">
   <div class="words">
     <h1>DI asistentas, kuriam gali paskambinti</h1>
-    <p class="lead">Kalbėk su juo gyvai arba siųsk žinutes ir balso įrašus per „Telegram“. Jis turi savo kompiuterį, tad darbus atlieka pats, o kai spręsti reikia tau, paklausia.</p>
-    <p class="act"><a class="go" href="https://t.me/AriettaStudioBot">Pradėti per „Telegram“</a></p>
+    <p class="lead">Kalbėk su juo kaip su kolega. Jis turi savo kompiuterį, tad darbus atlieka pats, parodo, ką padarė, ir paklausia, kai spręsti reikia tau.</p>
+    <p class="act">
+      <a class="go" href="https://t.me/AriettaStudioBot">Pradėti per „Telegram“</a>
+      <button class="try" id="try" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Išbandyk skambutį</button>
+    </p>
     <p class="fine">Atsidarys @AriettaStudioBot. Pasiruošimas vyksta angliškai ir užtrunka apie penkias minutes.</p>
   </div>
-  <!-- A call, as the call page shows it. site.js plays the talks in #talks under the film; without it, the first one stands still. -->
-  <div class="stage" id="stage" role="group" aria-label="Skambučio pavyzdys">
-    <div class="bar">
-      <p class="chip" aria-hidden="true"><i></i><span id="state" data-says="Klauso|Galvoja|Kalba">Kalba</span><span id="clock">0:08</span></p>
-      <button class="pause" id="pause" type="button" hidden data-play="Leisti pavyzdį" data-pause="Sustabdyti pavyzdį" aria-label="Sustabdyti pavyzdį">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M9 6.5v11l8.5-5.5z"/></svg>
-      </button>
-    </div>
-    <video id="orb" width="640" height="640" muted loop playsinline preload="none" poster="../img/orb.webp" aria-hidden="true" tabindex="-1">
-      <source src="../img/orb.webm" type='video/webm; codecs="av01.0.05M.08"'>
+  <!-- The assistant's light, as on the call page: a film, until site.js starts the example call in #room below. -->
+  <div class="orb" id="stage">
+    <video id="film" width="720" height="720" muted loop playsinline preload="none" poster="../img/orb.webp" aria-hidden="true" tabindex="-1">
+      <source src="../img/orb.webm" type='video/webm; codecs="av01.0.04M.10"'>
       <source src="../img/orb.mp4" type="video/mp4">
     </video>
-    <div class="captions">
-      <p class="you" id="you">Kas manęs laukia rytoj?</p>
-      <p class="it" id="it">Du susitikimai iki pietų, o ketvirtą reikia išsiųsti juodraštį Anai.</p>
-    </div>
-    <ul id="talks" hidden>
-      <li><p>Kas manęs laukia rytoj?</p><p>Du susitikimai iki pietų, o ketvirtą reikia išsiųsti juodraštį Anai.</p></li>
-      <li><p>Primink ketvirtą paskambinti odontologui.</p><p>Priminsiu. Ką tada atsiųsti: žinutę ar nuorodą skambučiui?</p></li>
-      <li><p>Padaryk pirkinių sąrašą, kuriuo galėčiau dalytis su Ana.</p><p>Jis jau tavo pradžios ekrane. Štai nuoroda Anai.</p></li>
-      <li><p>Suplanuok kitos savaitės vaizdo įrašus.</p><p>Štai penkios idėjos. Išsirink, kurios patinka, ir parašysiu scenarijus.</p></li>
-    </ul>
+    <button class="tap" id="tap" type="button" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Skambinti</span></button>
+    <p class="hint">Skambučio pavyzdys su garsu. Ko klausti, renkiesi tu.</p>
   </div>
 </section>
 
-<section class="call" id="does">
-  <div class="head">
-    <p class="asked">„Aptarkime rytdieną.“</p>
-    <h2>Aptaria kartu su tavimi ir viską parodo ekrane</h2>
+<section class="dawn" id="day">
+  <img src="../img/sun.webp" width="900" height="900" alt="" class="sun" loading="lazy" decoding="async">
+  <h2>Viena diena su juo</h2>
+  <p>Žinutėse, skambučio metu ir tada, kai užsiimi kitkuo, tai tas pats asistentas, ir jis viską prisimena. Štai toks antradienis.</p>
+</section>
+
+<section class="scene morning">
+  <div class="tell">
+    <time datetime="08:00">8:00</time>
+    <h3>Tavo diena, dar prieš klausiant</h3>
+    <p>Kai dienai kas nors suplanuota, viena trumpa žinutė pasako, kas laukia, kas pasikeitė ir kas dar tau neatsakė. Perskaityk, pasiklausyk arba paskambink ir viską aptarkite.</p>
   </div>
-  <picture class="shot">
-    <source media="(max-width: 640px)" srcset="../img/call-phone.webp" width="780" height="1688">
-    <img src="../img/call-1120.webp" srcset="../img/call-1120.webp 1120w, ../img/call-1920.webp 1920w" sizes="(max-width: 1240px) 92vw, 1160px" width="1920" height="1200" loading="lazy" decoding="async"
-         alt="Skambučio puslapis: asistentas kalba, ekrane atidarytas rytdienos planas, o prieš siųsdamas žinutę Anai jis prašo sutikimo.">
-  </picture>
-  <ul class="facts">
-    <li><h3>Parodo, apie ką kalba</h3><p>Dokumentai, skaidrės, nuotraukos ir vaizdo įrašai atsidaro tiesiai skambučio lange, ties ta vieta, apie kurią jis kalba.</p></li>
-    <li><h3>Leidžia įsiterpti</h3><p>Pradėk kalbėti, ir jis nutils bei klausysis. Kol kalbatės, jis gali ir toliau dirbti.</p></li>
-    <li><h3>Dalijasi naršykle</h3><p>Gyvai stebėk, kaip jis naršo. Bet kada spustelėk, rašyk ar perimk valdymą, o paskui grąžink.</p></li>
+  <div class="see">
+    <div class="msg wide">
+      <p class="who"><img src="../img/face.webp" width="160" height="160" alt="" loading="lazy">Vita <small>tavo „Telegram“ botas</small></p>
+      <p><b>☀️ Šiandien</b></p>
+      <p>9:00 tavęs laukia odontologas, todėl skambutį su Ana perkėliau į 10:30. Biudžeto aptarimas 11:00.</p>
+      <p>Tomas dar neatsiuntė virtuvės sąmatos.</p>
+      <p class="keys"><span>📞 Skambinti</span><span>🔊 Klausyti</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="scene services">
+  <div class="tell">
+    <time datetime="09:50">9:50</time>
+    <p class="asked">„Ar gautas Jono mokėjimas?“</p>
+    <h3>Patikrina tavo paslaugose</h3>
+    <p>Jas prijungi savo pradžios ekrane, o asistentas nemato nei slaptažodžių, nei raktų. Prieš ką nors ten pakeisdamas ar išsiųsdamas jis tavęs paklausia, nebent nurodysi kitaip.</p>
+  </div>
+  <div class="see">
+    <ul class="icons">
+      <li><img src="../img/apps/gmail.svg" width="48" height="48" alt="Gmail" loading="lazy"></li>
+      <li><img src="../img/apps/google-calendar.svg" width="48" height="48" alt="Google Calendar" loading="lazy"></li>
+      <li><img src="../img/apps/google-drive.svg" width="48" height="48" alt="Google Drive" loading="lazy"></li>
+      <li><img src="../img/apps/notion.svg" width="48" height="48" alt="Notion" loading="lazy"></li>
+      <li><img src="../img/apps/todoist.svg" width="48" height="48" alt="Todoist" loading="lazy"></li>
+      <li class="lit"><img src="../img/apps/stripe.svg" width="48" height="48" alt="Stripe" loading="lazy"></li>
+      <li><img src="../img/apps/paypal.svg" width="48" height="48" alt="PayPal" loading="lazy"></li>
+      <li><img src="../img/apps/github.svg" width="48" height="48" alt="GitHub" loading="lazy"></li>
+      <li><img src="../img/apps/linear.svg" width="48" height="48" alt="Linear" loading="lazy"></li>
+      <li><img src="../img/apps/airtable.svg" width="48" height="48" alt="Airtable" loading="lazy"></li>
+      <li><img src="../img/apps/calendly.svg" width="48" height="48" alt="Calendly" loading="lazy"></li>
+      <li><img src="../img/apps/zapier.svg" width="48" height="48" alt="Zapier" loading="lazy"></li>
+    </ul>
+    <div class="msg">
+      <p>Taip, 640 € šįryt 8:52 per „Stripe“. Sąskaita 0141 apmokėta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene guests">
+  <div class="tell">
+    <time datetime="11:40">11:40</time>
+    <p class="asked">„Padaryk nuorodą Jonui dėl svetainės.“</p>
+    <h3>Jam gali paskambinti ir kiti</h3>
+    <p>Jonas atidaro nuorodą ir kalbasi su tavo asistentu savo naršyklėje, be paskyros ir nieko nediegdamas. Tame pokalbyje asistentas žino tik tai, ką Jonui parašei: jokių tavo pokalbių, failų ar laiškų.</p>
+    <p>Ko jis paprašo, atkeliauja tau kaip klausimas. Prie skambučio gali bet kada prisijungti arba jį baigti.</p>
+  </div>
+  <div class="see phones">
+    <div class="phone"><img src="../img/guest-invite.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Ką svečias mato pirmiausia: Alex kviečia pasikalbėti su savo DI asistente Vita apie naują svetainę."></div>
+    <div class="phone"><img src="../img/guest-call.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Svečio skambutis: Jonas prašo susitikti antradienį, o puslapis rodo, kad klausimas laukia atsakymo."></div>
+    <div class="msg">
+      <p><b>🙋 Jonas klausia</b></p>
+      <p>Ar galime susitikti antradienį 15:00, pusvalandžiui?</p>
+      <p class="keys"><span>✅ Taip</span><span>❌ Ne</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="two">
+  <div class="scene">
+    <div class="tell">
+      <time datetime="13:15">13:15</time>
+      <p class="asked">„Padaryk pirkinių sąrašą, kuriuo galėčiau dalytis su Ana.“</p>
+      <h3>Sukuria tau mažą programėlę</h3>
+      <p>Išlaidos, įpročiai, kainų stebėjimas: paprašyk to, ko reikia. Programėlės atsidaro per „Telegram“ ir skambučio metu, o Ana sąrašą gauna nuoroda.</p>
+    </div>
+    <div class="see cut">
+      <div class="phone"><img src="../img/home.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Pradžios ekranas „Telegram“ viduje: integracijos ir priminimų, pirkinių, vandens, užrašų, išlaidų bei darbų programėlės."></div>
+    </div>
+  </div>
+  <div class="scene">
+    <div class="tell">
+      <time datetime="14:30">14:30</time>
+      <p class="asked">„Kodėl ši sąskaita nesueina?“</p>
+      <h3>Mato ekraną, kurį parodai</h3>
+      <p>Kompiuteryje parodyk langą, kortelę ar visą ekraną ir klausk balsu. Jis gali tik žiūrėti, spustelėti nieko negali, o pauzė paslepia tai, kas asmeniška.</p>
+    </div>
+    <div class="see desk">
+      <div class="paper" role="img" aria-label="Sąskaita: svetainės dizainas 800, nuotraukos 420, talpinimas 200, o bendra suma 1240. Suma apibraukta.">
+        <p><b>Sąskaita 0142</b><span>EUR</span></p>
+        <p>Svetainės dizainas<span>800</span></p>
+        <p>Nuotraukos, viena diena<span>420</span></p>
+        <p>Talpinimas metams<span>200</span></p>
+        <p class="total"><b>Iš viso</b><span><b>1240</b></span></p>
+      </div>
+      <div class="float">
+        <img src="../img/face.webp" width="160" height="160" alt="" loading="lazy">
+        <p>Trys eilutės sudaro 1420. Du skaitmenys susikeitė vietomis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene ring">
+  <div class="tell">
+    <time datetime="16:10">16:10</time>
+    <h3>Paskambina, kai laukti negalima</h3>
+    <p>Dauguma dalykų palaukia žinutėse. Kai kas nors negali laukti, suskamba tavo telefonas, net užrakintas, jei tai leidai. Atsiliepk, ir pokalbis prasidės nuo to, kas nutiko.</p>
+    <p>Jei neatsiliepsi, nutils ir parašys.</p>
+  </div>
+  <div class="see">
+    <div class="lock">
+      <p class="clock">16:10<small>Antradienis, kovo 2 d.</small></p>
+      <div class="note">
+        <p class="who"><img src="../img/face.webp" width="160" height="160" alt="" loading="lazy">Tavo studija <small>dabar</small></p>
+        <p><b>Skambina Vita</b></p>
+        <p>Spaustuvė iki pirmadienio matinio nespės.</p>
+        <p class="keys"><span>Atsiliepti</span><span>Ne dabar</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene recap">
+  <div class="tell">
+    <time datetime="17:30">17:30</time>
+    <h3>Kas sutarta, tas padaroma</h3>
+    <p>Po minutės gauni trumpą santrauką: ką nutarėte, ką daro jis ir ką tu. Savo dalį jis pasižymi atlikęs, o tavąją primena tada, kada sakei.</p>
+  </div>
+  <div class="see">
+    <div class="msg wide">
+      <p><b>📞 Mūsų pokalbis, 12 min.</b></p>
+      <p>Vis dėlto blizgus. Plakatas iškeliauja šį vakarą.</p>
+      <p><b>Nutarėme</b><br>Blizgus popierius, startas ketvirtadienį 10:00</p>
+      <p><b>Darau aš</b><br>✅ Išsiųsti plakatą spaustuvei: <i>42 €, bus trečiadienį</i><br>⏳ Užsakyti studiją trečiadieniui</p>
+      <p><b>Tau</b></p>
+      <label><input type="checkbox"><span>Išsiųsti Anai sutartį <small>iki rytojaus 17:00</small></span></label>
+      <label><input type="checkbox"><span>Išrinkti pradžios dainą</span></label>
+    </div>
+  </div>
+</section>
+
+<section class="night">
+  <img src="../img/moon.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+  <time datetime="22:00">22:00</time>
+  <h3>Naktį tyli</h3>
+  <p>Iki aštuonių niekas, kas gali palaukti, neskleidžia garso. Ką per naktį padarė, rasi rytojaus žinutėje.</p>
+</section>
+
+<section class="voices" id="voices">
+  <div class="head">
+    <h2>Pasirink, kaip jis skamba</h2>
+    <p>Jis moka septynias kalbas ir atsako ta, kuria kalbi tu. Kiekviena turi savo balsą, o nustatymuose rasi jų daugiau. Paliesk ir pasiklausyk.</p>
+  </div>
+  <ul id="hellos">
+    <li><button type="button" data-voice="en"><span lang="en">Hey, it’s me.</span><small>Anglų</small></button></li>
+    <li><button type="button" data-voice="lt"><span lang="lt">Labas, čia aš.</span><small>Lietuvių</small></button></li>
+    <li><button type="button" data-voice="de"><span lang="de">Hey, ich bin’s.</span><small>Vokiečių</small></button></li>
+    <li><button type="button" data-voice="es"><span lang="es">Hola, soy yo.</span><small>Ispanų</small></button></li>
+    <li><button type="button" data-voice="fr"><span lang="fr">Salut, c’est moi.</span><small>Prancūzų</small></button></li>
+    <li><button type="button" data-voice="it"><span lang="it">Ciao, sono io.</span><small>Italų</small></button></li>
+    <li><button type="button" data-voice="pt"><span lang="pt">Oi, sou eu.</span><small>Portugalų</small></button></li>
   </ul>
 </section>
 
-<section class="light pair">
-  <div class="half">
-    <div class="head">
-      <p class="asked">„Padaryk pirkinių sąrašą, kuriuo galėčiau dalytis su Ana.“</p>
-      <h2>Sukuria tau mažą programėlę</h2>
-      <p>Priminimai, išlaidos, įpročiai, kainų stebėjimas: paprašyk to, ko reikia. Programėlės atsidaro per „Telegram“ ir skambučio metu. Pasidalyk nuoroda ir matysi, kas ką pakeitė.</p>
-    </div>
-    <div class="phone"><img src="../img/home.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Pradžios ekranas „Telegram“ viduje: integracijos ir priminimų, pirkinių, vandens, užrašų, išlaidų bei darbų programėlės."></div>
-  </div>
-  <div class="half">
-    <div class="head">
-      <p class="asked">„Ar gautas Jono mokėjimas?“</p>
-      <h2>Patikrina tavo naudojamose paslaugose</h2>
-      <p>„Gmail“, „Google Calendar“, „Stripe“, „GitHub“, „Notion“, „Slack“ ir daug kitų. Jas prijungi savo pradžios ekrane, o asistentas nemato nei slaptažodžių, nei raktų. Prieš ką nors ten pakeisdamas ar išsiųsdamas, jis tavęs paklausia, nebent nurodysi kitaip.</p>
-    </div>
-    <div class="phone"><img src="../img/integrations.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Integracijų puslapis: prijungtos „Gmail“, „Google Calendar“, „Stripe“ ir „Notion“, kiekviena pirmiausia klausia leidimo."></div>
-  </div>
-</section>
-
-<section class="guest">
-  <div class="head">
-    <p class="asked">„Padaryk nuorodą Jonui dėl svetainės.“</p>
-    <h2>Jam gali paskambinti ir kiti</h2>
-    <p>Nusiųsk žmogui nuorodą, ir jis pasikalbės su tavo asistentu naršyklėje, be paskyros ir nieko nediegdamas. Tame pokalbyje asistentas žino tik tai, ką tam žmogui parašei: jokių tavo pokalbių, failų ar laiškų.</p>
-    <p>Kai žmogus ko nors paprašo, klausimas atkeliauja tau. Paspausk „Yes“ arba „No“. Prie skambučio gali bet kada prisijungti arba jį baigti.</p>
-  </div>
-  <div class="phones">
-    <div class="phone first"><img src="../img/guest-invite.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Ką svečias mato pirmiausia: Alex kviečia pasikalbėti su savo DI asistente Vita apie naują svetainę."></div>
-    <div class="phone"><img src="../img/guest-call.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Svečio skambutis: Jonas prašo susitikti antradienį, o puslapis rodo, kad klausimas laukia atsakymo."></div>
-  </div>
+<section class="jobs">
+  <h2>Viena studija, iki trijų darbų</h2>
+  <p class="lead">Pradžioje pasirink vieną, kitą galėsi pridėti vėliau.</p>
+  <ul>
+    <li><h3>Turinys</h3><p>Vaizdo įrašai „YouTube“, „TikTok“ ir „Instagram“: nuo idėjos ir scenarijaus iki balso, vaizdo ir rezultatų skaičių.</p>
+      <p class="asked">„Suplanuok kitos savaitės vaizdo įrašus.“</p><p class="asked">„Kurį žmonės žiūrėjo iki galo?“</p></li>
+    <li><h3>Kasdienybė</h3><p>Asmeninis asistentas priminimams, paieškoms, dokumentams, projektams ir užrašams.</p>
+      <p class="asked">„Surask tris ramius viešbučius Vilniuje.“</p><p class="asked">„Ką kalbėjome apie butą?“</p></li>
+    <li><h3>Kolega</h3><p>Kolega, kuris perpranta tavo darbą ir klientus, dirba kartu su tavimi ir primena, kas dar nebaigta.</p>
+      <p class="asked">„Paruošk pasiūlymą Jonui.“</p><p class="asked">„Kas mums dar neatsakė?“</p></li>
+  </ul>
 </section>
 
 <section class="yours" id="yours">
-  <h2>Kas lieka tavo</h2>
-  <ul>
+  <div class="head">
+    <h2>Kas lieka tavo</h2>
+    <p>Tavo studija gyvena tavo paties arba nuomotame kompiuteryje. Ten ji klauso, kalba ir dirba.</p>
+  </div>
+  <ol class="map" aria-label="Kur keliauja skambutis ir kur kas saugoma">
+    <li><h3>Tavo telefonas</h3><p>„Telegram“ arba bet kuri naršyklė</p></li>
+    <li class="relay"><h3>Mūsų serveris</h3><p>Perduoda užšifruotus skambučius. Naudotojų duomenų nesaugo</p></li>
+    <li class="home"><h3>Tavo studijos kompiuteris</h3><p>Klausa, balsas, darbai ir užšifruoti raktai</p></li>
+    <li class="kept"><h3>Tavo „GitHub“</h3><p>Tavo darbai privačioje saugykloje</p></li>
+    <li class="kept"><h3>Tavo DI paskyra</h3><p>Gauna žodžius, o ne tavo balsą</p></li>
+  </ol>
+  <ul class="four">
     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z"/><path class="key" d="M15.5 25l6 6 11.5-13"/></svg>
-      <h3>Paskutinis žodis</h3><p>Vieša be tavo sutikimo nieko netampa. Skambučio metu pasakyk „taip“ arba paspausk „Allow“.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5h15l11 11v22a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5zM27.5 5.5V13a3.5 3.5 0 0 0 3.5 3.500h7.500M16 35h15"/><rect class="dot" x="15" y="20.5" width="8.5" height="8.5" rx="1.7"/></svg>
+      <h3>Paskutinis žodis</h3><p>Be tavo sutikimo niekas netampa vieša. Skambučio metu pasakyk „taip“ arba paspausk „Leisti“.</p></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5h15l11 11v22a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5zM27.5 5.5V13a3.5 3.5 0 0 0 3.5 3.5h7.5M16 35h15"/><rect class="dot" x="15" y="20.500" width="8.500" height="8.500" rx="1.700"/></svg>
       <h3>Tavo darbai</h3><p>Jie saugomi tavo privačioje „GitHub“ saugykloje, todėl savo studiją bet kada gali perkelti į kitą kompiuterį.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20h20a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5V25a5 5 0 0 1 5-5zM15.5 20v-6a8.500 8.500 0 0 1 17 0v6"/><rect class="dot" x="19.500" y="27" width="9" height="9" rx="1.800"/></svg>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20h20a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5V25a5 5 0 0 1 5-5zM15.5 20v-6a8.5 8.5 0 0 1 17 0v6"/><rect class="dot" x="19.500" y="27" width="9" height="9" rx="1.800"/></svg>
       <h3>Tavo raktai</h3><p>Slaptažodžiai ir prisijungimai laikomi šifruotoje saugykloje. Asistentas gali jais naudotis jų nematydamas.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h5.500a3 3 0 0 1 2.800 2l2.200 6a3 3 0 0 1-.8 3.200L18.500 20A24 24 0 0 0 28 29.500l2.800-3.200a3 3 0 0 1 3.200-.8l6 2.200a3 3 0 0 1 2 2.800V36a6 6 0 0 1-6 6C19 42 6 29 6 12a6 6 0 0 1 6-6z"/><rect class="dot" x="32" y="6" width="10" height="10" rx="2"/></svg>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h5.5a3 3 0 0 1 2.8 2l2.2 6a3 3 0 0 1-.8 3.2L18.5 20A24 24 0 0 0 28 29.5l2.8-3.2a3 3 0 0 1 3.2-.8l6 2.2a3 3 0 0 1 2 2.8V36a6 6 0 0 1-6 6C19 42 6 29 6 12a6 6 0 0 1 6-6z"/><rect class="dot" x="32" y="6" width="10" height="10" rx="2"/></svg>
       <h3>Tavo skambučiai</h3><p>Garsas šifruojamas nuo tavo telefono iki tavo studijos. Mūsų serveris jį tik perduoda ir naudotojų duomenų nesaugo.</p></li>
   </ul>
 </section>
 
-<section class="light types">
-  <div class="head">
-    <h2>Viena studija, iki trijų darbų</h2>
-    <p>Pradžioje pasirink vieną, kitą galėsi pridėti vėliau. Asistentas kalba angliškai, vokiškai, lietuviškai, ispaniškai, prancūziškai, itališkai ir portugališkai.</p>
+<section class="ask" id="questions">
+  <h2>Klausimai prieš pradedant</h2>
+  <div>
+    <details><summary>Kas girdi mano skambučius?</summary><p>Tavo balsas paverčiamas tekstu, o asistento tekstas balsu pačiame tavo studijos kompiuteryje. Skambutis telefoną pasiekia per mūsų serverį, kuris jį perduoda užšifruotą ir naudotojų duomenų nesaugo. Tai, ką pasakai, keliauja kaip tekstas, o tai, ką parodai, kaip vaizdas į DI paslaugą, prie kurios esi prisijungęs, taip pat kaip viskas, ką asistentui rašai.</p></details>
+    <details><summary>Ar mano kompiuteris turi likti įjungtas?</summary><p>Taip, nes studija gyvena jame. Jei kompiuteris miegojo, jam pabudus asistentas atsakys į tai, ką rašei per pastarąją parą, ir pasakys, kodėl tylėjo. Jei neturi kompiuterio, kuris galėtų likti įjungtas, gali jį išsinuomoti iš mūsų pamėnesiui. Kainą pamatysi prieš mokėdamas.</p></details>
+    <details><summary>Kiek tai kainuoja?</summary><p>Savame kompiuteryje „Arietta Studio“ šiandien nemokama. DI prenumerata arba API raktas, kuriuo naudojasi asistentas, yra tavo, ir už jį moki atskirai.</p></details>
+    <details><summary>Ar mano pakviesti žmonės žino, kad kalbasi su DI?</summary><p>Taip. Prieš skambutį jų puslapyje parašyta, kad kalbėsis su DI, o ne su žmogumi, ir kad pokalbis tau užrašomas.</p></details>
+    <details><summary>Ar galiu studiją perkelti arba jos atsisakyti?</summary><p>Tavo studija yra privati saugykla tavo „GitHub“ paskyroje. Į kitą kompiuterį ją bet kada gali perkelti per @AriettaStudioBot. O jei nuspręsi baigti, tai, ką sukūrei, lieka tau.</p></details>
   </div>
-  <dl>
-    <div><dt>Turinys</dt><dd>Vaizdo įrašai „YouTube“, „TikTok“ ir „Instagram“: nuo idėjos ir scenarijaus iki balso, vaizdo ir rezultatų skaičių.</dd></div>
-    <div><dt>Kasdieniai reikalai</dt><dd>Asmeninis asistentas priminimams, paieškoms, dokumentams, projektams ir užrašams.</dd></div>
-    <div><dt>Bendradarbis</dt><dd>Kolega, kuris perpranta tavo darbą ir klientus, dirba kartu su tavimi ir primena, kas dar nebaigta.</dd></div>
-  </dl>
 </section>
 
 <section class="start" id="start">
@@ -181,7 +314,63 @@
     <a href="https://github.com/Arietta-Studio/studio-template">Kas yra studijoje</a>
     <a href="../" hreflang="en" lang="en">English</a>
   </nav>
-  <p>Šis puslapis nenaudoja slapukų ir nieko neįkelia iš kitų svetainių. Vardai ir žinutės paveikslėliuose yra pavyzdžiai, programa juose rodoma anglų kalba.</p>
+  <p>Šis puslapis nenaudoja slapukų ir nieko nesiunčia iš kitų svetainių. Vardai, žinutės ir skambučiai čia yra pavyzdžiai, o balsai sukurti kompiuteriu: „Kokoro“, „Piper“ Thorsten ir Reginutė iš Vilniaus universiteto <a href="https://huggingface.co/datasets/meldynamics/liepa-tts">LIEPA įrašų</a> (CC BY 4.0). Produktų pavadinimai ir logotipai priklauso jų savininkams.</p>
 </footer>
+
+<!-- The example call: the studio's call page in small. call.js runs it; its words, sound and timing are in talk/. -->
+<dialog class="room" id="room" aria-label="Skambučio pavyzdys" data-says="Jungiasi|Klauso|Galvoja|Kalba|Baigta" data-folder="talk/lt">
+  <header>
+    <img src="../img/logo.svg" width="147" height="32" alt="Arietta Studio">
+    <p class="chip"><i></i><span id="state">Jungiasi</span><span id="clock">0:00</span></p>
+  </header>
+  <div class="floor">
+    <div class="talk">
+      <div class="light"><canvas id="light" aria-hidden="true"></canvas></div>
+      <div class="said"><p class="you" id="you"></p><p class="it" id="it"></p></div>
+    </div>
+    <div class="windows" id="windows">
+      <section class="win" id="w-day" hidden><h2>Rytoj</h2>
+        <ul><li><b>9:00</b> Odontologas</li><li id="anna"><b data-then="10:30">9:30</b> Skambutis su Ana</li><li><b>11:00</b> Biudžeto aptarimas</li><li><b>16:00</b> Juodraštis Anai</li></ul></section>
+      <section class="win warm" id="w-ask" hidden><h2>Išsiųsti Anai?</h2>
+        <p>„Labas, Ana, ar galėtume pasikalbėti 10:30 vietoj 9:30?“</p>
+        <p class="keys"><button type="button" data-do="allow">Leisti</button><button type="button" data-do="deny">Neleisti</button></p></section>
+      <section class="win" id="w-anna" hidden><h2>Ana</h2><p>10:30 tinka, iki!</p></section>
+      <section class="win deck" id="w-plan" hidden><h2>Rudens planas</h2>
+        <div class="slide" data-slide="1"><h3>Nuspręsti tris dalykus</h3><ol><li>Kiek vaizdo įrašų per savaitę</li><li>Kurią dieną juos skelbti</li><li>Kas juos montuoja</li></ol></div>
+        <div class="slide" data-slide="2" hidden><h3>Kiek įrašų per savaitę?</h3><ul class="bars"><li><i style="height:34%"></i>1</li><li class="best"><i style="height:78%"></i>2</li><li><i style="height:86%"></i>3</li></ul><small>Peržiūros per savaitę pavasarį pagal įrašų skaičių</small></div>
+        <div class="slide" data-slide="3" hidden><h3>Kas toliau</h3><ul><li>Nuo pirmadienio du įrašai per savaitę</li><li>Ilgasis skelbiamas sekmadienį</li></ul></div>
+        <p class="turn"><button type="button" data-turn="-1" aria-label="Ankstesnė skaidrė">‹</button><span id="slide">1 / 3</span><button type="button" data-turn="1" aria-label="Kita skaidrė">›</button></p></section>
+      <section class="win list" id="w-list" hidden><h2>Pirkiniai</h2>
+        <p class="share">🔗 Dalytis su Ana</p>
+        <label><input type="checkbox"><span>Avižų pienas</span></label><label><input type="checkbox"><span>Pomidorai</span></label><label><input type="checkbox"><span>Kavos pupelės</span></label><label><input type="checkbox"><span>Žvakės šeštadieniui</span></label></section>
+    </div>
+  </div>
+  <div class="ideas" id="ideas" hidden>
+    <button type="button" data-ask="day">Kas manęs laukia rytoj?</button>
+    <button type="button" data-ask="plan">Parodyk rudens planą</button>
+    <button type="button" data-ask="list">Padaryk pirkinių sąrašą</button>
+    <button type="button" data-ask="speak" lang="en">Do you speak English?</button>
+  </div>
+  <div class="after" id="after" hidden>
+    <div class="msg">
+      <p><b>📞 Mūsų pokalbis, <span id="long">0:00</span></b></p>
+      <ul>
+        <li data-if="allow">Skambutis su Ana dabar 10:30, ir ji tai žino</li>
+        <li data-if="deny">Skambutis su Ana lieka 9:30</li>
+        <li data-if="plan">Pradedame nuo dviejų įrašų per savaitę. Dar neaišku, kas montuos</li>
+        <li data-if="list">Pirkinių sąrašu jau gali dalytis</li>
+        <li data-if="speak">Galime kalbėtis ir angliškai</li>
+        <li data-if="none">Šįkart tik pasisveikinome. Kitą kartą ko nors paprašyk</li>
+      </ul>
+    </div>
+    <p>Po tikro skambučio tokia žinutė laukia „Telegram“.</p>
+    <p class="act"><a class="go" href="https://t.me/AriettaStudioBot">Noriu tokio</a><button class="try" type="button" data-do="again">Skambinti dar</button><button class="plain" type="button" data-do="close">Grįžti į puslapį</button></p>
+  </div>
+  <div class="dock" id="dock">
+    <button type="button" id="sound" aria-pressed="true" aria-label="Garsas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button type="button" id="hangup" aria-label="Padėti ragelį"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 13.6c4.8-4.5 12.6-4.5 17.4 0 .4.4.4 1 0 1.4l-2 2a1 1 0 0 1-1.3.1l-2.3-1.6a1 1 0 0 1-.4-.8v-2a10.7 10.7 0 0 0-5.4 0v2a1 1 0 0 1-.4.8L6.6 17a1 1 0 0 1-1.3-.1l-2-2a1 1 0 0 1 0-1.3z"/></svg></button>
+  </div>
+  <p class="made">Pavyzdys su išgalvotais vardais, tikru studijos balsu.</p>
+</dialog>
 </body>
 </html>
