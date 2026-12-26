@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI assistant in Telegram: how to set one up, step by step</title>
+<meta name="description" content="Set up your own AI assistant bot in Telegram, step by step: what you need, what each step asks for, and what to write to it first. About five minutes of your time.">
+<meta name="theme-color" content="#141227">
+<link rel="canonical" href="https://arietta.studio/ai-assistant-telegram/">
+<link rel="alternate" hreflang="en" href="https://arietta.studio/ai-assistant-telegram/">
+<link rel="alternate" hreflang="lt" href="https://arietta.studio/lt/di-asistentas-telegram/">
+<link rel="alternate" hreflang="x-default" href="https://arietta.studio/ai-assistant-telegram/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arietta Studio">
+<meta property="og:title" content="Your own AI assistant in Telegram">
+<meta property="og:description" content="Set up your own AI assistant bot in Telegram, step by step: what you need, what each step asks for, and what to write to it first. About five minutes of your time.">
+<meta property="og:url" content="https://arietta.studio/ai-assistant-telegram/">
+<meta property="og:image" content="https://arietta.studio/ai-assistant-telegram/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="lt_LT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../parts.css">
+<link rel="stylesheet" href="../guide.css">
+<script src="../site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Your own AI assistant in Telegram","description":"Set up your own AI assistant bot in Telegram, step by step: what you need, what each step asks for, and what to write to it first. About five minutes of your time.","inLanguage":"en","url":"https://arietta.studio/ai-assistant-telegram/","mainEntityOfPage":"https://arietta.studio/ai-assistant-telegram/","image":"https://arietta.studio/ai-assistant-telegram/share.jpg","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@id":"https://arietta.studio/#org"},"publisher":{"@id":"https://arietta.studio/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arietta Studio","item":"https://arietta.studio/"},{"@type":"ListItem","position":2,"name":"Your own AI assistant in Telegram","item":"https://arietta.studio/ai-assistant-telegram/"}]},{"@type":"Organization","@id":"https://arietta.studio/#org","name":"Arietta Studio","url":"https://arietta.studio/","logo":"https://arietta.studio/apple-touch-icon.png","sameAs":["https://github.com/Arietta-Studio","https://t.me/AriettaStudioBot"]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+  <a class="logo" href="../"><img src="../img/logo.svg" width="147" height="32" alt="Arietta Studio"></a>
+  <nav aria-label="On this site">
+    <a href="../#day">A day with it</a>
+    <a href="../#voices">Its voice</a>
+    <a href="../#yours">What stays yours</a>
+    <a href="../#questions">Questions</a>
+  </nav>
+  <a class="lang" href="../lt/di-asistentas-telegram/" hreflang="lt" lang="lt" aria-label="LT, lietuviškai">LT</a>
+  <a class="go small" href="https://t.me/AriettaStudioBot">Open Telegram</a>
+</header>
+
+<main id="main">
+<section class="guide-head">
+  <img src="../img/sun.webp" width="900" height="900" alt="">
+  <ol class="path"><li><a href="../">Home</a></li><li><a href="../#guides">Guides</a></li><li>Starting in Telegram</li></ol>
+  <h1>Your own AI assistant in Telegram</h1>
+  <p class="lead">Your assistant lives in a Telegram bot of its own, so there is no new app to learn. You write, send a voice note or a photo, or tap Call. Setting it up takes about five minutes of your time, and this page shows what each step asks for.</p>
+  <time datetime="2026-12-26">Updated on 26 December 2026</time>
+</section>
+
+<section class="guide">
+  <nav class="toc" aria-label="On this page">
+    <a href="#p1">Have these ready</a>
+    <a href="#p2">Set it up</a>
+    <a href="#p3">What to send it</a>
+    <a href="#p4">Four good first messages</a>
+    <a href="#p5">If it goes quiet</a>
+  </nav>
+  <article class="text">
+    <h2 id="p1">Have these ready</h2>
+    <ul class="dots">
+      <li>Telegram, on your phone or computer.</li>
+      <li>A GitHub account. Your studio is saved there, in a private repository.</li>
+      <li>An AI subscription or an API key for your assistant.</li>
+      <li>A computer that stays on, with Docker: Linux, a Mac, or Windows with WSL2. Without one, you can rent a computer from us by the month and see its price before you pay.</li>
+    </ul>
+    <h2 id="p2">Set it up</h2>
+    <ol class="steps">
+      <li><h3>Say what it is for</h3><p>Open @AriettaStudioBot and press Get started. Choose content, general or co-worker, and give your studio a name.</p></li>
+      <li><h3>Connect the computer</h3><p>The bot sends one line. Paste it into a terminal on your computer and press Enter. It downloads about 4 GB, so this is the step to have a coffee with.</p></li>
+      <li><h3>Get your own bot</h3><p>A link makes a Telegram bot for you in two taps. From here on, everything happens in your own bot.</p></li>
+      <li><h3>Sign in to GitHub</h3><p>Your bot shows a short code. Type it on GitHub’s page, and your studio’s private repository is made for you.</p></li>
+      <li><h3>Connect your AI account</h3><p>Sign in on the service’s own page, or paste an API key. The message with the key is deleted from the chat at once.</p></li>
+      <li><h3>Lock the vault</h3><p>Choose a master password for your passwords and keys. Keep it somewhere safe: nobody can recover it, not even us.</p></li>
+      <li><h3>Say hi</h3><p>Your assistant sends its first voice note and a Call button. Choose its name and the language you like best together.</p></li>
+    </ol>
+    <h2 id="p3">What to send it</h2>
+    <table>
+      <thead><tr><th scope="col">You send</th><th scope="col">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A message</th><td data-l="What happens">It answers in the same conversation as your calls, so you never have to repeat yourself</td></tr>
+        <tr><th scope="row">A voice note</th><td data-l="What happens">It is written down on your studio’s computer, and the answer comes as a voice note in your language</td></tr>
+        <tr><th scope="row">A photo or a file</th><td data-l="What happens">It looks at it and works with it</td></tr>
+        <tr><th scope="row">/call</th><td data-l="What happens">A button that opens a live call</td></tr>
+        <tr><th scope="row">/app</th><td data-l="What happens">Your home screen: your apps, services and settings</td></tr>
+      </tbody>
+    </table>
+    <h2 id="p4">Four good first messages</h2>
+    <p>For more ideas, see <a href="../what-can-an-ai-assistant-do/">24 things to ask an AI assistant for</a>.</p>
+    <ul class="asks"><li>What can you do for me?</li><li>Let’s speak Lithuanian from now on.</li><li>Remind me tomorrow at nine to call the dentist.</li><li>Make me a shopping list I can share.</li></ul>
+    <h2 id="p5">If it goes quiet</h2>
+    <p>Your assistant works while its computer is on. If the computer was asleep, it answers what you wrote in the last day once it wakes up, and tells you why it was quiet.</p>
+  </article>
+</section>
+
+<section class="guide-end">
+  <h2>Try it yourself</h2>
+  <p>Setting up takes about five minutes of your time, and everything happens in Telegram.</p>
+  <p class="act"><a class="go" href="https://t.me/AriettaStudioBot">Start in Telegram</a><a class="try" href="../#day">See a day with it</a></p>
+  <ul class="reads">
+    <li><a href="../what-can-an-ai-assistant-do/"><h3>What can an AI assistant do for you?</h3><p>24 things to ask for, in words you can say out loud.</p></a></li>
+    <li><a href="../ai-voice-assistant/"><h3>An AI voice assistant that speaks your language</h3><p>How a call goes, and seven voices to hear.</p></a></li>
+    <li><a href="../private-ai-assistant/"><h3>A private AI assistant on your own computer</h3><p>What stays, what leaves and who can read it.</p></a></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 Arietta Studio, MB</p>
+  <nav aria-label="More">
+    <a href="https://t.me/AriettaStudioBot">Telegram</a>
+    <a href="https://github.com/Arietta-Studio">GitHub</a>
+    <a href="https://github.com/Arietta-Studio/studio-template">What is in a studio</a>
+    <a href="../#guides">Guides</a>
+    <a href="../lt/di-asistentas-telegram/" hreflang="lt" lang="lt">Lietuviškai</a>
+  </nav>
+  <p>This page sets no cookies and loads nothing from other sites. The names, messages and calls on it are examples, and the voices are computer-made: Kokoro, Piper’s Thorsten, and Reginutė from Vilnius University’s <a href="https://huggingface.co/datasets/meldynamics/liepa-tts">LIEPA recordings</a> (CC BY 4.0). Product names and logos belong to their owners.</p>
+</footer>
+</body>
+</html>
