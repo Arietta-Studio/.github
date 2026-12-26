@@ -1,4 +1,4 @@
-/* After the day: the voices, the three jobs, what stays the owner's, the questions, and how to start. */
+/* What comes after the scenes: the voices, the three jobs, what stays the owner's, the questions, and how to start. */
 .voices { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 7vw, 120px); padding-block: clamp(70px, 9vw, 140px); background: linear-gradient(var(--navy), var(--deep)); }
 .head p { margin-top: 22px; max-width: 32rem; }
 #hellos button { display: flex; align-items: baseline; gap: 20px; width: 100%; padding: 13px 0; border-bottom: 1px solid var(--edge); text-align: left; transition: color .25s; }
@@ -41,11 +41,6 @@
   background: radial-gradient(circle, var(--lilac) 2px, transparent 2.5px) 0 0 / 16px 4px; animation: flow 1s linear infinite; }
 .map .relay::before { right: calc(100% + 2px); }
 @keyframes flow { to { background-position-x: 16px; } }
-.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(28px, 3vw, 52px); margin-top: clamp(52px, 6vw, 88px); }
-.four svg { width: 44px; height: 44px; margin-bottom: 16px; fill: none; stroke: var(--white); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-.four .key { stroke: var(--lilac); }
-.four .dot { fill: var(--blue); stroke: none; }
-.four p { margin-top: 6px; }
 
 .ask { color-scheme: light; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 7vw, 120px); align-items: start; padding-block: clamp(70px, 9vw, 140px); background: #f3eefa; color: #45425e; }
 .ask h2 { color: var(--navy); font-size: clamp(34px, 4vw, 54px); }
@@ -58,6 +53,7 @@
 .ask details p { padding: 0 48px 28px 0; }
 
 .start { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 7vw, 120px); align-items: start; padding-block: clamp(70px, 9vw, 140px); background: radial-gradient(60vmax 40vmax at 100% 0, rgba(74, 66, 150, .45), transparent 70%); }
+.start .lead { margin-top: 20px; max-width: 34rem; }
 .start ol { counter-reset: step; margin-top: 48px; display: grid; gap: 38px; }
 .start ol li { position: relative; padding-left: 78px; }
 .start ol li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: -4px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--deep); border: 1px solid var(--edge); color: var(--lilac); font: 600 22px/1 Sora, Manrope, sans-serif; }
@@ -77,7 +73,6 @@ footer p:last-child { flex-basis: 100%; max-width: 62rem; }
 
 :is(.jobs, .ask) :focus-visible { outline-color: #2f6690; }
 @media (max-width: 1080px) {
-  .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* the way of a call, from above down */
   .map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 20px; }
   .map li, .map li:nth-child(-n+3) { grid-row: auto; grid-column: 1 / -1; min-height: 0; }
@@ -93,10 +88,14 @@ footer p:last-child { flex-basis: 100%; max-width: 62rem; }
 }
 @media (max-width: 480px) {
   .qr { display: none; }  /* this is the phone */
-  .four { grid-template-columns: minmax(0, 1fr); }
   .start ol li { padding-left: 64px; }
   .start ol li::before { width: 46px; height: 46px; }
   .map li { padding: 20px 18px; }
   .map .kept h3 { font-size: 18px; }
   #hellos button { gap: 14px; }
+}
+@media (max-width: 350px) {
+  #hellos button { gap: 10px; }
+  #hellos span { font-size: 21px; white-space: nowrap; }
+  #hellos small { font-size: 14px; }
 }

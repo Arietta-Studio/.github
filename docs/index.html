@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arietta Studio: a personal AI assistant you can call</title>
-<meta name="description" content="Your own AI assistant that you call or write to in Telegram. It works on its own computer, sees the screen you share, builds small apps and asks before it acts.">
+<meta name="description" content="An AI assistant you can call. Tell it what needs doing: it books, builds slides and small apps, talks to your guests and checks with you first. Free on your own computer.">
 <meta name="theme-color" content="#141227">
 <link rel="canonical" href="https://arietta.studio/">
 <link rel="alternate" hreflang="en" href="https://arietta.studio/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arietta Studio">
 <meta property="og:title" content="An AI assistant you can call">
-<meta property="og:description" content="Call it or write to it in Telegram. It has its own computer to work on, and nothing goes public without your OK.">
+<meta property="og:description" content="“Hi, I’m Miko. I’m what happens when a voice bot finally goes to therapy.”">
 <meta property="og:url" content="https://arietta.studio/">
 <meta property="og:image" content="https://arietta.studio/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,13 +26,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<noscript><style>.try, .tap, .hint { display: none !important; }</style></noscript>
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="day.css">
+<link rel="stylesheet" href="scenes.css">
 <link rel="stylesheet" href="parts.css">
 <link rel="stylesheet" href="guide.css">
 <script src="site.js" defer></script>
-<noscript><style>.try, .tap, .hint { display: none !important; }</style></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://arietta.studio/#org","name":"Arietta Studio","url":"https://arietta.studio/","logo":"https://arietta.studio/apple-touch-icon.png","sameAs":["https://github.com/Arietta-Studio","https://t.me/AriettaStudioBot"]},{"@type":"WebSite","@id":"https://arietta.studio/#site","name":"Arietta Studio","url":"https://arietta.studio/","inLanguage":["en","lt"],"publisher":{"@id":"https://arietta.studio/#org"}},{"@type":"SoftwareApplication","@id":"https://arietta.studio/#app","name":"Arietta Studio","description":"Your own AI assistant that you call or write to in Telegram. It works on its own computer, sees the screen you share, builds small apps and asks before it acts.","url":"https://arietta.studio/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","lt","de","es","fr","it","pt"],"image":"https://arietta.studio/og-image.jpg","publisher":{"@id":"https://arietta.studio/#org"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which languages does it speak?","acceptedAnswer":{"@type":"Answer","text":"English, Lithuanian, German, Spanish, French, Italian and Portuguese. It answers in the one you use, and you can change it in the middle of a call. The call page is in English or Lithuanian; setting up is in English for now."}},{"@type":"Question","name":"Who hears my calls?","acceptedAnswer":{"@type":"Answer","text":"Your voice is turned into words, and its words into a voice, on your studio’s own computer. The call reaches your phone through our relay, which passes it on encrypted and keeps no user data. What you say goes as text, and what you show as a picture, to the AI service you signed in with, like anything you write to your assistant."}},{"@type":"Question","name":"Does my computer have to stay on?","acceptedAnswer":{"@type":"Answer","text":"Yes, your studio lives on it. If it was asleep, your assistant answers what you wrote in the last day once it wakes up, and tells you why it was quiet. If you have no computer that can stay on, you can rent one from us by the month, and you see its price before you pay."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"On your own computer Arietta Studio is free today. The AI subscription or API key your assistant works with is yours, and you pay for it yourself."}},{"@type":"Question","name":"Do the people I invite know it is an AI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Before the call their page says that they talk with an AI, not a person, and that what is said is written down for you."}},{"@type":"Question","name":"Can I move my studio, or leave?","acceptedAnswer":{"@type":"Answer","text":"Your studio is a private repository in your own GitHub account. Move it to another computer through @AriettaStudioBot whenever you like. If you stop, what you made stays with you."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://arietta.studio/#org","name":"Arietta Studio","url":"https://arietta.studio/","logo":"https://arietta.studio/apple-touch-icon.png","sameAs":["https://github.com/Arietta-Studio","https://t.me/AriettaStudioBot"]},{"@type":"WebSite","@id":"https://arietta.studio/#site","name":"Arietta Studio","url":"https://arietta.studio/","inLanguage":["en","lt"],"publisher":{"@id":"https://arietta.studio/#org"}},{"@type":"SoftwareApplication","@id":"https://arietta.studio/#app","name":"Arietta Studio","description":"An AI assistant you can call. Tell it what needs doing: it books, builds slides and small apps, talks to your guests and checks with you first. Free on your own computer.","url":"https://arietta.studio/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","lt","de","es","fr","it","pt"],"image":"https://arietta.studio/og-image.jpg","publisher":{"@id":"https://arietta.studio/#org"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How is it different from the AI I already use?","acceptedAnswer":{"@type":"Answer","text":"It gets things done, not just answered. It works in the background while you’re busy, uses the services you connect, remembers what you talked about, reminds you, and can talk to other people for you. And you can simply call it."}},{"@type":"Question","name":"Which languages does it speak?","acceptedAnswer":{"@type":"Answer","text":"English, Lithuanian, German, Spanish, French, Italian and Portuguese. It answers in the one you use, and you can switch in the middle of a call. The call page is in English or Lithuanian. Setting up and the page your guests call from are in English for now."}},{"@type":"Question","name":"Who can hear my calls?","acceptedAnswer":{"@type":"Answer","text":"Nobody gets the sound. Your own computer turns it into text, and our server only passes the encrypted call on and keeps no user data. The text, and whatever you show on your screen, goes to the AI service you signed in with, like anything you write to it."}},{"@type":"Question","name":"Does my computer have to stay on?","acceptedAnswer":{"@type":"Answer","text":"Yes, because that’s where your assistant lives. If the computer was asleep, it answers everything you wrote in the last day once it wakes up. If you have no computer that can stay on, you can rent one from us."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"On your own computer Arietta Studio is free today. You only pay for the AI subscription or API key, and you pay its provider, not us. A computer from us costs extra, and you see the price before you pay."}},{"@type":"Question","name":"Will people know they’re talking to an AI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Before the call, the page tells them that they’ll be talking to an AI, not a person, and that what is said is written down for you."}},{"@type":"Question","name":"What if I change my mind?","acceptedAnswer":{"@type":"Answer","text":"Miko will take it well. He’s been to therapy. Everything you made together stays in your own GitHub account, and if you only change computers, your assistant moves with you."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -40,64 +40,64 @@
 <header class="top">
   <a class="logo" href="./"><img src="img/logo.svg" width="147" height="32" alt="Arietta Studio"></a>
   <nav aria-label="On this page">
-    <a href="#day">A day with it</a>
-    <a href="#voices">Its voice</a>
-    <a href="#yours">What stays yours</a>
+    <a href="#see">What it does</a>
+    <a href="#voices">Languages</a>
+    <a href="#yours">Privacy</a>
     <a href="#questions">Questions</a>
+    <a href="#start">How to start</a>
   </nav>
   <a class="lang" href="lt/" hreflang="lt" lang="lt" aria-label="LT, lietuviškai">LT</a>
-  <a class="go small" href="https://t.me/AriettaStudioBot">Open Telegram</a>
+  <a class="go small" href="https://t.me/AriettaStudioBot">Try it free</a>
 </header>
 
 <main id="main">
 <section class="hero">
   <div class="words">
     <h1>An AI assistant you can call</h1>
-    <p class="lead">Talk to it like you would to a colleague. It has its own computer, so it does the work, shows you what it made and asks when a decision is yours.</p>
+    <p class="motto">“Hi, I’m Miko. I’m what happens when a voice bot finally goes to therapy.”</p>
+    <p class="lead">Tell it what you need, the way you’d tell a colleague. It does the work, shows you the result and asks when the decision is yours.</p>
     <p class="act">
-      <a class="go" href="https://t.me/AriettaStudioBot">Start in Telegram</a>
-      <a class="try" href="#day">See a day with it</a>
+      <a class="go" href="https://t.me/AriettaStudioBot">Try it free</a>
+      <a class="try" href="#see">See what it does</a>
     </p>
-    <p class="fine">Start opens @AriettaStudioBot. Setting up takes about five minutes of your time.</p>
   </div>
-  <!-- The assistant's light, as on the call page: a film. -->
+  <!-- The assistant's light, as on the call page: a film. A tap on it, and it says hello. -->
   <div class="orb">
     <video id="film" width="720" height="720" muted loop playsinline preload="none" poster="img/orb.webp" aria-hidden="true" tabindex="-1">
       <source src="img/orb.webm" type='video/webm; codecs="av01.0.04M.10"'>
       <source src="img/orb.mp4" type="video/mp4">
     </video>
+    <button class="hear" type="button" data-voice="miko-en"><span>Hear Miko</span></button>
   </div>
 </section>
 
-<section class="dawn" id="day">
-  <img src="img/sun.webp" width="900" height="900" alt="" class="sun" loading="lazy" decoding="async">
-  <h2>One day with it</h2>
-  <p>In the chat, on a call and while you do something else, it is the same assistant and it remembers. This is a Tuesday.</p>
+<section class="dawn" id="see">
+  <h2>You’re still talking. It’s already working.</h2>
+  <p>Slides, numbers and documents come up right there on the call. Interrupt, change your mind, ask again.</p>
+  <!-- The picture is the call's end; site.js lays the film of that call over it. -->
+  <div class="call" data-film="call" data-film-phone="call-mobile"><picture>
+    <source media="(max-width: 700px)" srcset="img/call-mobile.webp" width="780" height="1688">
+    <img src="img/call.webp" srcset="img/call-1200.webp 1200w, img/call.webp 2000w" sizes="(max-width: 1240px) 92vw, 1160px" width="2000" height="1187" loading="lazy" decoding="async" alt="A call: Miko shows a slide about what sells in the café before ten, and suggests opening half an hour earlier.">
+  </picture></div>
 </section>
 
 <section class="scene morning">
   <div class="tell">
-    <time datetime="08:00">8:00</time>
-    <h3>Your day, before you ask</h3>
-    <p>When the day has something in it, one short message says what is on, what moved and who still owes you an answer. Read it, listen to it, or tap Call and talk it through.</p>
+    <p class="asked">“Book me a dentist, Thursday after work.”</p>
+    <h3>It sorts things out online</h3>
+    <p>It opens a real browser, finds the page and fills in the form while you watch. You can take over at any moment.</p>
+    <p>It won’t buy, post or delete anything until you say yes.</p>
   </div>
   <div class="see">
-    <div class="msg wide">
-      <p class="who"><img src="img/face.webp" width="160" height="160" alt="" loading="lazy">Miko <small>your bot in Telegram</small></p>
-      <p><b>☀️ Today</b></p>
-      <p>You’re at the dentist at 9:00, so I moved the call with Anna to 10:30. The budget review is at 11:00.</p>
-      <p>Tomas still owes you the quote for the kitchen.</p>
-      <p class="keys"><span>📞 Call</span><span>🔊 Listen</span></p>
-    </div>
+    <div class="phone"><img src="img/booking.webp" width="780" height="1688" loading="lazy" decoding="async" alt="On a phone: Miko has the clinic’s booking page open, with Thursday 17:40 chosen, and asks whether to take it."></div>
   </div>
 </section>
 
 <section class="scene services">
   <div class="tell">
-    <time datetime="09:50">9:50</time>
-    <p class="asked">“Did the payment from Jonas come in?”</p>
-    <h3>It looks in the services you use</h3>
-    <p>You connect them on your home screen, and your assistant never sees a password or a key. It asks before it changes or sends anything there, until you say otherwise.</p>
+    <p class="asked">“Did Jonas pay?”</p>
+    <h3>It knows where to look</h3>
+    <p>Connect your mail, calendar, payments and other services, then just ask. It never sees your passwords.</p>
   </div>
   <div class="see">
     <ul class="icons">
@@ -115,26 +115,25 @@
       <li><img src="img/apps/zapier.svg" width="48" height="48" alt="Zapier" loading="lazy"></li>
     </ul>
     <div class="msg">
-      <p>Yes, 640 € at 8:52 this morning, in Stripe. That settles invoice 0141.</p>
+      <p>Yes, €640 came in at 8:52 this morning. That invoice is settled.</p>
     </div>
   </div>
 </section>
 
 <section class="scene guests">
   <div class="tell">
-    <time datetime="11:40">11:40</time>
-    <p class="asked">“Make a link for Jonas about the website.”</p>
-    <h3>Other people can call it too</h3>
-    <p>Jonas opens the link and talks with your assistant in his browser, with no account and nothing to install. On that call it knows only what you wrote for him: none of your chats, files or mail.</p>
-    <p>What he asks for comes to you as a question. You can join the call, or end it, at any time.</p>
+    <p class="asked">“Talk to Jonas about the website.”</p>
+    <h3>It talks to people for you</h3>
+    <p>Send Jonas a link, and he can call your assistant from his browser. No account, no app.</p>
+    <p>On that call it knows only what you told it beforehand. When Jonas asks for something, you decide.</p>
   </div>
   <div class="see phones">
     <div class="phone"><img src="img/guest-invite.webp" width="780" height="1688" loading="lazy" decoding="async" alt="What a guest sees first: Alex invited you to talk with Miko, their AI assistant, about the new website."></div>
     <div class="phone"><img src="img/guest-call.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A guest’s call: Jonas asks for a meeting on Tuesday, and the page shows that the question is waiting for Alex’s answer."></div>
     <div class="msg">
       <p><b>🙋 Jonas asks</b></p>
-      <p>Meet on Tuesday at 15:00, half an hour</p>
-      <p class="keys"><span>✅ Yes</span><span>❌ No</span></p>
+      <p>Can we meet on Tuesday at 15:00?</p>
+      <p class="keys"><button type="button" data-reply="Told Jonas: see you on Tuesday at 15:00.">✅ Yes</button><button type="button" data-reply="Told Jonas that Tuesday doesn’t work. Politely.">❌ No</button></p>
     </div>
   </div>
 </section>
@@ -142,33 +141,31 @@
 <section class="two">
   <div class="scene">
     <div class="tell">
-      <time datetime="13:15">13:15</time>
-      <p class="asked">“Make me a shopping list I can share with Anna.”</p>
-      <h3>It builds you a small app</h3>
-      <p>Expenses, a habit tracker, a price watch: ask for what you need. Your apps open inside Telegram and on a call, and Anna gets hers through a link.</p>
+      <p class="asked">“Make a shopping list Nora can see too.”</p>
+      <h3>It makes you an app</h3>
+      <p>For shopping, spending, training or anything else. You open it in Telegram, and Nora gets a link.</p>
     </div>
     <div class="see cut">
-      <div class="phone"><img src="img/home.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The home screen inside Telegram: the integrations and the apps Reminders, Shopping, Water, Notes, Expenses and To do."></div>
+      <div class="phone"><img src="img/list.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A shopping list app shared with Nora: milk and bread are ticked off, avocados are there twice."></div>
     </div>
   </div>
   <div class="scene">
     <div class="tell">
-      <time datetime="14:30">14:30</time>
-      <p class="asked">“Why doesn’t this invoice add up?”</p>
-      <h3>It sees the screen you share</h3>
-      <p>On a computer, share a window, a tab or the whole screen, and ask out loud. It can only look, never click, and Pause hides what is private.</p>
+      <p class="asked">“Why doesn’t this add up?”</p>
+      <h3>It sees what you show it</h3>
+      <p>Share your screen and ask out loud. It only looks and never clicks.</p>
     </div>
     <div class="see desk">
-      <div class="paper" role="img" aria-label="An invoice for website design 800, photos 420 and hosting 200, with 1,240 as its total. The total is ringed.">
+      <div class="paper" role="img" aria-label="An invoice for coffee beans 800, milk 420 and cups 200, with 1,240 as its total. The total is ringed.">
         <p><b>Invoice 0142</b><span>EUR</span></p>
-        <p>Website design<span>800</span></p>
-        <p>Photos, one day<span>420</span></p>
-        <p>Hosting, one year<span>200</span></p>
+        <p>Coffee beans<span>800</span></p>
+        <p>Milk<span>420</span></p>
+        <p>Cups<span>200</span></p>
         <p class="total"><b>Total</b><span><b>1,240</b></span></p>
       </div>
       <div class="float">
         <img src="img/face.webp" width="160" height="160" alt="" loading="lazy">
-        <p>The three lines make 1,420. Two digits have changed places.</p>
+        <p>It should be 1,420. Somebody swapped two digits.</p>
       </div>
     </div>
   </div>
@@ -176,38 +173,30 @@
 
 <section class="scene recap">
   <div class="tell">
-    <time datetime="17:30">17:30</time>
-    <h3>What you agreed gets done</h3>
-    <p>A minute after a call you get a short recap: what you decided, what it does and what you do. It ticks off its own part as it goes, and reminds you of yours at the time you said.</p>
+    <h3>Nothing gets forgotten</h3>
+    <p>After the call you get a short recap: what you decided, what it’s doing and what’s left for you. It finishes its part, and reminds you about yours.</p>
+    <p class="act"><a class="go" href="https://t.me/AriettaStudioBot">Try it free</a></p>
   </div>
   <div class="see">
     <div class="msg wide">
       <p><b>📞 Our call, 12 min</b></p>
-      <p>Glossy it is. The poster goes out tonight.</p>
-      <p><b>Decided</b><br>Glossy paper, launch on Thursday at 10:00</p>
-      <p><b>I’m on it</b><br>✅ Send the poster to the printer: <i>42 €, ready on Wednesday</i><br>⏳ Book the studio for Wednesday</p>
-      <p><b>For you</b></p>
-      <label><input type="checkbox"><span>Send Anna the contract <small>by 17:00 tomorrow</small></span></label>
-      <label><input type="checkbox"><span>Pick the opening song</span></label>
+      <p><b>We decided</b><br>From Monday the café opens at 7:30.</p>
+      <p><b>I’m on it</b><br>✅ Changed the hours on the website<br>⏳ Making a sign for the door</p>
+      <p><b>Left for you</b></p>
+      <label><input type="checkbox"><span>Tell Nora <small>by Friday</small></span></label>
+      <label><input type="checkbox"><span>Go to bed earlier</span></label>
     </div>
   </div>
 </section>
 
-<section class="night">
-  <img src="img/moon.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
-  <time datetime="22:00">22:00</time>
-  <h3>At night it stays quiet</h3>
-  <p>Until eight, nothing that can wait makes a sound. What it finished meanwhile is in tomorrow’s message.</p>
-</section>
-
 <section class="voices" id="voices">
   <div class="head">
-    <h2>Choose how it sounds</h2>
-    <p>It speaks seven languages, and answers in the one you use. Each comes with a voice of its own, and there are more to choose from in the settings. Tap one to hear it.</p>
+    <h2>It speaks seven languages</h2>
+    <p>It answers in the one you use, and you can switch in the middle of a call. Tap one to hear it. There are more voices in the settings.</p>
   </div>
   <ul id="hellos">
-    <li><button type="button" data-voice="en"><span lang="en">Hey, it’s me.</span><small>English</small></button></li>
     <li><button type="button" data-voice="lt"><span lang="lt">Labas, čia aš.</span><small>Lithuanian</small></button></li>
+    <li><button type="button" data-voice="en"><span lang="en">Hey, it’s me.</span><small>English</small></button></li>
     <li><button type="button" data-voice="de"><span lang="de">Hey, ich bin’s.</span><small>German</small></button></li>
     <li><button type="button" data-voice="es"><span lang="es">Hola, soy yo.</span><small>Spanish</small></button></li>
     <li><button type="button" data-voice="fr"><span lang="fr">Salut, c’est moi.</span><small>French</small></button></li>
@@ -217,40 +206,30 @@
 </section>
 
 <section class="jobs">
-  <h2>One studio, up to three jobs</h2>
-  <p class="lead">Pick one when you start and add another later.</p>
+  <h2>Pick its job</h2>
+  <p class="lead">Start with one. You can add the others later.</p>
   <ul>
-    <li><h3>Content</h3><p>Videos for YouTube, TikTok and Instagram, from the idea and the script to the voice, the picture and the numbers afterwards.</p>
-      <p class="asked">“Plan next week’s videos.”</p><p class="asked">“Which one did people watch to the end?”</p></li>
-    <li><h3>General</h3><p>A personal assistant for reminders, research, documents, projects and notes.</p>
+    <li><h3>Personal assistant</h3><p>Reminds you, looks things up and keeps your documents, projects and notes in order.</p>
       <p class="asked">“Find three quiet hotels in Vilnius.”</p><p class="asked">“What did we say about the flat?”</p></li>
-    <li><h3>Co-worker</h3><p>A colleague that learns your job and your clients, does the work with you and follows up.</p>
+    <li><h3>Video maker</h3><p>Makes videos for YouTube, TikTok and Instagram, from the idea and the script to the edit and the numbers.</p>
+      <p class="asked">“Plan next week’s videos.”</p><p class="asked">“Which one did people watch to the end?”</p></li>
+    <li><h3>Colleague</h3><p>Learns your work and your clients, prepares offers and keeps track of who still owes an answer.</p>
       <p class="asked">“Get the offer for Jonas ready.”</p><p class="asked">“Who still owes us an answer?”</p></li>
   </ul>
 </section>
 
 <section class="yours" id="yours">
   <div class="head">
-    <h2>What stays yours</h2>
-    <p>Your studio lives on a computer of your own, or one you rent. It hears, speaks and works there.</p>
+    <h2>It lives on your computer</h2>
+    <p>That’s where it listens, talks and works. Calls travel encrypted, and everything you make stays in your own private GitHub repository.</p>
   </div>
   <ol class="map" aria-label="Where a call goes and where things are kept">
-    <li><h3>Your phone</h3><p>Telegram, or any browser</p></li>
-    <li class="relay"><h3>Our relay</h3><p>Passes calls on, sealed. Keeps no user data</p></li>
-    <li class="home"><h3>Your studio’s computer</h3><p>Hearing, voice, work and your encrypted keys</p></li>
-    <li class="kept"><h3>Your GitHub</h3><p>Your work, in a private repository</p></li>
-    <li class="kept"><h3>Your AI account</h3><p>Gets the words to think about, not your voice</p></li>
+    <li><h3>Your phone</h3><p>Call from Telegram or any browser</p></li>
+    <li class="relay"><h3>Our server</h3><p>Passes the encrypted call on and keeps no user data</p></li>
+    <li class="home"><h3>Your computer</h3><p>Your assistant and its encrypted passwords</p></li>
+    <li class="kept"><h3>Your GitHub</h3><p>Everything you make, in a private repository</p></li>
+    <li class="kept"><h3>Your AI account</h3><p>Gets the text, never your voice</p></li>
   </ol>
-  <ul class="four">
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z"/><path class="key" d="M15.5 25l6 6 11.5-13"/></svg>
-      <h3>The last word</h3><p>Nothing goes public without your OK. On a call you say yes, or tap Allow.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5h15l11 11v22a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5zM27.5 5.5V13a3.5 3.5 0 0 0 3.5 3.5h7.5M16 35h15"/><rect class="dot" x="15" y="20.500" width="8.500" height="8.500" rx="1.700"/></svg>
-      <h3>Your work</h3><p>It is saved to your own private GitHub repository, so you can move your studio to another computer at any time.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20h20a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5V25a5 5 0 0 1 5-5zM15.5 20v-6a8.5 8.5 0 0 1 17 0v6"/><rect class="dot" x="19.500" y="27" width="9" height="9" rx="1.800"/></svg>
-      <h3>Your keys</h3><p>Passwords and logins sit in an encrypted vault. Your assistant can use them without seeing them.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h5.5a3 3 0 0 1 2.8 2l2.2 6a3 3 0 0 1-.8 3.2L18.5 20A24 24 0 0 0 28 29.5l2.8-3.2a3 3 0 0 1 3.2-.8l6 2.2a3 3 0 0 1 2 2.8V36a6 6 0 0 1-6 6C19 42 6 29 6 12a6 6 0 0 1 6-6z"/><rect class="dot" x="32" y="6" width="10" height="10" rx="2"/></svg>
-      <h3>Your calls</h3><p>The sound is encrypted from your phone to your studio. Our relay passes it on and keeps no user data.</p></li>
-  </ul>
 </section>
 
 <section class="guides" id="guides">
@@ -264,35 +243,37 @@
 </section>
 
 <section class="ask" id="questions">
-  <h2>Questions before you start</h2>
+  <h2>Questions people ask</h2>
   <div>
-    <details><summary>Which languages does it speak?</summary><p>English, Lithuanian, German, Spanish, French, Italian and Portuguese. It answers in the one you use, and you can change it in the middle of a call. The call page is in English or Lithuanian; setting up is in English for now.</p></details>
-    <details><summary>Who hears my calls?</summary><p>Your voice is turned into words, and its words into a voice, on your studio’s own computer. The call reaches your phone through our relay, which passes it on encrypted and keeps no user data. What you say goes as text, and what you show as a picture, to the AI service you signed in with, like anything you write to your assistant.</p></details>
-    <details><summary>Does my computer have to stay on?</summary><p>Yes, your studio lives on it. If it was asleep, your assistant answers what you wrote in the last day once it wakes up, and tells you why it was quiet. If you have no computer that can stay on, you can rent one from us by the month, and you see its price before you pay.</p></details>
-    <details><summary>What does it cost?</summary><p>On your own computer Arietta Studio is free today. The AI subscription or API key your assistant works with is yours, and you pay for it yourself.</p></details>
-    <details><summary>Do the people I invite know it is an AI?</summary><p>Yes. Before the call their page says that they talk with an AI, not a person, and that what is said is written down for you.</p></details>
-    <details><summary>Can I move my studio, or leave?</summary><p>Your studio is a private repository in your own GitHub account. Move it to another computer through @AriettaStudioBot whenever you like. If you stop, what you made stays with you.</p></details>
+    <details><summary>How is it different from the AI I already use?</summary><p>It gets things done, not just answered. It works in the background while you’re busy, uses the services you connect, remembers what you talked about, reminds you, and can talk to other people for you. And you can simply call it.</p></details>
+    <details><summary>Which languages does it speak?</summary><p>English, Lithuanian, German, Spanish, French, Italian and Portuguese. It answers in the one you use, and you can switch in the middle of a call. The call page is in English or Lithuanian. Setting up and the page your guests call from are in English for now.</p></details>
+    <details><summary>Who can hear my calls?</summary><p>Nobody gets the sound. Your own computer turns it into text, and our server only passes the encrypted call on and keeps no user data. The text, and whatever you show on your screen, goes to the AI service you signed in with, like anything you write to it.</p></details>
+    <details><summary>Does my computer have to stay on?</summary><p>Yes, because that’s where your assistant lives. If the computer was asleep, it answers everything you wrote in the last day once it wakes up. If you have no computer that can stay on, you can rent one from us.</p></details>
+    <details><summary>What does it cost?</summary><p>On your own computer Arietta Studio is free today. You only pay for the AI subscription or API key, and you pay its provider, not us. A computer from us costs extra, and you see the price before you pay.</p></details>
+    <details><summary>Will people know they’re talking to an AI?</summary><p>Yes. Before the call, the page tells them that they’ll be talking to an AI, not a person, and that what is said is written down for you.</p></details>
+    <details><summary>What if I change my mind?</summary><p>Miko will take it well. He’s been to therapy. Everything you made together stays in your own GitHub account, and if you only change computers, your assistant moves with you.</p></details>
   </div>
 </section>
 
 <section class="start" id="start">
   <div class="how">
-    <h2>Start in Telegram</h2>
+    <h2>Call it today</h2>
+    <p class="lead">On your own computer it’s free, and it takes about five minutes to set up.</p>
     <ol>
-      <li><h3>Say what your studio is for</h3><p>Open @AriettaStudioBot, press Get started and answer two short questions.</p></li>
-      <li><h3>Give it a computer</h3><p>Your own is free: a Mac, Windows or Linux computer with Docker that stays on. You paste one line and it sets itself up. Or rent one from us by the month.</p></li>
-      <li><h3>Sign in and say hi</h3><p>You get a Telegram bot of your own. Sign in to GitHub and to your AI there, then choose your assistant’s name together.</p></li>
+      <li><h3>Write to @AriettaStudioBot</h3><p>Press Get started in Telegram and answer two short questions.</p></li>
+      <li><h3>Paste one line</h3><p>A Mac, Windows or Linux computer with Docker will do, and the rest installs itself. Don’t have one? Rent it from us.</p></li>
+      <li><h3>Give it a name</h3><p>Miko is taken, but Gertrude is still free.</p></li>
     </ol>
   </div>
   <aside class="need">
     <a class="qr" href="https://t.me/AriettaStudioBot"><img src="img/qr.svg" width="148" height="148" loading="lazy" alt="QR code that opens @AriettaStudioBot in Telegram"><span>Scan it with your phone</span></a>
-    <h3>You will need</h3>
+    <h3>What you need</h3>
     <ul>
-      <li>Telegram, on your phone or computer</li>
-      <li>A GitHub account, where your studio is saved</li>
-      <li>An AI subscription or API key for your assistant</li>
+      <li>Telegram on your phone or computer</li>
+      <li>A GitHub account, where your work is kept</li>
+      <li>An AI subscription or API key</li>
     </ul>
-    <a class="go" href="https://t.me/AriettaStudioBot">Open @AriettaStudioBot</a>
+    <a class="go" href="https://t.me/AriettaStudioBot">Try it free</a>
   </aside>
 </section>
 </main>
@@ -306,7 +287,7 @@
     <a href="#guides">Guides</a>
     <a href="lt/" hreflang="lt" lang="lt">Lietuviškai</a>
   </nav>
-  <p>This page sets no cookies and loads nothing from other sites. The names, messages and calls on it are examples, and the voices are computer-made: Kokoro, Piper’s Thorsten, and Reginutė from Vilnius University’s <a href="https://huggingface.co/datasets/meldynamics/liepa-tts">LIEPA recordings</a> (CC BY 4.0). Product names and logos belong to their owners.</p>
+  <p>This page sets no cookies and loads nothing from other sites. The names, messages and calls on it are examples, and the voices are computer-made: Kokoro, Supertonic and Piper’s Thorsten. Product names and logos belong to their owners.</p>
 </footer>
 </body>
 </html>
