@@ -1,12 +1,13 @@
 /* A guide: one page that answers one question. The head is the night of the first screen, the text is on the day's light. */
-.guide-head { position: relative; padding-block: clamp(28px, 4vw, 60px) clamp(56px, 7vw, 104px); overflow: clip; }
+.guide-head { position: relative; margin-top: -84px; padding-block: calc(84px + clamp(28px, 4vw, 60px)) clamp(56px, 7vw, 104px); overflow: clip; }  /* it begins under the header */
+.guide-head:last-child { min-height: 100vh; }  /* the page for a wrong address has nothing else */
 .guide-head::before { content: ""; position: absolute; inset: 0; background: radial-gradient(46vmax 40vmax at 88% 60%, rgba(74, 66, 150, .5), transparent 72%); }
 .guide-head > * { position: relative; }
 .guide-head h1 { max-width: 15em; margin-top: 26px; font-size: clamp(38px, 5vw, 72px); line-height: 1.04; }
 .guide-head .lead { max-width: 42rem; margin-top: 26px; }
 .guide-head .act { margin-top: 26px; }
 .guide-head time { display: block; margin-top: 24px; font: 500 15px/1.5 Manrope, sans-serif; letter-spacing: 0; color: var(--dim); }
-.guide-head img { position: absolute; right: -9vw; top: 50%; width: clamp(280px, 30vw, 460px); translate: 0 -50%; border-radius: 50%; box-shadow: 0 0 90px 10px rgba(199, 178, 219, .4); }
+.guide-head img { position: absolute; right: -9vw; top: 50%; width: clamp(280px, 30vw, 460px); translate: 0 calc(42px - 50%); border-radius: 50%; box-shadow: 0 0 90px 10px rgba(199, 178, 219, .4); }
 .path { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 15px; color: var(--dim); }
 .path a { padding-block: 8px; margin-block: -8px; color: var(--soft); }
 .path li + li::before { content: "/"; margin-right: 10px; color: var(--dim); }
@@ -69,8 +70,8 @@
   .toc { display: none; }
   .guide-head img { opacity: .5; right: -160px; }
 }
+@media (max-width: 860px) { .guide-head img { display: none; } }
 @media (max-width: 640px) {
-  .guide-head img { display: none; }
   .asks { display: grid; justify-items: end; padding-left: 24px; }
   .text h2 { margin-top: 52px; }
   .steps li { padding-left: 58px; }
