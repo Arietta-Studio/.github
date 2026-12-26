@@ -1,6 +1,6 @@
 /* arietta.studio: the brand kit's navy, lilac and blue, as on the call page. Its pink is in the logo only.
    Sora for headlines, Manrope for the rest. Both pages (English, Lithuanian) use these files: site.css (the ground rules,
-   the first screen, messages and phones), day.css (the day), parts.css (what comes after it), call.css (the example call). */
+   the first screen, messages and phones), day.css (the day), parts.css (what comes after it), guide.css (the guides). */
 @font-face { font-family: Sora; src: url("fonts/sora.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: Manrope; src: url("fonts/manrope.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 :root {
@@ -55,7 +55,6 @@ small { font-size: 14px; }
 .go.small { min-height: 44px; padding: 0 20px; border-radius: 22px; font-size: 15px; }
 .try { border: 1.5px solid rgba(199, 178, 219, .5); color: var(--white); }
 .try:hover { border-color: var(--lilac); background: rgba(199, 178, 219, .1); }
-.try svg { width: 20px; height: 20px; fill: currentColor; }
 .act { display: flex; flex-wrap: wrap; gap: 14px; }
 
 .top { position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; padding-block: 20px; }
@@ -66,7 +65,7 @@ small { font-size: 14px; }
 .lang { padding-inline: 12px; }
 .top nav a:hover, .lang:hover { color: var(--white); text-decoration: underline; }
 
-/* ── The first screen: the promise, and the light that answers ── */
+/* ── The first screen: the promise, and the light ── */
 .hero {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
   min-height: min(860px, calc(100svh - 84px)); padding-block: 0 90px; overflow-x: clip;
@@ -83,20 +82,10 @@ small { font-size: 14px; }
 .orb { position: relative; display: grid; place-items: center; }
 /* the film ends on navy; its edge fades into whatever is behind it */
 #film {
-  width: min(150%, 940px); max-width: none; height: auto; aspect-ratio: 1; margin: -14% -25%; view-transition-name: light;
+  width: min(150%, 940px); max-width: none; height: auto; aspect-ratio: 1; margin: -14% -25%;
   -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 96%); mask-image: radial-gradient(closest-side, #000 62%, transparent 96%);
 }
 #film::-webkit-media-controls-start-playback-button { display: none; }  /* an iPhone saving power shows the picture, without a play button */
-.tap {
-  position: absolute; width: 124px; height: 124px; border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 4px; color: var(--white);
-  background: radial-gradient(circle at 50% 35%, rgba(20, 18, 39, .54), rgba(20, 18, 39, .7)); border: 1px solid rgba(246, 244, 255, .45);
-  font-weight: 700; transition: transform .4s var(--rise), background .3s;
-}
-.tap:hover { transform: scale(1.07); }
-.tap::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgba(246, 244, 255, .7); animation: invite 3.4s ease-out infinite; }
-.tap svg { width: 30px; height: 30px; fill: currentColor; }
-@keyframes invite { from { transform: scale(1); opacity: .8; } 70%, to { transform: scale(1.7); opacity: 0; } }
-.hint { position: absolute; bottom: 4%; font-size: 16px; color: var(--soft); text-align: center; text-wrap: balance; }
 
 /* ── What it writes, as in Telegram, and the phones it is on ── */
 .msg {
@@ -121,8 +110,6 @@ small { font-size: 14px; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 30px 40px; }
   #film { width: min(142%, 620px); margin: -4% -21% -8%; }
-  .hint { bottom: 0; }
-  .tap { width: 108px; height: 108px; }
 }
 @media (max-width: 480px) {
   .top { padding-block: 14px; }

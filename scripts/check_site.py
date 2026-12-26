@@ -2,8 +2,7 @@
 
 Every file a page names is there, nothing loads from another site, every picture has its size and its words, the two
 languages say the same things in the same places, every page tells search engines its address, its other language and
-what it is about, every voice and every line of the example call has its sound, the first visit stays small, and no
-file is over 500 lines."""
+what it is about, every voice has its sound, the first visit stays small, and no file is over 500 lines."""
 
 import json
 import re
@@ -111,24 +110,11 @@ def check_voices(page: Page) -> list[str]:
             if "data-voice" in given and not (SITE / "voices" / f"{given['data-voice']}.mp3").is_file()]
 
 
-def check_call(language: str, page: Page) -> list[str]:
-    """The example call on the first page: talk/<language>.json has its words, with one sound file for each."""
-    folder = next((given["data-folder"] for _, given in page.tags if "data-folder" in given), "")
-    if folder != f"talk/{language}":
-        return [f"the example call speaks from {folder or 'nowhere'}, not talk/{language}"]
-    lines = json.loads((SITE / f"{folder}.json").read_text(encoding="utf-8"))
-    wrong = [f"no sound for the call's line {name}" for name in lines if not (SITE / f"{folder}-{name}.mp3").is_file()]
-    asked = {given["data-ask"] for _, given in page.tags if "data-ask" in given}
-    return wrong + [f"the call has no answer to {name}" for name in sorted(asked - set(lines))]
-
-
 def check_pair(pair: tuple[str, str], pages: dict, ids: dict) -> list[str]:
     wrong = []
     for language, folder in zip(("en", "lt"), pair):
         page = pages[folder]
         found = [*check_page(language, page, ids), *check_search(page, folder, pair), *check_voices(page)]
-        if pair == PAIRS[0]:
-            found += check_call(language, page)
         wrong += [f"/{folder}: {line}" for line in found]
     one, two = (pages[folder].shape for folder in pair)
     if one != two:
