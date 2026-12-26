@@ -85,14 +85,6 @@ small { font-size: 14px; }
   width: min(150%, 940px); max-width: none; height: auto; aspect-ratio: 1; margin: -14% -25%;
   -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 96%); mask-image: radial-gradient(closest-side, #000 62%, transparent 96%);
 }
-/* a tap on the light, and it says hello (site.js) */
-.hear { position: absolute; inset: 0; margin: auto; width: 62%; max-width: 420px; aspect-ratio: 1; border-radius: 50%; }
-.hear span { position: absolute; left: 50%; bottom: -3%; translate: -50% 0; display: flex; align-items: center; gap: 11px; padding: 12px 20px; border-radius: 99px; background: rgba(28, 25, 60, .74); box-shadow: 0 0 0 1px rgba(199, 178, 219, .38); color: var(--white); font-weight: 600; font-size: 16px; white-space: nowrap; transition: background .2s; }
-.hear span::before { content: ""; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--lilac); }
-.hear.on span::before { width: 11px; height: 12px; border: solid var(--lilac); border-width: 0 4px; }
-.hear:hover span { background: #3a3570; }
-.orb:has(.hear.on) #film { animation: speak .9s ease-in-out infinite; }
-@keyframes speak { 30% { scale: 1.035; } 55% { scale: .99; } 80% { scale: 1.02; } }
 #film::-webkit-media-controls-start-playback-button { display: none; }  /* an iPhone saving power shows the picture, without a play button */
 
 /* ── What it writes, as in Telegram, and the phones it is on ── */
