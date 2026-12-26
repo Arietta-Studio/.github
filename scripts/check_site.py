@@ -20,7 +20,7 @@ PAIRS = [  # every page's folder, in English and in Lithuanian
     ("ai-assistant-telegram/", "lt/di-asistentas-telegram/"),
 ]
 LOADS = {("link", "href"), ("script", "src"), ("img", "src"), ("img", "srcset"), ("source", "src"), ("source", "srcset"), ("video", "poster")}
-FIRST = ("site.css", "kevin.css", "say.css", "parts.css", "guide.css", "site.js", "kevin.js", "img/logo.svg", "img/orb.webp")
+FIRST = ("site.css", "scenes.css", "parts.css", "guide.css", "site.js", "img/logo.svg", "img/orb.webp")
 FIRST_KB = 150  # the page itself, its fonts and FIRST: all that comes before the first screen shows
 
 
