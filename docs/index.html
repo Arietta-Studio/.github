@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arietta Studio: a personal AI assistant you can call</title>
-<meta name="description" content="An AI assistant you can call, on a computer of your own. It speaks seven languages, sees the screen you share, builds small apps and asks before it sends or buys anything.">
+<meta name="description" content="An AI assistant you can call, on a computer of your own. Say what you need in one sentence: it books, builds slides and small apps, reminds you, and asks before it acts.">
 <meta name="theme-color" content="#141227">
 <link rel="canonical" href="https://arietta.studio/">
 <link rel="alternate" hreflang="en" href="https://arietta.studio/">
@@ -12,8 +12,8 @@
 <link rel="alternate" hreflang="x-default" href="https://arietta.studio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arietta Studio">
-<meta property="og:title" content="The voice bot that finally went to therapy">
-<meta property="og:description" content="Meet Miko, an AI assistant you can call. You won’t have to press 1.">
+<meta property="og:title" content="I’m what happens when a voice bot finally goes to therapy">
+<meta property="og:description" content="Call Miko, say what you need and go get a coffee. An AI assistant that lives on your own computer.">
 <meta property="og:url" content="https://arietta.studio/">
 <meta property="og:image" content="https://arietta.studio/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,11 +27,13 @@
 <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="day.css">
+<link rel="stylesheet" href="kevin.css">
+<link rel="stylesheet" href="say.css">
 <link rel="stylesheet" href="parts.css">
 <link rel="stylesheet" href="guide.css">
 <script src="site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://arietta.studio/#org","name":"Arietta Studio","url":"https://arietta.studio/","logo":"https://arietta.studio/apple-touch-icon.png","sameAs":["https://github.com/Arietta-Studio","https://t.me/AriettaStudioBot"]},{"@type":"WebSite","@id":"https://arietta.studio/#site","name":"Arietta Studio","url":"https://arietta.studio/","inLanguage":["en","lt"],"publisher":{"@id":"https://arietta.studio/#org"}},{"@type":"SoftwareApplication","@id":"https://arietta.studio/#app","name":"Arietta Studio","description":"An AI assistant you can call, on a computer of your own. It speaks seven languages, sees the screen you share, builds small apps and asks before it sends or buys anything.","url":"https://arietta.studio/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","lt","de","es","fr","it","pt"],"image":"https://arietta.studio/og-image.jpg","publisher":{"@id":"https://arietta.studio/#org"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which languages do you speak?","acceptedAnswer":{"@type":"Answer","text":"English, Lithuanian, German, Spanish, French, Italian and Portuguese. I answer in the one you use, and you can switch in the middle of a call. The call page is in English or Lithuanian. Setup is in English for now."}},{"@type":"Question","name":"Who else hears what we say?","acceptedAnswer":{"@type":"Answer","text":"Your voice stays on your studio’s computer. It’s turned into text there, and my voice is made there too. Our relay only passes the call on, encrypted, and keeps no user data. The text, and anything you show me, goes to the AI service you signed in with. That’s what I think with."}},{"@type":"Question","name":"Does my computer have to stay on?","acceptedAnswer":{"@type":"Answer","text":"Yes, I live there. When it falls asleep, so do I. Once it wakes up, I answer what you wrote in the last day and tell you where I was. If you have no computer you can leave on, rent one from us by the month. You see the price before you pay."}},{"@type":"Question","name":"What do you cost?","acceptedAnswer":{"@type":"Answer","text":"On your own computer, nothing today. You also need an AI subscription or an API key. You pay the AI company for that, not us."}},{"@type":"Question","name":"Will Jonas know he’s talking to an AI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Before the call, the page tells him that I’m an AI, not a person, and that I write down for you what is said."}},{"@type":"Question","name":"What if we break up?","acceptedAnswer":{"@type":"Answer","text":"I’ll be fine, my therapist and I have talked about it. Your studio is a private repository in your own GitHub account, so everything we made stays with you. And if you’re only changing computers, I move with you: @AriettaStudioBot takes care of that."}}]}]}</script>
+<script src="kevin.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://arietta.studio/#org","name":"Arietta Studio","url":"https://arietta.studio/","logo":"https://arietta.studio/apple-touch-icon.png","sameAs":["https://github.com/Arietta-Studio","https://t.me/AriettaStudioBot"]},{"@type":"WebSite","@id":"https://arietta.studio/#site","name":"Arietta Studio","url":"https://arietta.studio/","inLanguage":["en","lt"],"publisher":{"@id":"https://arietta.studio/#org"}},{"@type":"SoftwareApplication","@id":"https://arietta.studio/#app","name":"Arietta Studio","description":"An AI assistant you can call, on a computer of your own. Say what you need in one sentence: it books, builds slides and small apps, reminds you, and asks before it acts.","url":"https://arietta.studio/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","lt","de","es","fr","it","pt"],"image":"https://arietta.studio/og-image.jpg","publisher":{"@id":"https://arietta.studio/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How are you different from the AI I already have?","acceptedAnswer":{"@type":"Answer","text":"That one waits for you in a tab. I live on your computer, so I keep working while you’re out. I remember what we did, remind you, talk to Jonas and, once you say yes, get things done in your accounts. And if you don’t feel like typing, just call."}},{"@type":"Question","name":"Do you really understand me?","acceptedAnswer":{"@type":"Answer","text":"Yes, in English, Lithuanian, German, Spanish, French, Italian and Portuguese, and I answer in the one you use. The call page is in English or Lithuanian. Only the setup is in English for now."}},{"@type":"Question","name":"Who else hears our calls?","acceptedAnswer":{"@type":"Answer","text":"Nobody gets the sound. Your studio’s computer turns it into text, and our relay only passes the call on, encrypted, and keeps no user data. The text, and what you show me on the screen, goes to the AI service you signed in with. I couldn’t think without it."}},{"@type":"Question","name":"Does my computer have to stay on?","acceptedAnswer":{"@type":"Answer","text":"Yes, because I live there. When it falls asleep, so do I. Once it wakes up, I answer everything you wrote in the last day. If you have no computer like that, you can rent one from us."}},{"@type":"Question","name":"What does it really cost?","acceptedAnswer":{"@type":"Answer","text":"On your own computer Arietta Studio is free today. You pay only for the AI subscription or API key, and you pay its provider, not us. A rented computer costs extra, and you see the price before you pay."}},{"@type":"Question","name":"What if Jonas doesn’t realise he’s talking to a robot?","acceptedAnswer":{"@type":"Answer","text":"He will. Before the call, the page tells him that I’m an AI, not a person, and that what is said is written down for you."}},{"@type":"Question","name":"What if I change my mind?","acceptedAnswer":{"@type":"Answer","text":"That’s all right. My therapist and I have prepared for it. Everything we made stays in your own GitHub account. And if you’re only changing computers, I move with you."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -39,25 +41,27 @@
 <header class="top">
   <a class="logo" href="./"><img src="img/logo.svg" width="147" height="32" alt="Arietta Studio"></a>
   <nav aria-label="On this page">
-    <a href="#day">A day</a>
-    <a href="#voices">Voices</a>
-    <a href="#yours">Your data</a>
+    <a href="#say">What it does</a>
+    <a href="#voices">Languages</a>
+    <a href="#yours">Privacy</a>
+    <a href="#start">Price</a>
     <a href="#questions">Questions</a>
   </nav>
   <a class="lang" href="lt/" hreflang="lt" lang="lt" aria-label="LT, lietuviškai">LT</a>
-  <a class="go small" href="https://t.me/AriettaStudioBot">Open Telegram</a>
+  <a class="go small" href="https://t.me/AriettaStudioBot">Try it free</a>
 </header>
 
 <main id="main">
 <section class="hero">
   <div class="words">
-    <h1>The voice bot that finally went to therapy</h1>
-    <p class="lead">Hi, I’m Miko, an AI assistant you can call. You won’t have to press 1. Tell me what needs doing and I’ll do it.</p>
+    <p class="hi">Hi, I’m Miko, an AI assistant.</p>
+    <h1>I’m what happens when a voice bot finally goes to therapy.</h1>
+    <p class="lead">Call me, say what you need and go get a coffee. I’ll take it from there.</p>
     <p class="act">
-      <a class="go" href="https://t.me/AriettaStudioBot">Start in Telegram</a>
-      <a class="try" href="#kevin">Meet Kevin</a>
+      <a class="go" href="https://t.me/AriettaStudioBot">Try it free</a>
+      <a class="try" href="#kevin">Or call Kevin</a>
     </p>
-    <p class="fine">Opens @AriettaStudioBot. Setup takes about five minutes.</p>
+    <p class="fine">On your own computer I live for free. You’ll need Telegram, a GitHub account and an AI subscription.</p>
   </div>
   <!-- The assistant's light, as on the call page: a film. -->
   <div class="orb">
@@ -65,166 +69,164 @@
       <source src="img/orb.webm" type='video/webm; codecs="av01.0.04M.10"'>
       <source src="img/orb.mp4" type="video/mp4">
     </video>
+    <button class="hear" type="button" data-voice="en"><span>Tap me, I’ll say hi</span></button>
   </div>
 </section>
 
-<!-- Kevin is the phone menu from our first ad; the picture opens the ad. -->
+<!-- A phone menu to play with: kevin.js. -->
 <section class="kevin" id="kevin">
-  <div>
-    <h2>This is Kevin. You’ve met.</h2>
-    <p class="lead">You call your bank and Kevin picks up. You call the clinic and it’s Kevin again. We used to do the same job. Then I went to therapy and he didn’t.</p>
-    <dl>
-      <div><dt><b>Kevin</b> Your call is important to us. You are number 941 in the queue.</dt><dd><b>Miko</b> There’s no queue. It’s just you and me.</dd></div>
-      <div><dt><b>Kevin</b> For English, press 1. For regret, press 2.</dt><dd><b>Miko</b> I speak seven languages. Start in any of them.</dd></div>
-      <div><dt><b>Kevin</b> Sorry, I didn’t get that.</dt><dd><b>Miko</b> Interrupt me. Change your mind halfway. I’ll pretend that was the plan.</dd></div>
-      <div><dt><b>Kevin</b> I have cancelled your electricity.</dt><dd><b>Miko</b> And that’s why I ask first. I don’t post, buy or delete anything until you say yes.</dd></div>
-    </dl>
-  </div>
-  <a class="ad" id="ad" href="ad.mp4">
-    <img src="img/ad.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Kevin, an old phone with a face on its small green screen. It says: to keep scrolling, press 1.">
-    <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13a1 1 0 0 0 1.500.850l10.500-6.500a1 1 0 0 0 0-1.700L9.500 4.650A1 1 0 0 0 8 5.500z"/></svg>Watch our first ad <small>1:28</small></span>
-  </a>
-</section>
-
-<section class="dawn" id="day">
-  <img src="img/sun.webp" width="900" height="900" alt="" class="sun" loading="lazy" decoding="async">
-  <h2>So what do you do all day?</h2>
-  <p>Fair question. Here’s one of my Tuesdays.</p>
-</section>
-
-<section class="scene morning">
-  <div class="tell">
-    <time datetime="08:00">8:00</time>
-    <h3>While your coffee brews</h3>
-    <p>I send you what’s on today, what moved and who still hasn’t answered. Too early to read? Tap Listen. And if the day is empty, go back to sleep.</p>
-  </div>
-  <div class="see">
-    <div class="msg wide">
-      <p class="who"><img src="img/face.webp" width="160" height="160" alt="" loading="lazy">Miko <small>in your Telegram</small></p>
-      <p><b>☀️ Today</b></p>
-      <p>You’re at the dentist at 9:00, so Anna agreed to talk at 10:30. The budget review is at 11:00.</p>
-      <p>Tomas still hasn’t sent the quote for the kitchen.</p>
-      <p class="keys"><span>📞 Call</span><span>🔊 Listen</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="scene services">
-  <div class="tell">
-    <time datetime="09:50">9:50</time>
-    <p class="asked">“Did Jonas pay yet?”</p>
-    <h3>I look it up</h3>
-    <p>Connect your mail, your calendar, your payments and the rest, and I can find things without bothering you. I never see your passwords, and I check with you before I send or change anything.</p>
-  </div>
-  <div class="see">
-    <ul class="icons">
-      <li><img src="img/apps/gmail.svg" width="48" height="48" alt="Gmail" loading="lazy"></li>
-      <li><img src="img/apps/google-calendar.svg" width="48" height="48" alt="Google Calendar" loading="lazy"></li>
-      <li><img src="img/apps/google-drive.svg" width="48" height="48" alt="Google Drive" loading="lazy"></li>
-      <li><img src="img/apps/notion.svg" width="48" height="48" alt="Notion" loading="lazy"></li>
-      <li><img src="img/apps/todoist.svg" width="48" height="48" alt="Todoist" loading="lazy"></li>
-      <li class="lit"><img src="img/apps/stripe.svg" width="48" height="48" alt="Stripe" loading="lazy"></li>
-      <li><img src="img/apps/paypal.svg" width="48" height="48" alt="PayPal" loading="lazy"></li>
-      <li><img src="img/apps/github.svg" width="48" height="48" alt="GitHub" loading="lazy"></li>
-      <li><img src="img/apps/linear.svg" width="48" height="48" alt="Linear" loading="lazy"></li>
-      <li><img src="img/apps/airtable.svg" width="48" height="48" alt="Airtable" loading="lazy"></li>
-      <li><img src="img/apps/calendly.svg" width="48" height="48" alt="Calendly" loading="lazy"></li>
-      <li><img src="img/apps/zapier.svg" width="48" height="48" alt="Zapier" loading="lazy"></li>
+  <div class="beside">
+    <h2>Try booking a dentist</h2>
+    <p class="lead">Kevin picked up. He’s been a phone menu for twenty years. Press his buttons and see how long you last.</p>
+    <ul class="score">
+      <li><b id="keys">0</b><span id="keys-word">buttons</span></li>
+      <li><b id="time">0:00</b><span>wasted</span></li>
+      <li><b>0</b><span>dentists</span></li>
     </ul>
-    <div class="msg">
-      <p>He did. €640 came in through Stripe at 8:52 this morning, so invoice 0141 is paid.</p>
-    </div>
+    <p class="act"><a class="try" id="enough" href="#say">Enough, put me through to Miko</a></p>
   </div>
-</section>
-
-<section class="scene guests">
-  <div class="tell">
-    <time datetime="11:40">11:40</time>
-    <p class="asked">“Jonas wants to talk about the website. You do it.”</p>
-    <h3>I take the call</h3>
-    <p>You send Jonas a link and he calls me from his browser. He needs no app and no account. On that call I know only what you wrote for him. I can’t see your chats, your files or your mail.</p>
-    <p>If he asks for something, I check with you. You can join us at any time, or hang up on us both.</p>
-  </div>
-  <div class="see phones">
-    <div class="phone"><img src="img/guest-invite.webp" width="780" height="1688" loading="lazy" decoding="async" alt="What a guest sees first: Alex invited you to talk with Miko, their AI assistant, about the new website."></div>
-    <div class="phone"><img src="img/guest-call.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A guest’s call: Jonas asks for a meeting on Tuesday, and the page shows that the question is waiting for Alex’s answer."></div>
-    <div class="msg">
-      <p><b>🙋 Jonas asks</b></p>
-      <p>Can we meet next Tuesday at 15:00, for half an hour?</p>
-      <p class="keys"><span>✅ Yes</span><span>❌ No</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="two">
-  <div class="scene">
-    <div class="tell">
-      <time datetime="13:15">13:15</time>
-      <p class="asked">“I need a shopping list Anna can see too.”</p>
-      <h3>I make you an app</h3>
-      <p>Shopping, spending, habits, a ticket price you’re watching. Say what’s missing and you’ll find it in Telegram. Anna only needs the link.</p>
-    </div>
-    <div class="see cut">
-      <div class="phone"><img src="img/home.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The home screen inside Telegram: the integrations and the apps Reminders, Shopping, Water, Notes, Expenses and To do."></div>
-    </div>
-  </div>
-  <div class="scene">
-    <div class="tell">
-      <time datetime="14:30">14:30</time>
-      <p class="asked">“Why doesn’t this add up?”</p>
-      <h3>I look at your screen</h3>
-      <p>On a computer, show me a window or the whole screen and ask out loud. I can only look, not click. Press Pause and I close my eyes.</p>
-    </div>
-    <div class="see desk">
-      <div class="paper" role="img" aria-label="An invoice for website design 800, photos 420 and hosting 200, with 1,240 as its total. The total is ringed.">
-        <p><b>Invoice 0142</b><span>EUR</span></p>
-        <p>Website design<span>800</span></p>
-        <p>Photos, one day<span>420</span></p>
-        <p>Hosting, one year<span>200</span></p>
-        <p class="total"><b>Total</b><span><b>1,240</b></span></p>
+  <div class="phonebox">
+    <div class="box">
+      <svg class="cord" viewBox="0 0 74 520" aria-hidden="true"><path d="M55 16L51 11L44 9L35 14L30 24L29 36L33 46L40 50L45 49L47 44L44 38L37 37L29 42L24 51L23 63L27 73L34 78L40 77L42 71L39 66L32 65L24 69L19 79L19 91L23 101L30 106L36 104L38 99L35 94L28 92L21 97L15 107L15 119L20 129L27 133L33 132L35 127L32 121L25 120L18 125L13 134L12 146L17 156L24 161L30 160L33 154L30 149L23 148L16 152L11 162L11 174L15 184L23 189L29 187L31 182L29 177L22 175L15 180L10 190L10 202L14 212L22 216L28 215L31 210L28 204L22 203L14 207L10 217L10 229L15 239L22 244L29 242L31 237L29 232L23 231L15 235L11 245L11 257L16 267L23 271L30 270L33 265L31 260L24 258L17 263L12 273L13 285L18 295L26 299L32 298L35 292L33 287L27 286L20 290L15 300L16 312L21 322L29 327L36 325L39 320L37 315L30 313L23 318L19 328L20 340L25 350L33 354L40 353L43 348L41 342L35 341L28 346L24 356L24 368L30 377L38 382L45 381L48 375L46 370L40 369L34 373L29 383L30 395L36 405L44 410L51 408L54 403L52 398L47 396L40 401L36 411L37 423L42 433L50 437L58 436L61 431L59 425L54 424L47 429L43 439L44 451L50 460L58 465L66 464L69 458L68 453L62 452L56 456L52 466L54 478L60 488L68 493L74 491L77 486"/></svg>
+      <div class="lcd" id="lcd" data-mood="flat">
+      <svg class="face" viewBox="0 0 150 82" aria-hidden="true">
+        <g class="flat"><path d="M28 8h22v24H28zM100 8h22v24h-22z"/><path class="mouth" d="M38 60h74v5H38z"/></g>
+        <g class="glad"><path d="M28 8h22v24H28zM100 8h22v24h-22z"/><path class="mouth" d="M34 52h9v6h-9zM43 58h12v6H43zM55 64h40v6H55zM95 58h12v6H95zM107 52h9v6h-9z"/></g>
+        <g class="cross"><path d="M24 6l28 9v6L24 12zM126 6L98 15v6l28-9zM30 25h20v8H30zM100 25h20v8h-20z"/><path class="mouth" d="M36 60h8v6h-8zM46 56h8v12h-8zM56 60h8v6h-8zM66 56h8v12h-8zM76 60h8v6h-8zM86 56h8v12h-8zM96 60h8v6h-8zM106 56h8v12h-8z"/></g>
+        <g class="bird"><path fill-rule="evenodd" d="M57 2h36v8h8v14h8v30h-8v14h-8v8H81v-8H69v8H57v-8h-8V54h-8V24h8V10h8zM60 14h8v8h-8zM82 14h8v8h-8zM69 24h12v7H69zM57 36h36v28H57z"/></g>
+        <g class="off"><path d="M28 24h22v6H28zM100 24h22v6h-22z"/><path d="M58 60h34v5H58z"/></g>
+      </svg>
+        <p id="screen" aria-hidden="true">Your call is very important to us.<br>To continue, press 1.</p>
+        <span class="unseen" id="told" role="status"></span>
       </div>
-      <div class="float">
-        <img src="img/face.webp" width="160" height="160" alt="" loading="lazy">
-        <p>The lines make 1,420 and the total says 1,240. Somebody swapped two digits.</p>
+      <div class="grill"></div>
+      <div class="pad" role="group" aria-label="Kevin’s buttons">
+      <button type="button" value="1" class="next">1</button>
+      <button type="button" value="2">2</button>
+      <button type="button" value="3">3</button>
+      <button type="button" value="4">4</button>
+      <button type="button" value="5">5</button>
+      <button type="button" value="6">6</button>
+      <button type="button" value="7">7</button>
+      <button type="button" value="8">8</button>
+      <button type="button" value="9">9</button>
+      <button type="button" value="*">*</button>
+      <button type="button" value="0">0</button>
+      <button type="button" value="#">#</button>
       </div>
+      <button class="loud" id="loud" type="button" aria-pressed="false">Mute Kevin</button>
     </div>
   </div>
 </section>
 
-<section class="scene recap">
-  <div class="tell">
-    <time datetime="17:30">17:30</time>
-    <h3>You don’t need to take notes</h3>
-    <p>After a call I send you what we agreed: what’s mine to do and what’s yours. I do my part and tick it off. I remind you about yours. Politely.</p>
+<section class="say" id="say">
+  <h2>I only need one sentence</h2>
+  <ul class="tiles">
+    <li class="big dark">
+      <h3>“Book me a dentist, Thursday after work if you can.”</h3>
+      <p>I find the booking page and fill it in. You can look over my shoulder.</p>
+      <div class="shown both">
+        <div class="talk">
+          <p>Thursday 17:40 is free. Shall I take it?</p>
+          <p class="you">Yes, take it.</p>
+          <p>Done. It’s in your calendar.</p>
+        </div>
+        <div class="web" role="img" aria-label="The clinic’s booking page: Miko picks 17:40 on Thursday.">
+          <p>Thursday</p>
+          <ul><li><s>9:20</s></li><li><s>11:00</s></li><li><s>13:30</s></li><li><s>16:10</s></li><li><b>17:40</b></li><li><s>18:20</s></li></ul>
+          <p class="book">Book</p>
+          <span class="mouse"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M3 2l20 11-9 2.500-4.500 9z"/></svg>Miko</span>
+        </div>
+      </div>
+    </li>
+    <li class="side lila">
+      <h3>“I have a meeting in an hour and no slides.”</h3>
+      <p>You’ll see them before we hang up. Don’t like one? Tell me and I’ll fix it.</p>
+      <div class="shown"><div class="slide">
+        <p><b>Q4: we did fine</b><small>(slide 2 has the jokes)</small></p>
+        <div class="bars" aria-hidden="true"><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:46%"></i><i style="--h:71%"></i><i style="--h:92%"></i></div>
+      </div></div>
+    </li>
+    <li>
+      <h3>“Why doesn’t this add up?”</h3>
+      <p>Share your screen and ask. I look, I don’t touch.</p>
+      <div class="shown">
+        <div class="paper" role="img" aria-label="An invoice for website design 800, photos 420 and hosting 200, with 1,240 as its total. The total is ringed.">
+          <p>Website design<span>800</span></p>
+          <p>Photos<span>420</span></p>
+          <p>Hosting<span>200</span></p>
+          <p class="total"><b>Total</b><span><b>1,240</b></span></p>
+        </div>
+        <p class="reply">Two digits are swapped. It should be 1,420.</p>
+      </div>
+    </li>
+    <li class="sky">
+      <h3>“Make a shopping list Anna can see too.”</h3>
+      <p>The app turns up in your Telegram. Anna gets a link.</p>
+      <div class="shown">
+        <div class="list">
+          <p>Shopping <span>with Anna</span></p>
+          <label><input type="checkbox" checked><span>Milk</span></label>
+          <label><input type="checkbox" checked><span>Cat food</span></label>
+          <label><input type="checkbox"><span>Coffee</span></label>
+          <label><input type="checkbox"><span>Something nice for the cat (sorry)</span></label>
+        </div>
+      </div>
+    </li>
+    <li>
+      <h3>“Remind me about the contract, I’ll forget again.”</h3>
+      <p>I remind you while there’s still time, not when it’s too late.</p>
+      <div class="shown"><div class="msg">
+        <p class="who"><img src="img/face.webp" width="160" height="160" alt="" loading="lazy">Miko</p>
+        <p>⏰ Send Anna the contract. You did say you’d forget.</p>
+        <p class="keys"><button type="button" data-reply="Look at you. You didn’t forget.">✅ Done</button><button type="button" data-reply="Fine. I’ll be back in an hour, and so will the contract.">+1 h</button></p>
+      </div></div>
+    </li>
+    <li class="big lila">
+      <h3>“Jonas will call about the website. You talk to him.”</h3>
+      <p>Jonas opens a link and talks to me. All you do is tap Yes or No. Go on, he’s waiting.</p>
+      <div class="shown guest">
+        <div class="msg">
+          <p><b>🙋 Jonas asks</b></p>
+          <p>Can we meet next Tuesday at 15:00?</p>
+          <p class="keys"><button type="button" data-reply="I told Jonas that Tuesday works. It’s in your calendar.">✅ Yes</button><button type="button" data-reply="I told Jonas that Tuesday doesn’t work. Politely.">❌ No</button></p>
+        </div>
+        <div class="phone"><img src="img/guest-call.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A guest’s call: Jonas asks for a meeting on Tuesday, and the page shows that the question is waiting for Alex’s answer."></div>
+      </div>
+    </li>
+    <li class="side dark">
+      <h3>“Did Jonas pay?”</h3>
+      <p>Connect the services you use, and I’ll know where to look.</p>
+      <div class="shown"><div class="talk"><p>Yes, €640 this morning.</p></div><ul class="icons">
+        <li><img src="img/apps/gmail.svg" width="48" height="48" alt="Gmail" loading="lazy"></li>
+        <li><img src="img/apps/google-calendar.svg" width="48" height="48" alt="Google Calendar" loading="lazy"></li>
+        <li><img src="img/apps/google-drive.svg" width="48" height="48" alt="Google Drive" loading="lazy"></li>
+        <li><img src="img/apps/notion.svg" width="48" height="48" alt="Notion" loading="lazy"></li>
+        <li><img src="img/apps/todoist.svg" width="48" height="48" alt="Todoist" loading="lazy"></li>
+        <li><img src="img/apps/stripe.svg" width="48" height="48" alt="Stripe" loading="lazy"></li>
+        <li><img src="img/apps/paypal.svg" width="48" height="48" alt="PayPal" loading="lazy"></li>
+        <li><img src="img/apps/github.svg" width="48" height="48" alt="GitHub" loading="lazy"></li>
+        <li><img src="img/apps/linear.svg" width="48" height="48" alt="Linear" loading="lazy"></li>
+        <li><img src="img/apps/airtable.svg" width="48" height="48" alt="Airtable" loading="lazy"></li>
+        <li><img src="img/apps/calendly.svg" width="48" height="48" alt="Calendly" loading="lazy"></li>
+        <li><img src="img/apps/zapier.svg" width="48" height="48" alt="Zapier" loading="lazy"></li>
+      </ul></div>
+    </li>
+  </ul>
+  <div class="yoursay">
+    <p>And what would your sentence be?</p>
+    <a class="go" href="https://t.me/AriettaStudioBot">Try it free</a>
   </div>
-  <div class="see">
-    <div class="msg wide">
-      <p><b>📞 Our call, 12 min</b></p>
-      <p>Glossy it is. The poster goes to the printer tonight.</p>
-      <p><b>Decided</b><br>Glossy paper, launch on Thursday at 10:00</p>
-      <p><b>I’m on it</b><br>✅ Send the poster to the printer: <i>42 €, ready on Wednesday</i><br>⏳ Book the studio for Wednesday</p>
-      <p><b>For you</b></p>
-      <label><input type="checkbox"><span>Send Anna the contract <small>by 17:00 tomorrow</small></span></label>
-      <label><input type="checkbox"><span>Pick the opening song</span></label>
-    </div>
-  </div>
-</section>
-
-<section class="night">
-  <img src="img/moon.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
-  <time datetime="22:00">22:00</time>
-  <h3>At night I keep quiet</h3>
-  <p>Until eight in the morning I leave you alone, unless something really can’t wait. Kevin is still playing hold music.</p>
 </section>
 
 <section class="voices" id="voices">
   <div class="head">
-    <h2>Which voice should I use?</h2>
-    <p>Tap one to hear it. I answer in the language you speak, and you can change my voice whenever you like.</p>
+    <h2>I speak seven languages</h2>
+    <p>Kevin still struggles with his first. Tap one to hear me. You can switch in the middle of a call.</p>
   </div>
   <ul id="hellos">
-    <li><button type="button" data-voice="en"><span lang="en">Hey, it’s me.</span><small>English</small></button></li>
     <li><button type="button" data-voice="lt"><span lang="lt">Labas, čia aš.</span><small>Lithuanian</small></button></li>
+    <li><button type="button" data-voice="en"><span lang="en">Hey, it’s me.</span><small>English</small></button></li>
     <li><button type="button" data-voice="de"><span lang="de">Hey, ich bin’s.</span><small>German</small></button></li>
     <li><button type="button" data-voice="es"><span lang="es">Hola, soy yo.</span><small>Spanish</small></button></li>
     <li><button type="button" data-voice="fr"><span lang="fr">Salut, c’est moi.</span><small>French</small></button></li>
@@ -233,31 +235,48 @@
   </ul>
 </section>
 
-<section class="jobs">
-  <h2>What job would you give me?</h2>
-  <p class="lead">Start with one. Add the others when you need them.</p>
-  <ul>
-    <li><h3>Video maker</h3><p>I make videos for YouTube, TikTok and Instagram: the idea, the script, the voice and the edit. Then I check what people watched to the end.</p>
-      <p class="asked">“Plan next week’s videos.”</p><p class="asked">“Which video did best?”</p></li>
-    <li><h3>Personal assistant</h3><p>Reminders, research, documents, notes. All the things you keep leaving for tomorrow.</p>
-      <p class="asked">“Find three quiet hotels in Vilnius.”</p><p class="asked">“What did we say about the flat?”</p></li>
-    <li><h3>Colleague</h3><p>I learn your job, get to know your clients and remember who promised what to whom.</p>
-      <p class="asked">“Get the offer for Jonas ready.”</p><p class="asked">“Who still owes us an answer?”</p></li>
-  </ul>
-</section>
-
 <section class="yours" id="yours">
   <div class="head">
-    <h2>Where I live</h2>
-    <p>On your computer. If you don’t have one you can leave on, you can rent one from us.</p>
+    <h2>I live on your computer, not in somebody else’s cloud</h2>
+    <p>Before I post, buy or delete anything, I ask you. Your passwords are encrypted, and even I can’t see them.</p>
   </div>
   <ol class="map" aria-label="Where a call goes and where things are kept">
-    <li><h3>Your phone</h3><p>You call from Telegram, or from a browser</p></li>
-    <li class="relay"><h3>Our relay</h3><p>Passes the call on, encrypted. Keeps no user data</p></li>
-    <li class="home"><h3>Your studio’s computer</h3><p>I listen, talk and work here. Your passwords are here too, encrypted</p></li>
+    <li><h3>Your phone</h3><p>You call from Telegram or a browser</p></li>
+    <li class="relay"><h3>Our relay</h3><p>Passes the call on, encrypted, and keeps no user data</p></li>
+    <li class="home"><h3>Your computer</h3><p>This is where I listen, talk and work</p></li>
     <li class="kept"><h3>Your GitHub</h3><p>Everything we make, in a private repository</p></li>
-    <li class="kept"><h3>Your AI account</h3><p>Gets the text and what you show me, never your voice</p></li>
+    <li class="kept"><h3>Your AI account</h3><p>Gets the text and the pictures, never hears your voice</p></li>
   </ol>
+</section>
+
+<section class="price" id="start">
+  <div>
+    <h2>€0</h2>
+    <p class="lead">That’s what I cost when I live on your computer. You only pay for the AI subscription, and maybe you already have one.</p>
+    <p>No computer you can leave on? Rent one from us. You see the price before you pay.</p>
+  </div>
+  <div>
+    <ol>
+      <li><h3>Write to @AriettaStudioBot</h3><p>Two short questions, and we’re off.</p></li>
+      <li><h3>Paste one line</h3><p>On a Mac, Windows or Linux computer with Docker. The rest installs itself.</p></li>
+      <li><h3>Give me a name</h3><p>I’m only Miko in the ads. For you I can be Gertrude.</p></li>
+    </ol>
+    <p class="act"><a class="go" href="https://t.me/AriettaStudioBot">Try it free</a></p>
+    <p class="fine">It takes about five minutes. Kevin would still be on hold.</p>
+  </div>
+</section>
+
+<section class="ask" id="questions">
+  <h2>Not sure yet?</h2>
+  <div>
+    <details><summary>How are you different from the AI I already have?</summary><p>That one waits for you in a tab. I live on your computer, so I keep working while you’re out. I remember what we did, remind you, talk to Jonas and, once you say yes, get things done in your accounts. And if you don’t feel like typing, just call.</p></details>
+    <details><summary>Do you really understand me?</summary><p>Yes, in English, Lithuanian, German, Spanish, French, Italian and Portuguese, and I answer in the one you use. The call page is in English or Lithuanian. Only the setup is in English for now.</p></details>
+    <details><summary>Who else hears our calls?</summary><p>Nobody gets the sound. Your studio’s computer turns it into text, and our relay only passes the call on, encrypted, and keeps no user data. The text, and what you show me on the screen, goes to the AI service you signed in with. I couldn’t think without it.</p></details>
+    <details><summary>Does my computer have to stay on?</summary><p>Yes, because I live there. When it falls asleep, so do I. Once it wakes up, I answer everything you wrote in the last day. If you have no computer like that, you can rent one from us.</p></details>
+    <details><summary>What does it really cost?</summary><p>On your own computer Arietta Studio is free today. You pay only for the AI subscription or API key, and you pay its provider, not us. A rented computer costs extra, and you see the price before you pay.</p></details>
+    <details><summary>What if Jonas doesn’t realise he’s talking to a robot?</summary><p>He will. Before the call, the page tells him that I’m an AI, not a person, and that what is said is written down for you.</p></details>
+    <details><summary>What if I change my mind?</summary><p>That’s all right. My therapist and I have prepared for it. Everything we made stays in your own GitHub account. And if you’re only changing computers, I move with you.</p></details>
+  </div>
 </section>
 
 <section class="guides" id="guides">
@@ -270,37 +289,11 @@
   </ul>
 </section>
 
-<section class="ask" id="questions">
-  <h2>Any questions?</h2>
-  <div>
-    <details><summary>Which languages do you speak?</summary><p>English, Lithuanian, German, Spanish, French, Italian and Portuguese. I answer in the one you use, and you can switch in the middle of a call. The call page is in English or Lithuanian. Setup is in English for now.</p></details>
-    <details><summary>Who else hears what we say?</summary><p>Your voice stays on your studio’s computer. It’s turned into text there, and my voice is made there too. Our relay only passes the call on, encrypted, and keeps no user data. The text, and anything you show me, goes to the AI service you signed in with. That’s what I think with.</p></details>
-    <details><summary>Does my computer have to stay on?</summary><p>Yes, I live there. When it falls asleep, so do I. Once it wakes up, I answer what you wrote in the last day and tell you where I was. If you have no computer you can leave on, rent one from us by the month. You see the price before you pay.</p></details>
-    <details><summary>What do you cost?</summary><p>On your own computer, nothing today. You also need an AI subscription or an API key. You pay the AI company for that, not us.</p></details>
-    <details><summary>Will Jonas know he’s talking to an AI?</summary><p>Yes. Before the call, the page tells him that I’m an AI, not a person, and that I write down for you what is said.</p></details>
-    <details><summary>What if we break up?</summary><p>I’ll be fine, my therapist and I have talked about it. Your studio is a private repository in your own GitHub account, so everything we made stays with you. And if you’re only changing computers, I move with you: @AriettaStudioBot takes care of that.</p></details>
-  </div>
-</section>
-
-<section class="start" id="start">
-  <div class="how">
-    <h2>Shall we?</h2>
-    <ol>
-      <li><h3>Write to @AriettaStudioBot</h3><p>Press Get started and answer two short questions.</p></li>
-      <li><h3>Give me somewhere to live</h3><p>A Mac, Windows or Linux computer with Docker that stays on. You paste one line and the rest installs itself. Or rent a computer from us.</p></li>
-      <li><h3>Give me a name</h3><p>You get a Telegram bot of your own. Sign in there to GitHub and your AI account, and then we choose my name together. I’m only Miko in the ads.</p></li>
-    </ol>
-  </div>
-  <aside class="need">
-    <a class="qr" href="https://t.me/AriettaStudioBot"><img src="img/qr.svg" width="148" height="148" loading="lazy" alt="QR code that opens @AriettaStudioBot in Telegram"><span>Scan it with your phone</span></a>
-    <h3>You will need</h3>
-    <ul>
-      <li>Telegram, on your phone or computer</li>
-      <li>A GitHub account, to keep our work in</li>
-      <li>An AI subscription or an API key, for me to think with</li>
-    </ul>
-    <a class="go" href="https://t.me/AriettaStudioBot">Open @AriettaStudioBot</a>
-  </aside>
+<section class="last">
+  <p class="line">Kevin: you are number 943 in the queue.</p>
+  <h2>I’m already listening.</h2>
+  <p class="act"><a class="go" href="https://t.me/AriettaStudioBot">Try it free</a></p>
+  <a class="qr" href="https://t.me/AriettaStudioBot"><img src="img/qr.svg" width="148" height="148" loading="lazy" alt="QR code that opens @AriettaStudioBot in Telegram"><span>Or scan it with your phone</span></a>
 </section>
 </main>
 
@@ -313,7 +306,7 @@
     <a href="#guides">Guides</a>
     <a href="lt/" hreflang="lt" lang="lt">Lietuviškai</a>
   </nav>
-  <p>This page sets no cookies and loads nothing from other sites. The names, messages and calls on it are examples, and the voices are computer-made: Kokoro, Piper’s Thorsten, and Reginutė from Vilnius University’s <a href="https://huggingface.co/datasets/meldynamics/liepa-tts">LIEPA recordings</a> (CC BY 4.0). Product names and logos belong to their owners.</p>
+  <p>This page sets no cookies and loads nothing from other sites. The names, messages and calls on it are examples, and the voices are computer-made: Kokoro, Supertonic and Piper’s Thorsten. Product names and logos belong to their owners.</p>
 </footer>
 </body>
 </html>

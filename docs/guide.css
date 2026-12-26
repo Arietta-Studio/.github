@@ -47,7 +47,7 @@
 .hear #hellos li:last-child button { border-bottom: 0; }
 
 /* the guides on the first page, before the questions */
-.guides { color-scheme: light; padding-block: clamp(70px, 9vw, 130px) 0; background: #f3eefa; color: #45425e; }
+.guides { color-scheme: light; padding-block: 0 clamp(70px, 9vw, 130px); background: #f3eefa; color: #45425e; }
 .guides h2 { color: var(--navy); font-size: clamp(34px, 4vw, 54px); }
 .guides .reads { margin-top: 44px; }
 .guides .reads a { border-color: #6d5b95; }
