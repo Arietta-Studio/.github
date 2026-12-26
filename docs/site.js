@@ -1,5 +1,5 @@
-// The page's small helpers: the light's film on the first screen, the voices to hear, and the example call, whose parts
-// (call.css, light.js, call.js) come only when somebody wants to try it.
+// The pages' small helpers: the light's film on the first screen, the voices to hear, and the example call, whose parts
+// (call.css, light.js, call.js) come only when somebody wants to try it. A guide has the voices only.
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id), room = $("room");
@@ -11,7 +11,7 @@
   let seen = false;
   const roll = () => (seen && !document.hidden && !room.open ? film.play()?.catch(() => {}) : film.pause());  // (not allowed: its picture stays)
   const watch = () => new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; roll(); }, { threshold: 0.1 }).observe(film);
-  if (!still) {
+  if (film && !still) {
     document.addEventListener("visibilitychange", roll);
     document.readyState === "complete" ? watch() : addEventListener("load", watch, { once: true });  // the page's words first
   }
@@ -37,6 +37,7 @@
   }
 
   // ── The example call ──
+  if (!room) return;
   let parts = null;
   const load = (tag, set) => new Promise((done, fail) => document.head.append(Object.assign(document.createElement(tag), set, { onload: done, onerror: fail })));
   const fetchParts = () => parts ??= Promise.all([load("link", { rel: "stylesheet", href: file("call.css") }), load("script", { src: file("light.js") }), load("script", { src: file("call.js") })])

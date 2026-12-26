@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arietta Studio: an AI assistant you can call</title>
-<meta name="description" content="Your own AI assistant with a computer to work on. Call it or write to it in Telegram. It does the work, and nothing goes public without your OK.">
+<title>Arietta Studio: a personal AI assistant you can call</title>
+<meta name="description" content="Your own AI assistant that you call or write to in Telegram. It works on its own computer, sees the screen you share, builds small apps and asks before it acts.">
 <meta name="theme-color" content="#141227">
 <link rel="canonical" href="https://arietta.studio/">
 <link rel="alternate" hreflang="en" href="https://arietta.studio/">
@@ -18,8 +18,8 @@
 <meta property="og:image" content="https://arietta.studio/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="en">
-<meta property="og:locale:alternate" content="lt">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="lt_LT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,8 +29,10 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="day.css">
 <link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="guide.css">
 <script src="site.js" defer></script>
 <noscript><style>.try, .tap, .hint { display: none !important; }</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://arietta.studio/#org","name":"Arietta Studio","legalName":"Arietta Studio, MB","url":"https://arietta.studio/","logo":"https://arietta.studio/apple-touch-icon.png","sameAs":["https://github.com/Arietta-Studio","https://t.me/AriettaStudioBot"]},{"@type":"WebSite","@id":"https://arietta.studio/#site","name":"Arietta Studio","url":"https://arietta.studio/","inLanguage":["en","lt"],"publisher":{"@id":"https://arietta.studio/#org"}},{"@type":"SoftwareApplication","@id":"https://arietta.studio/#app","name":"Arietta Studio","description":"Your own AI assistant that you call or write to in Telegram. It works on its own computer, sees the screen you share, builds small apps and asks before it acts.","url":"https://arietta.studio/","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows","inLanguage":["en","lt","de","es","fr","it","pt"],"image":"https://arietta.studio/og-image.jpg","publisher":{"@id":"https://arietta.studio/#org"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which languages does it speak?","acceptedAnswer":{"@type":"Answer","text":"English, Lithuanian, German, Spanish, French, Italian and Portuguese. It answers in the one you use, and you can change it in the middle of a call. The call page is in English or Lithuanian; setting up is in English for now."}},{"@type":"Question","name":"Who hears my calls?","acceptedAnswer":{"@type":"Answer","text":"Your voice is turned into words, and its words into a voice, on your studio’s own computer. The call reaches your phone through our relay, which passes it on encrypted and keeps no user data. What you say goes as text, and what you show as a picture, to the AI service you signed in with, like anything you write to your assistant."}},{"@type":"Question","name":"Does my computer have to stay on?","acceptedAnswer":{"@type":"Answer","text":"Yes, your studio lives on it. If it was asleep, your assistant answers what you wrote in the last day once it wakes up, and tells you why it was quiet. If you have no computer that can stay on, you can rent one from us by the month, and you see its price before you pay."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"On your own computer Arietta Studio is free today. The AI subscription or API key your assistant works with is yours, and you pay for it yourself."}},{"@type":"Question","name":"Do the people I invite know it is an AI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Before the call their page says that they talk with an AI, not a person, and that what is said is written down for you."}},{"@type":"Question","name":"Can I move my studio, or leave?","acceptedAnswer":{"@type":"Answer","text":"Your studio is a private repository in your own GitHub account. Move it to another computer through @AriettaStudioBot whenever you like. If you stop, what you made stays with you."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -273,9 +275,20 @@
   </ul>
 </section>
 
+<section class="guides" id="guides">
+  <h2>Good to know</h2>
+  <ul class="reads">
+    <li><a href="what-can-an-ai-assistant-do/"><h3>What can an AI assistant do for you?</h3><p>24 things to ask for, in words you can say out loud.</p></a></li>
+    <li><a href="ai-voice-assistant/"><h3>An AI voice assistant that speaks your language</h3><p>How a call goes, and seven voices to hear.</p></a></li>
+    <li><a href="private-ai-assistant/"><h3>A private AI assistant on your own computer</h3><p>What stays, what leaves and who can read it.</p></a></li>
+    <li><a href="ai-assistant-telegram/"><h3>Your own AI assistant in Telegram</h3><p>Every step of setting it up.</p></a></li>
+  </ul>
+</section>
+
 <section class="ask" id="questions">
   <h2>Questions before you start</h2>
   <div>
+    <details><summary>Which languages does it speak?</summary><p>English, Lithuanian, German, Spanish, French, Italian and Portuguese. It answers in the one you use, and you can change it in the middle of a call. The call page is in English or Lithuanian; setting up is in English for now.</p></details>
     <details><summary>Who hears my calls?</summary><p>Your voice is turned into words, and its words into a voice, on your studio’s own computer. The call reaches your phone through our relay, which passes it on encrypted and keeps no user data. What you say goes as text, and what you show as a picture, to the AI service you signed in with, like anything you write to your assistant.</p></details>
     <details><summary>Does my computer have to stay on?</summary><p>Yes, your studio lives on it. If it was asleep, your assistant answers what you wrote in the last day once it wakes up, and tells you why it was quiet. If you have no computer that can stay on, you can rent one from us by the month, and you see its price before you pay.</p></details>
     <details><summary>What does it cost?</summary><p>On your own computer Arietta Studio is free today. The AI subscription or API key your assistant works with is yours, and you pay for it yourself.</p></details>
@@ -312,6 +325,7 @@
     <a href="https://t.me/AriettaStudioBot">Telegram</a>
     <a href="https://github.com/Arietta-Studio">GitHub</a>
     <a href="https://github.com/Arietta-Studio/studio-template">What is in a studio</a>
+    <a href="#guides">Guides</a>
     <a href="lt/" hreflang="lt" lang="lt">Lietuviškai</a>
   </nav>
   <p>This page sets no cookies and loads nothing from other sites. The names, messages and calls on it are examples, and the voices are computer-made: Kokoro, Piper’s Thorsten, and Reginutė from Vilnius University’s <a href="https://huggingface.co/datasets/meldynamics/liepa-tts">LIEPA recordings</a> (CC BY 4.0). Product names and logos belong to their owners.</p>

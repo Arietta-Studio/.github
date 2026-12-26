@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A private AI assistant on your own computer: what stays, what leaves</title>
+<meta name="description" content="What a self-hosted AI assistant keeps on your computer, what it sends out, to whom, and who can read it. An honest list, with ways to share less.">
+<meta name="theme-color" content="#141227">
+<link rel="canonical" href="https://arietta.studio/private-ai-assistant/">
+<link rel="alternate" hreflang="en" href="https://arietta.studio/private-ai-assistant/">
+<link rel="alternate" hreflang="lt" href="https://arietta.studio/lt/privatus-di-asistentas/">
+<link rel="alternate" hreflang="x-default" href="https://arietta.studio/private-ai-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arietta Studio">
+<meta property="og:title" content="A private AI assistant on your own computer">
+<meta property="og:description" content="What a self-hosted AI assistant keeps on your computer, what it sends out, to whom, and who can read it. An honest list, with ways to share less.">
+<meta property="og:url" content="https://arietta.studio/private-ai-assistant/">
+<meta property="og:image" content="https://arietta.studio/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="lt_LT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../parts.css">
+<link rel="stylesheet" href="../guide.css">
+<script src="../site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"A private AI assistant on your own computer","description":"What a self-hosted AI assistant keeps on your computer, what it sends out, to whom, and who can read it. An honest list, with ways to share less.","inLanguage":"en","url":"https://arietta.studio/private-ai-assistant/","mainEntityOfPage":"https://arietta.studio/private-ai-assistant/","image":"https://arietta.studio/og-image.jpg","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@id":"https://arietta.studio/#org"},"publisher":{"@id":"https://arietta.studio/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arietta Studio","item":"https://arietta.studio/"},{"@type":"ListItem","position":2,"name":"A private AI assistant on your own computer","item":"https://arietta.studio/private-ai-assistant/"}]},{"@type":"Organization","@id":"https://arietta.studio/#org","name":"Arietta Studio","legalName":"Arietta Studio, MB","url":"https://arietta.studio/","logo":"https://arietta.studio/apple-touch-icon.png","sameAs":["https://github.com/Arietta-Studio","https://t.me/AriettaStudioBot"]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+  <a class="logo" href="../"><img src="../img/logo.svg" width="147" height="32" alt="Arietta Studio"></a>
+  <nav aria-label="On this site">
+    <a href="../#day">A day with it</a>
+    <a href="../#voices">Its voice</a>
+    <a href="../#yours">What stays yours</a>
+    <a href="../#questions">Questions</a>
+  </nav>
+  <a class="lang" href="../lt/privatus-di-asistentas/" hreflang="lt" lang="lt" aria-label="LT, lietuviškai">LT</a>
+  <a class="go small" href="https://t.me/AriettaStudioBot">Open Telegram</a>
+</header>
+
+<main id="main">
+<section class="guide-head">
+  <img src="../img/sun.webp" width="900" height="900" alt="">
+  <ol class="path"><li><a href="../">Home</a></li><li><a href="../#guides">Guides</a></li><li>What stays private</li></ol>
+  <h1>A private AI assistant on your own computer</h1>
+  <p class="lead">“Private” is an easy word to put on a website. So here is the list instead: what your studio keeps on its own computer, what leaves it, where it goes and who can read it.</p>
+  <time datetime="2026-12-26">Updated on 26 December 2026</time>
+</section>
+
+<section class="guide">
+  <nav class="toc" aria-label="On this page">
+    <a href="#p1">What goes where</a>
+    <a href="#p2">What our relay sees</a>
+    <a href="#p3">Is it completely offline?</a>
+    <a href="#p4">Five ways to share less</a>
+    <a href="#p5">If you want to leave</a>
+  </nav>
+  <article class="text">
+    <h2 id="p1">What goes where</h2>
+    <table>
+      <thead><tr><th scope="col">What</th><th scope="col">Where it is</th><th scope="col">Who can read it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Your voice on a call</th><td data-l="Where it is">Encrypted from your phone to your studio’s computer, and turned into text there</td><td data-l="Who can read it">Nobody on the way, our relay included</td></tr>
+        <tr><th scope="row">What you say and write, and pictures you show</th><td data-l="Where it is">Sent as text and pictures to the AI service you signed in with</td><td data-l="Who can read it">That service, under the terms of your own account</td></tr>
+        <tr><th scope="row">Your Telegram messages</th><td data-l="Where it is">Go through Telegram to your own bot, which runs on your studio’s computer</td><td data-l="Who can read it">You and, as with every bot, Telegram</td></tr>
+        <tr><th scope="row">Files and finished work</th><td data-l="Where it is">On your studio’s computer and in a private repository in your GitHub account</td><td data-l="Who can read it">You, and people you let in</td></tr>
+        <tr><th scope="row">Passwords and keys</th><td data-l="Where it is">In an encrypted vault</td><td data-l="Who can read it">You, with your master password. Your assistant uses them without seeing them</td></tr>
+        <tr><th scope="row">Data in your small apps</th><td data-l="Where it is">In a database on your studio’s computer, with an encrypted copy in the vault</td><td data-l="Who can read it">You, and people you share an app with</td></tr>
+        <tr><th scope="row">What it remembers about you</th><td data-l="Where it is">In one plain file in your studio</td><td data-l="Who can read it">You. Read it, change it or delete it at any time</td></tr>
+      </tbody>
+    </table>
+    <h2 id="p2">What our relay sees</h2>
+    <p>Your phone reaches your studio through our relay, so you don’t have to open anything in your home network. The relay knows which studio a connection is for and passes it on, still encrypted. It keeps the list of each studio’s computers, which it needs for that, and no log of who called whom.</p>
+    <h2 id="p3">Is it completely offline?</h2>
+    <p>No. Hearing, speaking, your files and your apps are on your studio’s computer, but the thinking is done by the AI service whose account you connect. If a text must never leave your computer, don’t give it to an assistant that uses one, this one included.</p>
+    <h2 id="p4">Five ways to share less</h2>
+    <ul class="dots">
+      <li>Share one window on a call, not the whole screen, and press Pause before you type a password.</li>
+      <li>Connect a service with “Only read” when your assistant doesn’t need to change anything there.</li>
+      <li>Write in a guest’s note only what that guest may know. It is all your assistant knows on their call.</li>
+      <li>Look through what it remembers about you now and then: Settings, then What it knows about you.</li>
+      <li>Paste keys on your home screen, never into the chat.</li>
+    </ul>
+    <h2 id="p5">If you want to leave</h2>
+    <p>Your studio is a repository in your own GitHub account. You can move it to another computer, or stop, and what you made is still yours. If you want to start, here is <a href="../ai-assistant-telegram/">how to set it up in Telegram</a>.</p>
+  </article>
+</section>
+
+<section class="guide-end">
+  <h2>Try it yourself</h2>
+  <p>The example call on the front page takes a minute, and nothing is installed. When you like it, start in Telegram.</p>
+  <p class="act"><a class="go" href="https://t.me/AriettaStudioBot">Start in Telegram</a><a class="try" href="../#stage">Hear an example call</a></p>
+  <ul class="reads">
+    <li><a href="../what-can-an-ai-assistant-do/"><h3>What can an AI assistant do for you?</h3><p>24 things to ask for, in words you can say out loud.</p></a></li>
+    <li><a href="../ai-voice-assistant/"><h3>An AI voice assistant that speaks your language</h3><p>How a call goes, and seven voices to hear.</p></a></li>
+    <li><a href="../ai-assistant-telegram/"><h3>Your own AI assistant in Telegram</h3><p>Every step of setting it up.</p></a></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 Arietta Studio, MB</p>
+  <nav aria-label="More">
+    <a href="https://t.me/AriettaStudioBot">Telegram</a>
+    <a href="https://github.com/Arietta-Studio">GitHub</a>
+    <a href="https://github.com/Arietta-Studio/studio-template">What is in a studio</a>
+    <a href="../#guides">Guides</a>
+    <a href="../lt/privatus-di-asistentas/" hreflang="lt" lang="lt">Lietuviškai</a>
+  </nav>
+  <p>This page sets no cookies and loads nothing from other sites. The names, messages and calls on it are examples, and the voices are computer-made: Kokoro, Piper’s Thorsten, and Reginutė from Vilnius University’s <a href="https://huggingface.co/datasets/meldynamics/liepa-tts">LIEPA recordings</a> (CC BY 4.0). Product names and logos belong to their owners.</p>
+</footer>
+</body>
+</html>
