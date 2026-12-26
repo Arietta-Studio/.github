@@ -14,7 +14,7 @@
 .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
 [data-state="listening"] .chip i { background: var(--blue); }
 [data-state="thinking"] .chip i { background: var(--coral); }
-#clock { color: var(--dim); font-variant-numeric: tabular-nums; }
+.chip .mark { padding-left: 10px; border-left: 1px solid var(--edge); color: var(--soft); }  /* always in sight: nobody takes it for a live call */
 
 .floor { display: flex; justify-content: center; align-items: center; padding-inline: clamp(18px, 4vw, 72px); }
 .talk { flex: 1 1 0; display: grid; justify-items: center; }

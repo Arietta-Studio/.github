@@ -9,7 +9,7 @@ window.Call = (() => {
   const $ = (id) => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const NAMES = ["connecting", "listening", "thinking", "speaking", "ended"];
-  let room, sound, file, book, light, turn = 0, began = 0, clock = 0, over = 0;
+  let room, sound, file, book, light, turn = 0, began = 0, over = 0;
   const did = new Set();
   const windows = () => [...document.querySelectorAll(".win")];
 
@@ -120,7 +120,6 @@ window.Call = (() => {
   function hangUp() {
     next();
     over = performance.now();
-    clearInterval(clock);
     state("ended");
     $("long").textContent = time();
     const kept = [...document.querySelectorAll("[data-if]")].filter((line) => (line.hidden = !did.has(line.dataset.if)) === false);
@@ -139,7 +138,7 @@ window.Call = (() => {
     began = performance.now();
     room.querySelector(".floor").hidden = $("dock").hidden = false;
     $("after").hidden = $("ideas").hidden = true;
-    $("you").textContent = $("clock").textContent = "";
+    $("you").textContent = "";
     $("it").replaceChildren();
     $("anna").classList.remove("moved");
     const at = $("anna").firstElementChild;
@@ -147,9 +146,6 @@ window.Call = (() => {
     at.textContent = at.dataset.was;
     room.querySelectorAll("#ideas button").forEach((one) => one.classList.remove("done"));
     room.querySelectorAll("#w-list input").forEach((one) => { one.checked = false; });
-    clearInterval(clock);
-    clock = setInterval(() => { $("clock").textContent = time(); }, 500);
-    $("clock").textContent = "0:00";
     state("connecting");
     say("hello", ++turn);
   }
@@ -178,7 +174,6 @@ window.Call = (() => {
     room.addEventListener("change", ({ target }) => tick(target));
     room.addEventListener("close", () => {
       next();
-      clearInterval(clock);
       light?.stop();
       light = null;
       document.documentElement.classList.remove("calling");
