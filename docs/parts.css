@@ -69,7 +69,6 @@
 footer { display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; padding-block: 36px 48px; font-size: 15px; color: var(--dim); border-top: 1px solid var(--edge); }
 footer nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 footer nav a { padding-block: 10px; margin-block: -10px; color: var(--soft); }
-footer p:last-child { flex-basis: 100%; max-width: 62rem; }
 
 :is(.jobs, .ask) :focus-visible { outline-color: #2f6690; }
 @media (max-width: 1080px) {
