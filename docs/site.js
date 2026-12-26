@@ -1,4 +1,4 @@
-// The pages' small helpers: the light's film on the first screen, and the voices to hear. A guide has the voices only.
+// The pages' small helpers: the light's film on the first screen, the ad, and the voices to hear. A guide has the voices only.
 (() => {
   "use strict";
   const here = document.currentScript.src;  // the Lithuanian page is a folder deeper: addresses go from this file
@@ -14,6 +14,19 @@
     document.readyState === "complete" ? watch() : addEventListener("load", watch, { once: true });  // the page's words first
   }
 
+  // ── The ad: it plays where its picture is (without this file, the picture's link opens it) ──
+  const ad = document.getElementById("ad");
+  ad?.addEventListener("click", (event) => {
+    event.preventDefault();
+    const player = Object.assign(document.createElement("video"), { src: ad.href, controls: true, autoplay: true, playsInline: true });
+    const place = Object.assign(document.createElement("div"), { className: ad.className });
+    player.setAttribute("aria-label", ad.innerText.trim());
+    player.addEventListener("play", () => { voice.pause(); quiet(); });
+    place.append(player);
+    ad.replaceWith(place);
+    player.focus();
+  });
+
   // ── The voices ──
   const voice = new Audio();
   let on = null;
@@ -26,6 +39,7 @@
       voice.pause();
       quiet();
       if (again) return;
+      document.querySelector(".ad video")?.pause();
       on = button;
       button.classList.add("on");
       button.setAttribute("aria-pressed", "true");
