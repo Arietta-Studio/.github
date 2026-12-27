@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- A recipe somebody shared: the whole of it is in the address after the #, which a browser never sends. recipe.js opens it here, on the
+     visitor's own screen, in English or Lithuanian: nothing is fetched but this site's own files, nothing is sent, nothing is kept. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A recipe for your assistant | Arietta Studio</title>
+<meta name="description" content="Something an assistant does by itself, on the days you choose. Read what it does, then send it to yours: you add it with one tap.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#141227">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arietta Studio">
+<meta property="og:title" content="A recipe for your assistant">
+<meta property="og:description" content="Something it does by itself, on the days you choose. Read it, then add it with one tap.">
+<meta property="og:url" content="https://arietta.studio/r/">
+<meta property="og:image" content="https://arietta.studio/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="recipe.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../"><img src="../img/logo.svg" width="147" height="32" alt="Arietta Studio"></a>
+  <button id="lang" class="lang" type="button" hidden></button>
+</header>
+<main id="main" class="recipe">
+  <section>
+    <h1 id="name">A recipe for your assistant</h1>
+    <p id="about" class="lead">Something it does by itself, on the days you choose.</p>
+    <noscript><p class="lead">This page needs JavaScript to open the recipe. Your assistant can open it too: send it the link in Telegram.</p></noscript>
+    <div id="recipe"></div>
+  </section>
+</main>
+<script src="recipe.js"></script>
+</body>
+</html>
