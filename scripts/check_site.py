@@ -19,6 +19,7 @@ PAIRS = [  # every page's folder, in English and in Lithuanian
     ("private-ai-assistant/", "lt/privatus-di-asistentas/"),
     ("ai-assistant-telegram/", "lt/di-asistentas-telegram/"),
 ]
+ALONE = ["r/"]  # a page with both languages in one, which a link opens: a search engine never lists it
 LOADS = {("link", "href"), ("script", "src"), ("img", "src"), ("img", "srcset"), ("source", "src"), ("source", "srcset"), ("video", "poster")}
 FIRST = ("site.css", "scenes.css", "parts.css", "guide.css", "site.js", "img/logo.svg", "img/orb.webp")
 FIRST_KB = 150  # the page itself, its fonts and FIRST: all that comes before the first screen shows
@@ -129,8 +130,13 @@ def main() -> int:
     wrong = [line for pair in PAIRS for line in check_pair(pair, pages, ids)]
     listed = set(re.findall(r"<loc>([^<]+)</loc>", (SITE / "sitemap.xml").read_text(encoding="utf-8")))
     wrong += [f"sitemap.xml and the pages differ: {address}" for address in sorted(listed ^ {HOME + folder for folder in pages})]
+    for folder in ALONE:
+        page = pages[folder] = Page(SITE / folder / "index.html")
+        wrong += [f"/{folder}: {line}" for line in check_page("en", page, ids)]
+        if "noindex" not in page.meta("robots"):
+            wrong.append(f"/{folder}: a search engine would list it (robots: noindex)")
     built = {file.parent for file in SITE.rglob("index.html")}
-    wrong += [f"a page that is not in PAIRS: {folder.relative_to(SITE)}" for folder in sorted(built - {page.file.parent for page in pages.values()})]
+    wrong += [f"a page that is not in PAIRS or ALONE: {folder.relative_to(SITE)}" for folder in sorted(built - {page.file.parent for page in pages.values()})]
     for look in SITE.glob("*.css"):
         for name in re.findall(r'url\("?([^")]+)', look.read_text(encoding="utf-8")):
             if not name.startswith("data:") and not (SITE / name).is_file():
