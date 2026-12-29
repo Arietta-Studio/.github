@@ -46,9 +46,6 @@ jobs:
       - name: Afterwards
         if: ${{ !cancelled() }}
         run: ssh anna 'sh first/after.sh'
-      - name: The line again on the same computer (what it says)
-        if: ${{ !cancelled() }}
-        run: ssh anna 'sh first/line.sh' || true
       - name: Docker starts again, as after a restart of the computer
         if: ${{ !cancelled() }}
         run: sudo systemctl restart docker; sleep 25; ssh anna '.arietta/bin/arietta status'

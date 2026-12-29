@@ -61,48 +61,14 @@ jobs:
           $cli = Join-Path (Split-Path $exe) 'resources\bin\docker.exe'; "CLI=$cli" >> $env:GITHUB_ENV
           foreach ($i in 1..24) { Start-Sleep 5; & $cli info *> $null; if ($LASTEXITCODE -eq 0) { "the engine answers in Windows after $($i * 5) s"; break } }
           Click 740 226; Shot 1-after-skip
-      - name: Ubuntu without Docker Desktop's integration
+      - name: Docker Desktop is closed (its integration with Ubuntu is off, as it comes)
         run: |
-          wsl -d $env:DISTRO -- sh -c 'cp scripts/windows/*.sh ~/first/; sed -i "s/\r$//" ~/first/*.sh'
-          wsl -d $env:DISTRO -- bash -lc 'sh ~/first/probe.sh off'
+          & $env:CLI desktop stop; Start-Sleep 5; & $env:CLI desktop status
+          wsl -d $env:DISTRO -- sh -c 'docker info 2>&1 | head -n 3'
           exit 0
-      - name: A scheduled task of Windows that runs something in Ubuntu
-        run: |
-          @'
-          cat > ~/first/tick.sh <<'T'
-          date >> ~/tick.log; docker.exe version -f "{{.Server.Version}}" >> ~/tick.log 2>&1; docker version -f "{{.Server.Version}}" >> ~/tick.log 2>&1
-          T
-          schtasks.exe /create /f /tn AriettaTest /sc minute /mo 15 /tr "conhost.exe --headless wsl.exe -d $WSL_DISTRO_NAME -u $(id -un) -- sh $HOME/first/tick.sh"; echo "status $?"
-          schtasks.exe /query /tn AriettaTest /v /fo list | head -n 40
-          '@ | Set-Content -NoNewline mk.sh
-          wsl -d $env:DISTRO -- sh -c 'tr -d "\r" < mk.sh > /tmp/mk.sh; sh /tmp/mk.sh'
-          Start-Sleep 30; wsl -l -v
-          schtasks /run /tn AriettaTest; Start-Sleep 12; wsl -l -v; wsl -d $env:DISTRO -- sh -c 'cat ~/tick.log'
-          schtasks /query /tn AriettaTest /v /fo list | Select-String 'Last|Status|Result|Logon'
-          exit 0
-      - name: Docker Desktop's integration on
-        id: integration
-        continue-on-error: true
-        run: |
-          $s = "$env:APPDATA\Docker\settings-store.json"; $j = Get-Content $s -Raw | ConvertFrom-Json
-          & $env:CLI desktop --help; & $env:CLI desktop stop
-          $j | Add-Member -Force EnableIntegrationWithDefaultWslDistro $true; $j | ConvertTo-Json -Depth 9 | Set-Content $s
-          & $env:CLI desktop start
-          foreach ($i in 1..24) { Start-Sleep 5; wsl -d $env:DISTRO -- sh -c 'docker info >/dev/null 2>&1'; if ($LASTEXITCODE -eq 0) { "docker answers in Ubuntu after $($i * 5) s"; break } }
-          wsl -l -v; wsl -d $env:DISTRO -- bash -lc 'id -nG; ls -l /var/run/docker.sock; sh ~/first/probe.sh on'
-          Start-Sleep 90; "90 s with no window:"; wsl -l -v
-          Get-Content $s
-          wsl -d $env:DISTRO -- sh -c 'docker info >/dev/null 2>&1'; exit $LASTEXITCODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: ${{ !cancelled() }}
         with: { name: windows-screens, path: 'C:/Users/runneradmin/AppData/Local/Temp/shots/*.png', if-no-files-found: ignore }
-      - name: Docker's engine in Ubuntu instead (when Docker Desktop does not start here)
-        if: ${{ steps.integration.outcome == 'failure' }}
-        run: |
-          Get-Process '*docker*' | Stop-Process -Force -ErrorAction SilentlyContinue
-          wsl -d $env:DISTRO -- bash -lc 'curl -fsSL https://get.docker.com | sudo sh 2>&1 | tail -n 5; sudo usermod -aG docker $USER; sudo systemctl start docker; sudo docker version'
-          wsl --terminate $env:DISTRO
-          exit 0
       - name: The line
         run: Get-Date; wsl -d $env:DISTRO -- bash -lc 'cd; sh first/line.sh'; $r = $LASTEXITCODE; Get-Date; exit $r
       - name: Afterwards
@@ -110,7 +76,7 @@ jobs:
         run: wsl -d $env:DISTRO -- bash -lc 'cd; sh first/after.sh'; exit 0
       - name: Every window closed - is Ubuntu, and with it the updater, still awake?
         if: ${{ !cancelled() }}
-        run: Start-Sleep 120; wsl -l -v; wsl -d $env:DISTRO -- bash -lc 'uptime; docker ps; systemctl --user list-timers --all'; exit 0
+        run: Start-Sleep 100; wsl -l -v; & $env:CLI ps; schtasks /run /tn 'Arietta Studio updates'; Start-Sleep 10; wsl -d $env:DISTRO -- bash -lc 'uptime; ls -la ~/.arietta/update.log; cat ~/.arietta/update.log'; schtasks /query /tn 'Arietta Studio updates' /v /fo list | Select-String 'Last'; exit 0
       - name: Removed again
         if: ${{ always() }}
         run: wsl -d $env:DISTRO -- bash -lc 'cd; sh first/over.sh'; exit 0

@@ -26,7 +26,7 @@ jobs:
           hdiutil detach -quiet /Volumes/Docker
           defaults read /Applications/Docker.app/Contents/Info CFBundleShortVersionString
       - name: The line with Docker Desktop there and never opened (what it says)
-        run: export PATH="$HOME/.docker/bin:/usr/local/bin:$PATH"; ls -la ~/.docker/bin /usr/local/bin/docker 2>&1 | head; (time sh scripts/first-setup/line.sh) 2>&1 || true
+        run: export PATH="$HOME/.docker/bin:/usr/local/bin:$PATH"; ls -la ~/.docker/bin /usr/local/bin/docker 2>&1 | head; (time sh scripts/first-setup/line.sh) 2>&1 || true; tail -c 1500 ~/.arietta/install.log; df -h / | cat; docker system df
       - name: Docker Desktop is open
         id: desktop
         continue-on-error: true
