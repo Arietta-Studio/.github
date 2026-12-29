@@ -12,6 +12,7 @@ echo "── the scheduler"; (systemctl --user list-timers --all 2>&1; loginctl 
 echo "── what the scheduler would run, as it runs it"
 if systemctl --user start arietta-update.service 2>/dev/null; then systemctl --user status arietta-update.service --no-pager 2>&1 | tail -8; fi
 if [ -f "$HOME/.arietta/update" ]; then cat "$HOME/.arietta/update"; (cd /mnt/c && schtasks.exe /run /tn "Arietta Studio updates"); sleep 10; (cd /mnt/c && schtasks.exe /query /tn "Arietta Studio updates" /v /fo list | grep -E "Last"); fi
+[ ! -f "$HOME/.arietta/update" ] || { sed 's#/bin/sh "#/bin/sh -x "#' "$HOME/.arietta/update" | sh; tail -n 12 "$HOME/.arietta/update.log"; : >"$HOME/.arietta/update.log"; }
 echo "── its log"; cat "$HOME/.arietta/update.log" 2>&1
 echo "── a stop, a start, a restart, an update"; arietta stop --yes; arietta start; sleep 15; arietta restart --yes; sleep 20; arietta update; arietta status
 echo "── the rc files"; tail -n 2 "$HOME/.zshrc" "$HOME/.bashrc" 2>/dev/null; true

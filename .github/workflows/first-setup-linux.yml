@@ -3,7 +3,7 @@ name: first-setup-linux
 on:
   push:
     branches: [ci/first-setup-check]
-    paths: [.github/workflows/first-setup-linux.yml, scripts/first-setup/**]
+    paths: [.github/workflows/first-setup-linux.yml]
 permissions:
   contents: read
 jobs:

@@ -4,7 +4,7 @@ name: first-setup-mac
 on:
   push:
     branches: [ci/first-setup-check]
-    paths: [.github/workflows/first-setup-mac.yml, scripts/first-setup/**]
+    paths: [.github/workflows/first-setup-mac.yml]
 permissions:
   contents: read
 jobs:

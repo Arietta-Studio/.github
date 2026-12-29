@@ -659,6 +659,7 @@ main() {
 	help | -h | --help) usage && return 0 ;;
 	update | setup | models)
 		[ -f "$HERE/install.sh" ] || fail "This computer's install script is missing: run the install command from bot father again."
+		export DOCKER # (it may be one this terminal doesn't see by its name)
 		exec /bin/sh "$HERE/install.sh" "--$CMD"
 		;;
 	status | start | stop | restart | logs | shell | uninstall) docker_on ;;
@@ -694,7 +695,7 @@ ARIETTA
 # this person is signed in to Windows. conhost --headless: no window comes up.
 updater_windows() {
 	command -v schtasks.exe >/dev/null 2>&1 && [ -n "${WSL_DISTRO_NAME:-}" ] || return 1
-	printf '#!/bin/sh\n# Windows starts this every 15 minutes (Task Scheduler: %s)\nDOCKER="%s" exec /bin/sh "%s" --update --auto >>"%s/update.log" 2>&1\n' \
+	printf '#!/bin/sh\n# Windows starts this every 15 minutes (Task Scheduler: %s)\nDOCKER="%s" /bin/sh "%s" --update --auto >>"%s/update.log" 2>&1\n' \
 		"$TASK" "$1" "$2" "$HERE" >"$HERE/update"
 	(cd "$WINDOWS" 2>/dev/null; schtasks.exe /create /f /tn "$TASK" /sc minute /mo 15 \
 		/tr "conhost.exe --headless wsl.exe -d $WSL_DISTRO_NAME -u $(id -un) -- /bin/sh $HERE/update") </dev/null >>"$LOG" 2>&1 || return 1
@@ -987,6 +988,7 @@ summary() {
 }
 main() {
 	looks
+	case "${1:-}" in --*) find_docker "$(platform)" ;; esac
 	case "${1:-} ${2:-}" in
 	"--update --auto") update_auto; return 0 ;;
 	"--update "*) renamed; renamed_container; update_now; return 0 ;;
