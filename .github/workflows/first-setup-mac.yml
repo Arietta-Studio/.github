@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: What this Mac is
-        run: sw_vers; uname -m; sysctl -n hw.memsize machdep.cpu.brand_string kern.hv_support; df -h / | cat; command -v docker || echo "no docker"; echo "$SHELL"; ls -la ~/.zshrc ~/.zprofile ~/.bashrc 2>&1
+        run: sw_vers; uname -m; sysctl -n hw.memsize machdep.cpu.brand_string kern.hv_support; df -h / | cat; command -v docker || echo "no docker"; echo "$SHELL"; ls -la ~/.zshrc ~/.zprofile ~/.bashrc 2>&1 || true
       - name: The line without Docker (what it says)
         run: sh scripts/first-setup/line.sh || true
       - name: Docker Desktop
