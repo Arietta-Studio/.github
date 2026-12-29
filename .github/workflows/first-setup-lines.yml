@@ -1,0 +1,17 @@
+# The install line used twice, and on a computer whose studio has an owner
+name: first-setup-lines
+on:
+  push:
+    branches: [ci/first-setup-check]
+    paths: [.github/workflows/first-setup-lines.yml, scripts/lines/**]
+permissions:
+  contents: read
+jobs:
+  lines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sh scripts/lines/lines.sh
+      - if: ${{ always() }}
+        run: sh scripts/first-setup/over.sh
