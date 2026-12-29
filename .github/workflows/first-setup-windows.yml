@@ -50,20 +50,26 @@ jobs:
           "it is: $exe"
           if (-not $exe) { Get-ChildItem "$env:LOCALAPPDATA\Docker" -Recurse -Filter *.txt -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName; Get-Content $_ -Tail 30 }; exit 1 }
           if (-not (Get-Process 'Docker Desktop' -ErrorAction SilentlyContinue)) { Start-Process $exe }
-          foreach ($i in 1..36) {
-            Start-Sleep 10
-            wsl -d $env:DISTRO -- sh -c 'docker info >/dev/null 2>&1'
-            if ($LASTEXITCODE -eq 0) { "docker answers in Ubuntu after $($i * 10) s"; wsl -l -v; wsl -d $env:DISTRO -- sh -c 'ls -l $(command -v docker); docker version; cat ~/.docker/config.json'; exit 0 }
-          }
-          wsl -l -v; Get-Process *docker* | Format-Table Name, Id
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $m = New-Object System.Drawing.Bitmap $b.Width, $b.Height
-          [System.Drawing.Graphics]::FromImage($m).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $m.Save("$env:TEMP\screen.png")
-          Get-ChildItem "$env:LOCALAPPDATA\Docker\log\host" -Filter *.log | ForEach-Object { "== $($_.Name)"; Get-Content $_ -Tail 15 | ForEach-Object { $_.Substring(0, [Math]::Min(260, $_.Length)) } }
-          exit 1
+          Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, int e);'
+          function Shot($name) { $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $m = New-Object System.Drawing.Bitmap $b.Width, $b.Height; [System.Drawing.Graphics]::FromImage($m).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $m.Save("$env:TEMP\shots\$name.png") }
+          function Click($x, $y) { [W.U]::SetCursorPos($x, $y); Start-Sleep 1; [W.U]::mouse_event(2, 0, 0, 0, 0); [W.U]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3 }
+          function Look($when) {
+            "── $when"; wsl -l -v; wsl -d $env:DISTRO -- sh -c 'command -v docker && ls -l $(command -v docker); docker info 2>&1 | head -n 4; ls -la /var/run/docker.sock /mnt/wsl 2>&1; ls /mnt/wsl/docker-desktop 2>&1; id -nG'
+          }
+          New-Item -ItemType Directory -Force "$env:TEMP\shots" | Out-Null
+          $cli = Join-Path (Split-Path $exe) 'resources\bin\docker.exe'
+          foreach ($i in 1..18) { Start-Sleep 5; & $cli info *> $null; if ($LASTEXITCODE -eq 0) { "the engine answers in Windows after $($i * 5) s"; break } }
+          Shot 1-first; Look 'before any click'
+          Start-Sleep 40; Look '40 s later'
+          Click 740 226; Shot 2-after-skip; Start-Sleep 15; Shot 3-later; Look 'after Skip'
+          Start-Sleep 45; Look 'a minute after Skip'
+          Get-ChildItem "$env:APPDATA\Docker" -Filter settings*.json | ForEach-Object { $_.FullName; Get-Content $_ }
+          Get-ChildItem "$env:LOCALAPPDATA\Docker\log\host" -Filter *.log | Select-String -Pattern 'integrat|Ubuntu|distro' | Select-Object -Last 60 | ForEach-Object { "$($_.Filename): $($_.Line.Substring(0, [Math]::Min(300, $_.Line.Length)))" }
+          wsl -d $env:DISTRO -- sh -c 'docker info >/dev/null 2>&1'; exit $LASTEXITCODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: ${{ steps.desktop.outcome == 'failure' }}
-        with: { name: windows-screen, path: 'C:/Users/runneradmin/AppData/Local/Temp/screen.png', if-no-files-found: ignore }
+        if: ${{ !cancelled() }}
+        with: { name: windows-screens, path: 'C:/Users/runneradmin/AppData/Local/Temp/shots/*.png', if-no-files-found: ignore }
       - name: Docker's engine in Ubuntu instead (when Docker Desktop does not start here)
         if: ${{ steps.desktop.outcome == 'failure' }}
         run: |
