@@ -1,4 +1,4 @@
-# The first setup on a clean Windows computer, as a new person does it: WSL, Docker Desktop, then the live line in Ubuntu.
+# (29 December, after the server's last update) The first setup on a clean Windows computer, as a new person does it: WSL, Docker Desktop, then the live line in Ubuntu.
 name: first-setup-windows
 on:
   push:
@@ -22,6 +22,7 @@ jobs:
           Get-Command docker -ErrorAction SilentlyContinue | ForEach-Object { $_.Source; Remove-Item $_.Source -Force }
           exit 0
       - name: wsl --install, as the page says
+        timeout-minutes: 8
         run: |
           wsl --install --no-launch; "exit code $LASTEXITCODE"
           wsl -l -v; wsl --version
