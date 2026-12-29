@@ -79,6 +79,10 @@ small { font-size: 14px; }
 .motto { margin-top: 26px; max-width: 32rem; color: var(--lilac); font-weight: 600; font-size: clamp(19px, 1.75vw, 25px); line-height: 1.4; }
 .hero .lead { margin-top: 16px; max-width: 34rem; }
 .hero .act { margin-top: 38px; }
+/* how many are on now (site.js). It comes in later, so it takes no room: nothing on the page moves for it */
+.live { position: absolute; top: 100%; left: 0; margin-top: 24px; padding-left: 21px; color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; animation: live .6s both; }
+.live::before { content: ""; position: absolute; left: 4px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(130, 180, 218, .22); }
+@keyframes live { from { opacity: 0; } }
 .orb { position: relative; display: grid; place-items: center; }
 /* the film ends on navy; its edge fades into whatever is behind it */
 #film {
