@@ -1,5 +1,5 @@
-// The pages' small helpers: the light's film on the first screen, the film of a call, the voices to hear and a message's
-// buttons. A guide has the voices only.
+// The pages' small helpers: the light's film on the first screen, the film of a call, the voices to hear, how many
+// assistants are on now, and a message's buttons. A guide has the voices only.
 (() => {
   "use strict";
   const here = document.currentScript.src;  // the Lithuanian page is a folder deeper: addresses go from this file
@@ -57,6 +57,44 @@
       voice.src = file(`voices/${button.dataset.voice}.mp3`);
       voice.play().catch(() => { if (on === button) quiet(); });
     });
+  }
+
+  // ── How many assistants and calls are on now ──
+  // Our server counts them (numbers only, never whose). A number shows from SHOW_FROM on, and without enough assistants, or
+  // without an answer, there is no line. arietta.studio/#live shows it whatever the numbers are.
+  const SHOW_FROM = { studios: 20, calls: 3 }, EVERY = 20;  // (EVERY: seconds)
+  const COUNTED = {
+    en: { studios: { one: "# assistant online", other: "# assistants online" }, calls: { one: "# call right now", other: "# calls right now" } },
+    lt: {
+      studios: { one: "Dabar veikia # asistentas", few: "Dabar veikia # asistentai", other: "Dabar veikia # asistentų" },
+      calls: { one: "vyksta # skambutis", few: "vyksta # skambučiai", other: "vyksta # skambučių" },
+    },
+  };
+  const live = document.getElementById("live"), language = document.documentElement.lang, always = location.hash === "#live";
+  const counted = (name, number) => {
+    if (!Number.isInteger(number) || !(always || number >= SHOW_FROM[name])) return "";
+    const forms = COUNTED[language][name], form = forms[new Intl.PluralRules(language).select(number)] || forms.other;
+    return form.replace("#", new Intl.NumberFormat(language).format(number)).replaceAll(" ", "\u00a0");  // (a narrow phone breaks it at the comma)
+  };
+  let next = 0;
+  const count = async () => {
+    clearTimeout(next);
+    if (document.hidden) return;  // (asked again once somebody looks)
+    let now = null;
+    try {
+      const answer = await fetch("https://my.arietta.studio/api/health", { credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8000) });
+      now = answer.ok ? await answer.json() : null;
+    } catch { /* no answer: no line */ }
+    const studios = counted("studios", now?.studios);
+    live.textContent = [studios, counted("calls", now?.calls)].filter(Boolean).join(", ");
+    live.hidden = !studios;
+    clearTimeout(next);
+    if (now && !studios) document.removeEventListener("visibilitychange", count);  // too few: this visit doesn't ask again
+    else next = setTimeout(count, (now ? EVERY : 3 * EVERY) * 1000);
+  };
+  if (live) {
+    const begin = () => { document.addEventListener("visibilitychange", count); count(); };
+    document.readyState === "complete" ? begin() : addEventListener("load", begin, { once: true });
   }
 
   // ── A message's buttons: what the assistant says once one is pressed ──
