@@ -58,20 +58,46 @@ jobs:
             "── $when"; wsl -l -v; wsl -d $env:DISTRO -- sh -c 'command -v docker && ls -l $(command -v docker); docker info 2>&1 | head -n 4; ls -la /var/run/docker.sock /mnt/wsl 2>&1; ls /mnt/wsl/docker-desktop 2>&1; id -nG'
           }
           New-Item -ItemType Directory -Force "$env:TEMP\shots" | Out-Null
-          $cli = Join-Path (Split-Path $exe) 'resources\bin\docker.exe'
-          foreach ($i in 1..18) { Start-Sleep 5; & $cli info *> $null; if ($LASTEXITCODE -eq 0) { "the engine answers in Windows after $($i * 5) s"; break } }
-          Shot 1-first; Look 'before any click'
-          Start-Sleep 40; Look '40 s later'
-          Click 740 226; Shot 2-after-skip; Start-Sleep 15; Shot 3-later; Look 'after Skip'
-          Start-Sleep 45; Look 'a minute after Skip'
-          Get-ChildItem "$env:APPDATA\Docker" -Filter settings*.json | ForEach-Object { $_.FullName; Get-Content $_ }
-          Get-ChildItem "$env:LOCALAPPDATA\Docker\log\host" -Filter *.log | Select-String -Pattern 'integrat|Ubuntu|distro' | Select-Object -Last 60 | ForEach-Object { "$($_.Filename): $($_.Line.Substring(0, [Math]::Min(300, $_.Line.Length)))" }
+          $cli = Join-Path (Split-Path $exe) 'resources\bin\docker.exe'; "CLI=$cli" >> $env:GITHUB_ENV
+          foreach ($i in 1..24) { Start-Sleep 5; & $cli info *> $null; if ($LASTEXITCODE -eq 0) { "the engine answers in Windows after $($i * 5) s"; break } }
+          Click 740 226; Shot 1-after-skip
+      - name: Ubuntu without Docker Desktop's integration
+        run: |
+          wsl -d $env:DISTRO -- sh -c 'cp scripts/windows/*.sh ~/first/; sed -i "s/\r$//" ~/first/*.sh'
+          wsl -d $env:DISTRO -- bash -lc 'sh ~/first/probe.sh off'
+          exit 0
+      - name: A scheduled task of Windows that runs something in Ubuntu
+        run: |
+          @'
+          cat > ~/first/tick.sh <<'T'
+          date >> ~/tick.log; docker.exe version -f "{{.Server.Version}}" >> ~/tick.log 2>&1; docker version -f "{{.Server.Version}}" >> ~/tick.log 2>&1
+          T
+          schtasks.exe /create /f /tn AriettaTest /sc minute /mo 15 /tr "conhost.exe --headless wsl.exe -d $WSL_DISTRO_NAME -u $(id -un) -- sh $HOME/first/tick.sh"; echo "status $?"
+          schtasks.exe /query /tn AriettaTest /v /fo list | head -n 40
+          '@ | Set-Content -NoNewline mk.sh
+          wsl -d $env:DISTRO -- sh -c 'tr -d "\r" < mk.sh > /tmp/mk.sh; sh /tmp/mk.sh'
+          Start-Sleep 30; wsl -l -v
+          schtasks /run /tn AriettaTest; Start-Sleep 12; wsl -l -v; wsl -d $env:DISTRO -- sh -c 'cat ~/tick.log'
+          schtasks /query /tn AriettaTest /v /fo list | Select-String 'Last|Status|Result|Logon'
+          exit 0
+      - name: Docker Desktop's integration on
+        id: integration
+        continue-on-error: true
+        run: |
+          $s = "$env:APPDATA\Docker\settings-store.json"; $j = Get-Content $s -Raw | ConvertFrom-Json
+          & $env:CLI desktop --help; & $env:CLI desktop stop
+          $j | Add-Member -Force EnableIntegrationWithDefaultWslDistro $true; $j | ConvertTo-Json -Depth 9 | Set-Content $s
+          & $env:CLI desktop start
+          foreach ($i in 1..24) { Start-Sleep 5; wsl -d $env:DISTRO -- sh -c 'docker info >/dev/null 2>&1'; if ($LASTEXITCODE -eq 0) { "docker answers in Ubuntu after $($i * 5) s"; break } }
+          wsl -l -v; wsl -d $env:DISTRO -- bash -lc 'id -nG; ls -l /var/run/docker.sock; sh ~/first/probe.sh on'
+          Start-Sleep 90; "90 s with no window:"; wsl -l -v
+          Get-Content $s
           wsl -d $env:DISTRO -- sh -c 'docker info >/dev/null 2>&1'; exit $LASTEXITCODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: ${{ !cancelled() }}
         with: { name: windows-screens, path: 'C:/Users/runneradmin/AppData/Local/Temp/shots/*.png', if-no-files-found: ignore }
       - name: Docker's engine in Ubuntu instead (when Docker Desktop does not start here)
-        if: ${{ steps.desktop.outcome == 'failure' }}
+        if: ${{ steps.integration.outcome == 'failure' }}
         run: |
           Get-Process '*docker*' | Stop-Process -Force -ErrorAction SilentlyContinue
           wsl -d $env:DISTRO -- bash -lc 'curl -fsSL https://get.docker.com | sudo sh 2>&1 | tail -n 5; sudo usermod -aG docker $USER; sudo systemctl start docker; sudo docker version'
