@@ -1,0 +1,56 @@
+# The first setup on a clean Linux computer, as a new person does it: Docker from its own page, then the live line.
+name: first-setup-linux
+on:
+  push:
+    branches: [ci/first-setup-check]
+    paths: [.github/workflows/first-setup-linux.yml, scripts/first-setup/**]
+permissions:
+  contents: read
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        on: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: A clean computer - Docker goes, and a new person comes
+        run: |
+          grep PRETTY /etc/os-release; uname -m; df -h / /mnt | cat; free -g | head -2
+          sudo systemctl stop docker docker.socket containerd || true
+          sudo apt-get purge -y -qq 'docker*' containerd.io moby-engine moby-cli moby-containerd moby-buildx moby-compose >/dev/null 2>&1 || true
+          sudo rm -rf /var/lib/docker /var/lib/containerd /etc/docker /usr/local/bin/docker* ~/.docker
+          command -v docker && ls -l "$(command -v docker)" || echo "no docker here"
+          sudo useradd -m -s /bin/bash anna && echo 'anna ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers.d/anna >/dev/null
+          sudo mkdir -p /home/anna/first && sudo cp scripts/first-setup/*.sh /home/anna/first/ && sudo chown -R anna: /home/anna/first
+          ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519
+          sudo install -d -o anna -g anna -m 700 /home/anna/.ssh
+          sudo install -o anna -g anna -m 600 ~/.ssh/id_ed25519.pub /home/anna/.ssh/authorized_keys
+          printf 'Host anna\n  HostName 127.0.0.1\n  User anna\n  StrictHostKeyChecking no\n  LogLevel ERROR\n' >>~/.ssh/config
+          sudo systemctl start ssh; ssh anna id
+      - name: The line without Docker (what it says)
+        run: ssh anna 'sh first/line.sh' || true
+      - name: Docker, as docs.docker.com says it
+        run: |
+          curl -fsSL https://get.docker.com -o /tmp/get-docker.sh
+          ssh anna 'curl -fsSL https://get.docker.com | sudo sh' 2>&1 | tail -n 15
+      - name: The line before "sudo usermod" (what it says)
+        run: ssh anna 'sh first/line.sh' || true
+      - name: The line
+        run: |
+          ssh anna 'sudo usermod -aG docker $USER'
+          date; ssh anna 'sh first/line.sh'; date
+      - name: Afterwards
+        if: ${{ !cancelled() }}
+        run: ssh anna 'sh first/after.sh'
+      - name: The line again on the same computer (what it says)
+        if: ${{ !cancelled() }}
+        run: ssh anna 'sh first/line.sh' || true
+      - name: Docker starts again, as after a restart of the computer
+        if: ${{ !cancelled() }}
+        run: sudo systemctl restart docker; sleep 25; ssh anna '.arietta/bin/arietta status'
+      - name: Removed again
+        if: ${{ always() }}
+        run: ssh anna 'sh first/over.sh'

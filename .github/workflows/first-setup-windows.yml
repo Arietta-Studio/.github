@@ -1,0 +1,83 @@
+# The first setup on a clean Windows computer, as a new person does it: WSL, Docker Desktop, then the live line in Ubuntu.
+name: first-setup-windows
+on:
+  push:
+    branches: [ci/first-setup-check]
+    paths: [.github/workflows/first-setup-windows.yml, scripts/first-setup/**]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 75
+    env: { WSL_UTF8: "1" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: What this computer is, without the Docker that GitHub put there
+        run: |
+          (Get-CimInstance Win32_OperatingSystem).Caption; (Get-CimInstance Win32_OperatingSystem).Version
+          whoami; (Get-Process -Id $PID).SessionId; Get-PSDrive -PSProvider FileSystem | Format-Table Name, Free
+          wsl --version; wsl -l -v
+          Stop-Service docker -Force -ErrorAction SilentlyContinue; sc.exe delete docker
+          Get-Command docker -ErrorAction SilentlyContinue | ForEach-Object { $_.Source; Remove-Item $_.Source -Force }
+          exit 0
+      - name: wsl --install, as the page says
+        run: |
+          wsl --install --no-launch; "exit code $LASTEXITCODE"
+          wsl -l -v; wsl --version
+          exit 0
+      - name: A new person in Ubuntu
+        run: |
+          $d = (wsl -l -q | Where-Object { $_ -match 'Ubuntu' } | Select-Object -First 1)
+          if (-not $d) { wsl --install -d Ubuntu --no-launch; $d = 'Ubuntu' }
+          "DISTRO=$d" >> $env:GITHUB_ENV
+          wsl -d $d -u root -- sh -c "grep PRETTY /etc/os-release; cat /etc/wsl.conf; useradd -m -s /bin/bash -G sudo anna; printf '\n[user]\ndefault=anna\n' >>/etc/wsl.conf; echo 'anna ALL=(ALL) NOPASSWD:ALL' >/etc/sudoers.d/anna"
+          wsl --terminate $d
+          wsl -d $d -- sh -c 'id; uname -a; command -v curl crontab systemctl docker; systemctl is-system-running; systemctl --user is-system-running; readlink /etc/localtime; mkdir -p ~/first'
+          wsl -d $d -- sh -c 'cp scripts/first-setup/*.sh ~/first/; sed -i "s/\r$//" ~/first/*.sh; ls ~/first'
+          exit 0
+      - name: The line without Docker (what it says)
+        run: wsl -d $env:DISTRO -- bash -lc 'cd; sh first/line.sh'; exit 0
+      - name: Docker Desktop
+        id: desktop
+        continue-on-error: true
+        run: |
+          Invoke-WebRequest 'https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe' -OutFile $env:TEMP\ddi.exe
+          $p = Start-Process $env:TEMP\ddi.exe -ArgumentList 'install','--user','--quiet','--accept-license','--backend=wsl-2' -Wait -PassThru
+          "installer: $($p.ExitCode)"
+          $exe = @("$env:LOCALAPPDATA\Programs\DockerDesktop\Docker Desktop.exe", "$env:ProgramFiles\Docker\Docker\Docker Desktop.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          "it is: $exe"
+          if (-not $exe) { Get-ChildItem "$env:LOCALAPPDATA\Docker" -Recurse -Filter *.txt -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName; Get-Content $_ -Tail 30 }; exit 1 }
+          Start-Process $exe
+          foreach ($i in 1..48) {
+            Start-Sleep 10
+            wsl -d $env:DISTRO -- sh -c 'docker info >/dev/null 2>&1'
+            if ($LASTEXITCODE -eq 0) { "docker answers in Ubuntu after $($i * 10) s"; wsl -l -v; wsl -d $env:DISTRO -- sh -c 'ls -l $(command -v docker); docker version; cat ~/.docker/config.json'; exit 0 }
+          }
+          wsl -l -v; Get-Process *docker* | Format-Table Name, Id
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $m = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($m).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $m.Save("$env:TEMP\screen.png")
+          Get-ChildItem "$env:LOCALAPPDATA\Docker\log\host" -Filter *.log | ForEach-Object { "== $($_.Name)"; Get-Content $_ -Tail 15 | ForEach-Object { $_.Substring(0, [Math]::Min(260, $_.Length)) } }
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ steps.desktop.outcome == 'failure' }}
+        with: { name: windows-screen, path: 'C:/Users/runneradmin/AppData/Local/Temp/screen.png', if-no-files-found: ignore }
+      - name: Docker's engine in Ubuntu instead (when Docker Desktop does not start here)
+        if: ${{ steps.desktop.outcome == 'failure' }}
+        run: |
+          Get-Process '*docker*' | Stop-Process -Force -ErrorAction SilentlyContinue
+          wsl -d $env:DISTRO -- bash -lc 'curl -fsSL https://get.docker.com | sudo sh 2>&1 | tail -n 5; sudo usermod -aG docker $USER; sudo systemctl start docker; sudo docker version'
+          wsl --terminate $env:DISTRO
+          exit 0
+      - name: The line
+        run: Get-Date; wsl -d $env:DISTRO -- bash -lc 'cd; sh first/line.sh'; $r = $LASTEXITCODE; Get-Date; exit $r
+      - name: Afterwards
+        if: ${{ !cancelled() }}
+        run: wsl -d $env:DISTRO -- bash -lc 'cd; sh first/after.sh'; exit 0
+      - name: Every window closed - is Ubuntu, and with it the updater, still awake?
+        if: ${{ !cancelled() }}
+        run: Start-Sleep 120; wsl -l -v; wsl -d $env:DISTRO -- bash -lc 'uptime; docker ps; systemctl --user list-timers --all'; exit 0
+      - name: Removed again
+        if: ${{ always() }}
+        run: wsl -d $env:DISTRO -- bash -lc 'cd; sh first/over.sh'; exit 0

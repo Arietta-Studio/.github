@@ -1,0 +1,60 @@
+# The first setup on a clean Mac, as a new person does it: Docker Desktop, then the live line. GitHub's Intel Macs can run
+# Docker; its Apple Silicon ones can't (no virtual machine inside one), so there: what the line says, and the voice tools.
+name: first-setup-mac
+on:
+  push:
+    branches: [ci/first-setup-check]
+    paths: [.github/workflows/first-setup-mac.yml, scripts/first-setup/**]
+permissions:
+  contents: read
+jobs:
+  intel:
+    runs-on: macos-15-intel
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: What this Mac is
+        run: sw_vers; uname -m; sysctl -n hw.memsize machdep.cpu.brand_string kern.hv_support; df -h / | cat; command -v docker || echo "no docker"; echo "$SHELL"; ls -la ~/.zshrc ~/.zprofile ~/.bashrc 2>&1
+      - name: The line without Docker (what it says)
+        run: sh scripts/first-setup/line.sh || true
+      - name: Docker Desktop
+        run: |
+          curl -fsSL -o /tmp/Docker.dmg https://desktop.docker.com/mac/main/amd64/Docker.dmg
+          hdiutil attach -quiet /tmp/Docker.dmg
+          cp -R /Volumes/Docker/Docker.app /Applications/
+          sudo /Volumes/Docker/Docker.app/Contents/MacOS/install --accept-license --user="$USER" || true
+          hdiutil detach -quiet /Volumes/Docker
+          defaults read /Applications/Docker.app/Contents/Info CFBundleShortVersionString
+      - name: The line with Docker Desktop there and never opened (what it says)
+        run: export PATH="$HOME/.docker/bin:/usr/local/bin:$PATH"; ls -la ~/.docker/bin /usr/local/bin/docker 2>&1 | head; (time sh scripts/first-setup/line.sh) 2>&1 || true
+      - name: Docker Desktop is open
+        id: desktop
+        continue-on-error: true
+        run: |
+          open -a Docker || true
+          for i in $(seq 1 60); do
+            for d in ~/.docker/bin/docker /usr/local/bin/docker /Applications/Docker.app/Contents/Resources/bin/docker; do
+              if "$d" info >/dev/null 2>&1; then echo "it answers after $((i * 5)) s: $d"; "$d" version; exit 0; fi
+            done; sleep 5
+          done
+          screencapture -x /tmp/screen.png || true
+          ls -la ~/.docker ~/.docker/bin ~/.docker/run 2>&1; ls ~/Library/Containers/com.docker.docker/Data/log/host 2>&1
+          tail -n 40 ~/Library/Containers/com.docker.docker/Data/log/host/com.docker.backend.log 2>&1 | cut -c1-300; exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ steps.desktop.outcome == 'failure' }}
+        with: { name: mac-screen, path: /tmp/screen.png, if-no-files-found: ignore }
+      - name: Colima instead (when Docker Desktop does not start here)
+        if: ${{ steps.desktop.outcome == 'failure' }}
+        run: |
+          osascript -e 'quit app "Docker"' || true
+          brew install colima docker lima-additional-guestagents 2>&1 | tail -n 3
+          colima start --cpu 4 --memory 8 --disk 40 2>&1 | tail -n 5
+          docker version
+      - name: The line
+        run: export PATH="$HOME/.docker/bin:$PATH"; date; sh scripts/first-setup/line.sh; date
+      - name: Afterwards
+        if: ${{ !cancelled() }}
+        run: export PATH="$HOME/.docker/bin:$PATH"; sh scripts/first-setup/after.sh; cat ~/Library/LaunchAgents/studio.arietta.update.plist; sleep 5; cat ~/.arietta/update.log
+      - name: Removed again
+        if: ${{ always() }}
+        run: export PATH="$HOME/.docker/bin:$PATH"; sh scripts/first-setup/over.sh; ls ~/Library/LaunchAgents
