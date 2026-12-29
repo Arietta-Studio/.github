@@ -43,13 +43,14 @@ jobs:
         continue-on-error: true
         run: |
           Invoke-WebRequest 'https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe' -OutFile $env:TEMP\ddi.exe
-          $p = Start-Process $env:TEMP\ddi.exe -ArgumentList 'install','--user','--quiet','--accept-license','--backend=wsl-2' -Wait -PassThru
-          "installer: $($p.ExitCode)"
+          $p = Start-Process $env:TEMP\ddi.exe -ArgumentList 'install','--user','--quiet','--accept-license','--backend=wsl-2' -PassThru
+          if (-not $p.WaitForExit(480000)) { "the installer is still busy after 8 minutes" }
+          "installer: $($p.ExitCode) after $([int]((Get-Date) - $p.StartTime).TotalSeconds) s"; Get-Process *docker* | Format-Table Name, Id, Path
           $exe = @("$env:LOCALAPPDATA\Programs\DockerDesktop\Docker Desktop.exe", "$env:ProgramFiles\Docker\Docker\Docker Desktop.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
           "it is: $exe"
           if (-not $exe) { Get-ChildItem "$env:LOCALAPPDATA\Docker" -Recurse -Filter *.txt -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName; Get-Content $_ -Tail 30 }; exit 1 }
-          Start-Process $exe
-          foreach ($i in 1..48) {
+          if (-not (Get-Process 'Docker Desktop' -ErrorAction SilentlyContinue)) { Start-Process $exe }
+          foreach ($i in 1..36) {
             Start-Sleep 10
             wsl -d $env:DISTRO -- sh -c 'docker info >/dev/null 2>&1'
             if ($LASTEXITCODE -eq 0) { "docker answers in Ubuntu after $($i * 10) s"; wsl -l -v; wsl -d $env:DISTRO -- sh -c 'ls -l $(command -v docker); docker version; cat ~/.docker/config.json'; exit 0 }

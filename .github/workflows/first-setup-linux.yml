@@ -23,6 +23,7 @@ jobs:
           sudo apt-get purge -y -qq 'docker*' containerd.io moby-engine moby-cli moby-containerd moby-buildx moby-compose >/dev/null 2>&1 || true
           sudo rm -rf /var/lib/docker /var/lib/containerd /etc/docker /usr/local/bin/docker* ~/.docker
           command -v docker && ls -l "$(command -v docker)" || echo "no docker here"
+          sudo sed -i '/^XDG_CONFIG_HOME=/d' /etc/environment  # (GitHub's own: it points into its runner's home)
           sudo useradd -m -s /bin/bash anna && echo 'anna ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers.d/anna >/dev/null
           sudo mkdir -p /home/anna/first && sudo cp scripts/first-setup/*.sh /home/anna/first/ && sudo chown -R anna: /home/anna/first
           ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519
