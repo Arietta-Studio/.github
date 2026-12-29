@@ -18,6 +18,8 @@ PAIRS = [  # every page's folder, in English and in Lithuanian
     ("ai-voice-assistant/", "lt/balso-asistentas-lietuviu-kalba/"),
     ("private-ai-assistant/", "lt/privatus-di-asistentas/"),
     ("ai-assistant-telegram/", "lt/di-asistentas-telegram/"),
+    ("terms/", "lt/salygos/"),
+    ("privacy/", "lt/privatumas/"),
 ]
 ALONE = ["r/"]  # a page with both languages in one, which a link opens: a search engine never lists it
 LOADS = {("link", "href"), ("script", "src"), ("img", "src"), ("img", "srcset"), ("source", "src"), ("source", "srcset"), ("video", "poster")}
@@ -85,6 +87,8 @@ def check_search(page: Page, folder: str, pair: tuple[str, str]) -> list[str]:
 def check_page(language: str, page: Page, ids: dict) -> list[str]:
     wrong = []
     for where, address, loads in page.named():
+        if address.startswith("mailto:"):
+            continue
         if re.match(r"https?:", address):
             if loads:
                 wrong.append(f"{where} loads from another site: {address}")
