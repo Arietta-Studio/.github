@@ -1,3 +1,4 @@
+# 30 December: the live line with studio 0.16.0
 # An Apple Silicon Mac: GitHub's can't run Docker (no virtual machine inside one), so a stand-in answers for it, and what
 # is real is the rest: Docker found in ~/.docker/bin, the voice tools, their models, their sandbox and the Mac's own GPU.
 name: first-setup-silicon
@@ -38,7 +39,7 @@ jobs:
       - name: The line, with a yes to the voice
         run: |
           code="J1.$(printf '{"sid":"abcdefghij","exp":9999999999,"role":"hub"}' | base64 | tr '+/' '-_' | tr -d '=\n').c2ln"
-          cat scripts/first-setup/install.sh | STUDIO_MAC_MODELS=yes STUDIO_MAC_IMAGES=no sh -s -- "$code"; cat ~/docker.log | cut -c1-200; tail -n 30 ~/.arietta/install.log
+          curl -fsSL https://my.arietta.studio/install | STUDIO_MAC_MODELS=yes STUDIO_MAC_IMAGES=no sh -s -- "$code"; cat ~/docker.log | cut -c1-200; tail -n 30 ~/.arietta/install.log
       - name: It speaks and hears
         if: ${{ !cancelled() }}
         run: |

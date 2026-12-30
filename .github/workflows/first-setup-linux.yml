@@ -1,3 +1,4 @@
+# 30 December: the live line with studio 0.16.0
 # (29 December, after the server's last update) The first setup on a clean Linux computer, as a new person does it: Docker from its own page, then the live line.
 name: first-setup-linux
 on:

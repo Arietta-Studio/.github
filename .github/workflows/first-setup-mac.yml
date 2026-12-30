@@ -1,3 +1,4 @@
+# 30 December: the live line with studio 0.16.0
 # The first setup on a clean Mac, as a new person does it: Docker Desktop, then the live line. GitHub's Intel Macs can run
 # Docker; its Apple Silicon ones can't (no virtual machine inside one), so there: what the line says, and the voice tools.
 name: first-setup-mac

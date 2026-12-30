@@ -1,3 +1,4 @@
+# 30 December: the live line with studio 0.16.0
 # (29 December, after the server's last update) The first setup on a clean Windows computer, as a new person does it: WSL, Docker Desktop, then the live line in Ubuntu.
 name: first-setup-windows
 on:
