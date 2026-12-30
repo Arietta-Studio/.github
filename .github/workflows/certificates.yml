@@ -7,7 +7,8 @@
 #
 # CERTSPOTTER_KEY is the key of our free account at sslmate.com (Certificate Search API). It answers ten questions an hour: four runs of
 # the chain and one of the schedule ask no more. A run fails when the list did not answer for hours, or when there is a certificate that
-# no studio asked for. GitHub sends nobody a mail about a run that a run started, so then the job "tell" opens an issue for its owner.
+# no studio asked for. GitHub sends nobody a mail about a run that a run started, so then, and when the next run could not be started,
+# the job "tell" opens an issue for its owner.
 name: certificates
 
 on:
@@ -50,8 +51,9 @@ jobs:
           tree="$(printf '100644 blob %s\tlist.json\n' "$(git hash-object -w list.json)" | git mktree)"
           git push -q --force origin "$(git commit-tree "$tree" -m "The certificates of all studios")":refs/heads/certificates
 
+  # Also when the next run could not be started.
   tell:
-    needs: list
+    needs: [list, again]
     if: failure()
     runs-on: ubuntu-latest
     timeout-minutes: 5
