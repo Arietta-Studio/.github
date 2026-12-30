@@ -55,16 +55,16 @@ One studio can be more than one type, and you can add another later.
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/icons/document-dark.png"><img width="28" alt="" src="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/icons/document-light.png"></picture> | **Your work** | It is saved to your own GitHub, so you can move your studio to another computer at any time. |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/icons/private-dark.png"><img width="28" alt="" src="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/icons/private-light.png"></picture> | **Your keys** | Passwords and logins are kept in an encrypted vault, and your assistant can use them without seeing them. |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/icons/call-dark.png"><img width="28" alt="" src="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/icons/call-light.png"></picture> | **Your calls** | Calls and apps reach your phone through our relay, which passes them on encrypted and keeps no user data. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/icons/computer-dark.png"><img width="28" alt="" src="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/icons/computer-light.png"></picture> | **Your computer** | Run your studio for free on a Mac, Windows or Linux computer that stays on, or rent one from us by the month. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/icons/computer-dark.png"><img width="28" alt="" src="https://raw.githubusercontent.com/Arietta-Studio/.github/master/profile/assets/icons/computer-light.png"></picture> | **Your computer** | Your studio runs for free on your own Mac, Windows or Linux computer that stays on. |
 
 ## Start
 
-Sign-ups open soon at **arietta.studio**, and the setup happens in Telegram. You will need:
+Start at [arietta.studio](https://arietta.studio). The setup happens in Telegram, and you will need:
 
 1. **Telegram**, on your phone or computer.
 2. **A GitHub account**, where your studio is saved.
 3. **An AI subscription or API key** for your assistant.
-4. **A computer that stays on**, with Docker. You can also rent one from us.
+4. **A computer that stays on**, with Docker.
 
 Every studio starts from the public [studio template](https://github.com/Arietta-Studio/studio-template), where you can
 see what is in one.
