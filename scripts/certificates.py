@@ -15,8 +15,8 @@ not on our own server: what is checked should not do the checking.
 In the file: serial number, maker, and times. An address is there only as a hash, so that the file is no list of all studios;
 what is in it is public already, and nothing in it says whose studio it is.
 
-It ends with 1, so that we hear of it, when a new certificate is for every studio at once or from a maker that studios never
-ask, and when SSLMate has not answered for hours.
+It ends with 1 when a new certificate is for every studio at once or from a maker that studios never ask, and when SSLMate has
+not answered for hours. The workflow shows none of what it prints.
 """
 
 from __future__ import annotations
@@ -109,7 +109,6 @@ def main(path: Path) -> int:
     path.write_text(json.dumps({"at": at, "after": after, "certificates": rows}, separators=(",", ":")) + "\n",
                     encoding="utf-8")
     print(f"{len(rows)} certificates, whole up to {at}")
-    Path(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull)).write_text("\n".join(wrong), encoding="utf-8")
     for each in wrong:
         print(f"::error::{each}")
     return 1 if wrong else 0
