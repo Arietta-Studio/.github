@@ -1,5 +1,6 @@
 # The public list from which each studio sees whether somebody else has a certificate for its address (scripts/certificates.py):
-# four times an hour, on the branch "certificates", always as one commit. Studios read it from there (studio/certwatch.py).
+# on the branch "certificates", always as one commit. Studios read it from there (studio/certwatch.py). GitHub starts a scheduled run
+# when it has time for it, often hours late: the file says up to when it is whole, and studios say how old it is.
 #
 # CERTSPOTTER_KEY is the key of our free account at sslmate.com (Certificate Search API). A run that fails sends its owner a mail:
 # the list did not answer, or there is a certificate that no studio asked for.
@@ -26,14 +27,20 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: The list as it is now
-        run: git fetch -q --depth 1 origin certificates && git show FETCH_HEAD:list.json >list.json || echo "The first one"
+        # (No answer from GitHub ends the run here: a list that begins anew would forget every studio for a while.)
+        run: |
+          code=0; git ls-remote --exit-code origin refs/heads/certificates >/dev/null || code=$?
+          if [ "$code" = 2 ]; then echo "The first one"; exit 0; fi
+          [ "$code" = 0 ] || exit "$code"
+          git fetch -q --depth 1 origin certificates
+          git show FETCH_HEAD:list.json >list.json
       - name: What is new
         id: new
         env:
           CERTSPOTTER_KEY: ${{ secrets.CERTSPOTTER_KEY }}
         run: python3 scripts/certificates.py list.json
       - name: Where studios read it
-        if: always() && hashFiles('list.json') != ''
+        if: always() && steps.new.outcome != 'skipped' && hashFiles('list.json') != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

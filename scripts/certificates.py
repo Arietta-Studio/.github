@@ -8,8 +8,8 @@ script asks it for ours and writes what it says into one file, which every studi
 
     scripts/certificates.py <list.json>      brings the file up to date (CERTSPOTTER_KEY: the key of our account there)
 
-.github/workflows/certificates.yml runs it four times an hour and puts the file on the branch "certificates". It runs here and not on
-our own server, because the false page this is about would come from somebody who has taken that server.
+.github/workflows/certificates.yml runs it and puts the file on the branch "certificates". GitHub starts it when it has time for it, often
+hours after it should: "at" in the file is the time up to which it is whole, and studios say how old it is. It runs here and not on our own server, because the false page this is about would come from somebody who has taken that server.
 
 In the file: serial number, maker, and times. An address is there only as a hash, so that the file is no list of all studios;
 what is in it is public already, and nothing in it says whose studio it is.
@@ -34,7 +34,7 @@ from pathlib import Path
 DOMAIN = os.environ.get("DOMAIN", "my.arietta.studio")
 SOURCE = os.environ.get("SOURCE", "https://api.certspotter.com/v1/issuances")
 MAKERS = ("Let's Encrypt", "Google")  # the ones a studio asks (studio/hubcaddy.py)
-PAGES = 2                             # questions in one run: the free account answers ten in an hour
+PAGES, BEHIND = 2, 8                  # questions in one run, and in one after an hour without: the free account answers ten in an hour
 SILENT = timedelta(hours=3)
 TIME = "%Y-%m-%dT%H:%M:%SZ"
 
@@ -88,21 +88,26 @@ def main(path: Path) -> int:
     except FileNotFoundError:
         known = {"after": "", "certificates": []}
     now, rows, after, wrong = datetime.now(timezone.utc), known["certificates"], known["after"], []
-    for _ in range(PAGES):
+    at = known.get("at", "")
+    for _ in range(PAGES if at and now - moment(at) < timedelta(minutes=50) else BEHIND):
         try:
             if not (page := ask(after)):
+                at = now.strftime(TIME)
                 break
         except TimeoutError:  # (one time is no reason for a mail)
-            late = now - moment(known["at"]) > SILENT if "at" in known else True
+            late = not at or now - moment(at) > SILENT
             print("::error::The list of certificates has not answered for hours" if late else "The next run asks again")
-            return 1 if late else 0
-        after = page[-1]["id"]
+            if after == known["after"]:
+                return 1 if late else 0
+            wrong += ["The list of certificates stopped answering before its end"] if late else []
+            break
+        after, at = page[-1]["id"], moment(page[-1]["discovered_at"]).strftime(TIME)  # (whole up to there, when there is more)
         rows += [row(one) for one in page]
         wrong += [f"A new certificate {why}: {SOURCE.rsplit('/', 1)[0]}/issuances/{one['id']}" for one in page if (why := odd(one))]
     rows = [each for each in rows if moment(each["until"]) > now and each["names"]]
-    path.write_text(json.dumps({"at": now.strftime(TIME), "after": after, "certificates": rows}, separators=(",", ":")) + "\n",
+    path.write_text(json.dumps({"at": at, "after": after, "certificates": rows}, separators=(",", ":")) + "\n",
                     encoding="utf-8")
-    print(f"{len(rows)} certificates")
+    print(f"{len(rows)} certificates, whole up to {at}")
     Path(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull)).write_text("\n".join(wrong), encoding="utf-8")
     for each in wrong:
         print(f"::error::{each}")
