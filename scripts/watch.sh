@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Is everything there that a new person needs? Looked at from outside: when the whole server is down, the bot on it cannot say so.
+# Is everything there that a new person needs? Looked at from outside.
 #
 #   scripts/watch.sh        the website, the server with its bot, the installer, and how old the public list of certificates is;
-#                           three tries, a minute apart, before it says no
+#                           three tries before it says what does not answer. Nothing said: everything does
 #
 # .github/workflows/watch.yml runs it about four times an hour. It asks only public pages, and knows and keeps nothing about anybody.
 set -uo pipefail
 
-SITE="${SITE:-https://arietta.studio}" SERVER="${SERVER:-https://my.arietta.studio}" TRIES="${TRIES:-3}" WAIT="${WAIT:-60}"
+SITE="${SITE:-https://arietta.studio}" SERVER="${SERVER:-https://my.arietta.studio}" TRIES="${TRIES:-3}" WAIT="${WAIT:-20}"
 LIST="${LIST:-https://raw.githubusercontent.com/arietta-studio/.github/certificates/list.json}" # (where studios read it)
 
-get() { curl -fsS --proto '=https,http' --connect-timeout 10 --max-time 20 "$1"; }
+get() { curl -fsS --proto '=https,http' --connect-timeout 10 --max-time 12 "$1"; }
 
 look() {
 	local page health
@@ -47,11 +47,15 @@ except (ValueError, KeyError, TypeError):
 '
 }
 
+# (asked for by hand: Actions → watch → Run workflow. Read from the file of the event, so that no log shows it)
+if [ "$(jq -r '.inputs.alarm // empty' "${GITHUB_EVENT_PATH:-/dev/null}" 2>/dev/null)" = true ]; then
+	echo "Only a try of the alarm: nothing is wrong."
+	exit 0
+fi
+
 for try in $(seq "$TRIES"); do
 	wrong="$(look)"
-	[ -n "$wrong" ] || { echo "Everything answers."; exit 0; }
-	echo "Try $try of $TRIES:"$'\n'"$wrong"
+	[ -n "$wrong" ] || exit 0
 	[ "$try" = "$TRIES" ] || sleep "$WAIT"
 done
-while IFS= read -r line; do echo "::error::$line"; done <<<"$wrong"
-exit 1
+echo "$wrong"

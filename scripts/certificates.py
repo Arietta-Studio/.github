@@ -15,8 +15,7 @@ not on our own server: what is checked should not do the checking.
 In the file: serial number, maker, and times. An address is there only as a hash, so that the file is no list of all studios;
 what is in it is public already, and nothing in it says whose studio it is.
 
-It ends with 1 when a new certificate is for every studio at once or from a maker that studios never ask, and when SSLMate has
-not answered for hours. The workflow shows none of what it prints.
+It prints a line for each certificate that is for every studio at once or from a maker that studios never ask.
 """
 
 from __future__ import annotations
@@ -36,7 +35,6 @@ DOMAIN = os.environ.get("DOMAIN", "my.arietta.studio")
 SOURCE = os.environ.get("SOURCE", "https://api.certspotter.com/v1/issuances")
 MAKERS = ("Let's Encrypt", "Google")  # the ones a studio asks (studio/hubcaddy.py)
 PAGES, BEHIND = 2, 8                  # questions in one run, and in one after an hour without: the free account answers ten in an hour
-SILENT = timedelta(hours=3)
 TIME = "%Y-%m-%dT%H:%M:%SZ"
 
 
@@ -61,7 +59,7 @@ def ask(after: str) -> list[dict]:
                 return json.load(answer)
         except (urllib.error.URLError, TimeoutError, ValueError) as error:
             said = error.read(300).decode(errors="replace") if isinstance(error, urllib.error.HTTPError) else ""
-            print(f"No answer: {error} {said}")
+            print(f"No answer: {error} {said}", file=sys.stderr)
             time.sleep(wait)
     raise TimeoutError
 
@@ -76,43 +74,36 @@ def row(one: dict) -> dict:
 
 
 def odd(one: dict) -> str:
-    """Why we want a look at this one ("": as always)."""
-    if "*." + DOMAIN in one["dns_names"]:
+    """Why we want a look at this one, a row of the list ("": as always)."""
+    if hashed("*." + DOMAIN) in one["names"]:
         return "is for every studio at once"
-    by = one["issuer"].get("friendly_name") or one["issuer"]["name"]
-    return "" if any(maker in by for maker in MAKERS) else f"is from {by}, which no studio asks"
+    return "" if any(maker in one["by"] for maker in MAKERS) else f"is from {one['by']}, which no studio asks"
 
 
-def main(path: Path) -> int:
+def main(path: Path) -> None:
     try:
         known = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
         known = {"after": "", "certificates": []}
-    now, rows, after, wrong = datetime.now(timezone.utc), known["certificates"], known["after"], []
+    now, rows, after = datetime.now(timezone.utc), known["certificates"], known["after"]
     at = known.get("at", "")
     for _ in range(PAGES if at and now - moment(at) < timedelta(minutes=50) else BEHIND):
         try:
             if not (page := ask(after)):
                 at = now.strftime(TIME)
                 break
-        except TimeoutError:  # (one time is no reason for a mail)
-            late = not at or now - moment(at) > SILENT
-            print("::error::The list of certificates has not answered for hours" if late else "The next run asks again")
-            if after == known["after"]:
-                return 1 if late else 0
-            wrong += ["The list of certificates stopped answering before its end"] if late else []
+        except TimeoutError:  # (the next run asks again)
             break
         after, at = page[-1]["id"], moment(page[-1]["discovered_at"]).strftime(TIME)  # (whole up to there, when there is more)
         rows += [row(one) for one in page]
-        wrong += [f"A new certificate {why}: {SOURCE.rsplit('/', 1)[0]}/issuances/{one['id']}" for one in page if (why := odd(one))]
     rows = [each for each in rows if moment(each["until"]) > now and each["names"]]
-    path.write_text(json.dumps({"at": at, "after": after, "certificates": rows}, separators=(",", ":")) + "\n",
-                    encoding="utf-8")
-    print(f"{len(rows)} certificates, whole up to {at}")
-    for each in wrong:
-        print(f"::error::{each}")
-    return 1 if wrong else 0
+    whole = path.with_suffix(".new")  # (stopped halfway, the old one stays)
+    whole.write_text(json.dumps({"at": at, "after": after, "certificates": rows}, separators=(",", ":")) + "\n", encoding="utf-8")
+    whole.replace(path)
+    for each in rows:
+        if why := odd(each):
+            print(f"The certificate {each['serial']} {why}")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(Path(sys.argv[1])))
+    main(Path(sys.argv[1]))
