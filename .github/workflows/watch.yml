@@ -1,26 +1,16 @@
 # Looks from outside, about four times an hour, whether the website, the server, the bot, the installer and the public list of
-# certificates answer. The bot tells us what goes wrong on the server, but not that the server itself is gone: then this run fails,
-# and an issue opens for the owner (GitHub mails it). It closes by itself once everything answers again.
+# certificates answer (scripts/watch.sh).
 #
 # Each run asks for the next one (scripts/again.sh, also how to stop it); the schedule is there for when that chain has broken off.
-# Run by hand with "alarm" on, it fails on purpose, to see that the mail comes.
 name: watch
 
 on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
-    inputs:
-      alarm:
-        description: "Fail on purpose, to try the mail"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
-
-env:
-  ISSUE: Something does not answer from outside
 
 jobs:
   answers:
@@ -33,26 +23,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: The website, the server, the bot, the installer and the list
         run: scripts/watch.sh
-      - name: A try of the alarm
-        if: inputs.alarm
-        run: |
-          echo "::error::Only a try: everything answers."
-          exit 1
-
-  tell:
-    needs: answers
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      issues: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: An issue, or the end of one
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: scripts/issue.sh "${{ needs.answers.result == 'success' && 'close' || 'open' }}" "$ISSUE"
 
   again:
     needs: answers
@@ -65,15 +35,9 @@ jobs:
     permissions:
       contents: read
       actions: write # (to start the workflows)
-      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: The next one
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/again.sh watch.yml certificates.yml
-      - name: It could not be started
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: scripts/issue.sh open "$ISSUE"
