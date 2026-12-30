@@ -83,7 +83,6 @@
     </ul>
     <h2 id="p3">What our server holds while it runs</h2>
     <p>Our server passes your calls on, still encrypted, and has no key to them. What it needs for that is only in its memory. It writes nothing about you to a disk, and has no access logs and no backups.</p>
-    <p>Somebody who took this server over completely could still do harm, so we protect it as if it had the key. They could interfere while you set up a studio or add a computer. They could show a false page at your studio’s address, and change what reaches it from Microsoft Teams, until your studio notices: it looks for false pages by itself, and if it finds one, it closes its pages and warns you. And if your bot was made the quick way, they could read and write in its chat.</p>
     <table>
       <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
       <tbody>
@@ -110,7 +109,7 @@
         <tr><th scope="row">Sites your assistant searches, opens or downloads from for you, such as search engines, Wikipedia, YouTube and lists of software</th><td data-l="What it gets">The words it searches for or the page it opens, and your computer’s internet address</td><td data-l="Whose account">None</td></tr>
         <tr><th scope="row">Google and Twilio, when a call starts</th><td data-l="What it gets">Your internet address and your computer’s, so that the two find each other. Never the sound or the words</td><td data-l="Whose account">None</td></tr>
         <tr><th scope="row">The maker of your browser: Google, Apple, Mozilla or Microsoft</th><td data-l="What it gets">If you let your browser ring: its address for that, and when it rings. The words are encrypted</td><td data-l="Whose account">None</td></tr>
-        <tr><th scope="row">GitHub, Hugging Face and, for the faster voice on a Mac, Astral and PyPI, for downloads</th><td data-l="What it gets">Your computer’s internet address, when it downloads the software, its voices and, a few times an hour, our public list of certificates, in which it looks for false ones</td><td data-l="Whose account">None</td></tr>
+        <tr><th scope="row">GitHub, Hugging Face and, for the faster voice on a Mac, Astral and PyPI, for downloads</th><td data-l="What it gets">Your computer’s internet address, when it downloads the software, its voices and, a few times an hour, our public list of certificates</td><td data-l="Whose account">None</td></tr>
         <tr><th scope="row">Google Trust Services or Let’s Encrypt</th><td data-l="What it gets">Your computer’s internet address and the random web addresses of your studio, its apps and its computers, for their certificates. The lists of such certificates are public, and show the web addresses</td><td data-l="Whose account">None</td></tr>
         <tr><th scope="row">Hostinger</th><td data-l="What it gets">Our mailbox: what you write to us by email, with your address</td><td data-l="Whose account">Ours</td></tr>
         <tr><th scope="row">Telegram, for our team’s chat</th><td data-l="What it gets">What you ask us with /paysupport, with your first name and Telegram number</td><td data-l="Whose account">Ours</td></tr>
