@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Is everything there that a new person needs? Looked at from outside: when the whole server is down, the bot on it cannot say so.
 #
-#   scripts/watch.sh        the website, the server with its bot, and the installer; three tries, a minute apart, before it says no
+#   scripts/watch.sh        the website, the server with its bot, the installer, and how old the public list of certificates is;
+#                           three tries, a minute apart, before it says no
 #
-# .github/workflows/watch.yml runs it four times an hour. It asks only public pages, and knows and keeps nothing about anybody.
+# .github/workflows/watch.yml runs it about four times an hour. It asks only public pages, and knows and keeps nothing about anybody.
 set -uo pipefail
 
 SITE="${SITE:-https://arietta.studio}" SERVER="${SERVER:-https://my.arietta.studio}" TRIES="${TRIES:-3}" WAIT="${WAIT:-60}"
+LIST="${LIST:-https://raw.githubusercontent.com/arietta-studio/.github/certificates/list.json}" # (where studios read it)
 
 get() { curl -fsS --proto '=https,http' --connect-timeout 10 --max-time 20 "$1"; }
 
@@ -32,6 +34,17 @@ PY
 	else
 		echo "The server $SERVER does not answer: ${health:0:200}"
 	fi
+	get "$LIST" 2>/dev/null | python3 -c '
+import datetime, json, sys
+
+try:
+    at = datetime.datetime.fromisoformat(json.load(sys.stdin)["at"].replace("Z", "+00:00"))
+    hours = (datetime.datetime.now(datetime.timezone.utc) - at).total_seconds() / 3600
+    if hours > 4:
+        print(f"The public list of certificates is {hours:.0f} hours old")
+except (ValueError, KeyError, TypeError):
+    print("The public list of certificates does not open")
+'
 }
 
 for try in $(seq "$TRIES"); do
