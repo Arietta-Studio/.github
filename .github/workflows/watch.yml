@@ -1,5 +1,8 @@
 # Looks from outside, about four times an hour, whether the website, the server, the bot, the installer and the public list of
-# certificates answer (scripts/watch.sh).
+# certificates answer (scripts/watch.sh). What it finds goes to the owner alone (scripts/tell.py); the runs here always look the same
+# (scripts/quiet.sh).
+#
+# ALARM_APP and ALARM_KEY (Settings → Secrets and variables → Actions): the number and the private key of the GitHub App for that.
 #
 # Each run asks for the next one (scripts/again.sh, also how to stop it); the schedule is there for when that chain has broken off.
 name: watch
@@ -8,12 +11,17 @@ on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
+    inputs:
+      alarm:
+        description: "Try the alarm"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
-  answers:
+  look:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
@@ -22,10 +30,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: The website, the server, the bot, the installer and the list
-        run: scripts/watch.sh
+        env:
+          ALARM_APP: ${{ secrets.ALARM_APP }}
+          ALARM_KEY: ${{ secrets.ALARM_KEY }}
+        run: |
+          scripts/quiet.sh 150 bash -c 'scripts/watch.sh >"$RUNNER_TEMP/wrong"
+            scripts/tell.py "Something does not answer from outside" "$RUNNER_TEMP/wrong"'
 
   again:
-    needs: answers
+    needs: look
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
