@@ -70,17 +70,17 @@
     <table>
       <thead><tr><th scope="col">Kas</th><th scope="col">Kur tai yra</th><th scope="col">Kas gali perskaityti</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Tavo balsas per skambutį</th><td data-l="Kur tai yra">Užšifruotas keliauja iš telefono į studijos kompiuterį ir ten paverčiamas tekstu</td><td data-l="Kas gali perskaityti">Pakeliui – niekas, net ir mūsų serveris</td></tr>
+        <tr><th scope="row">Tavo balsas per skambutį</th><td data-l="Kur tai yra">Užšifruotas keliauja iš telefono į studijos kompiuterį ir ten paverčiamas tekstu</td><td data-l="Kas gali perskaityti">Pakeliui – niekas. Mūsų serveris jį tik perduoda ir rakto neturi. Jei darai skambučio įrašą, jis atkeliauja į tavo „Telegram“ pokalbį</td></tr>
         <tr><th scope="row">Ką sakai, rašai ir rodai</th><td data-l="Kur tai yra">Kaip tekstas ir vaizdai siunčiama DI paslaugai, prie kurios prisijungei</td><td data-l="Kas gali perskaityti">Ta paslauga pagal tavo paskyros sąlygas</td></tr>
         <tr><th scope="row">Tavo „Telegram“ žinutės</th><td data-l="Kur tai yra">Per „Telegram“ pasiekia tavo botą, kuris veikia studijos kompiuteryje</td><td data-l="Kas gali perskaityti">Tu ir, kaip ir su visais botais, „Telegram“</td></tr>
-        <tr><th scope="row">Failai ir atlikti darbai</th><td data-l="Kur tai yra">Studijos kompiuteryje ir privačioje tavo „GitHub“ paskyros saugykloje</td><td data-l="Kas gali perskaityti">Tu ir žmonės, kuriems suteiki prieigą</td></tr>
-        <tr><th scope="row">Slaptažodžiai ir raktai</th><td data-l="Kur tai yra">Užšifruotoje slaptažodžių saugykloje</td><td data-l="Kas gali perskaityti">Tu, su pagrindiniu slaptažodžiu. Asistentas jais naudojasi, bet jų nemato</td></tr>
+        <tr><th scope="row">Failai ir atlikti darbai</th><td data-l="Kur tai yra">Studijos kompiuteryje ir privačioje tavo „GitHub“ paskyros saugykloje. Dideli failai yra tik kompiuteryje</td><td data-l="Kas gali perskaityti">Tu, žmonės, kuriems suteiki prieigą, ir, kaip ir su visomis saugyklomis, „GitHub“. Ką asistentas juose skaito, gauna ir tavo DI paslauga</td></tr>
+        <tr><th scope="row">Slaptažodžiai ir raktai</th><td data-l="Kur tai yra">Užšifruotoje slaptažodžių saugykloje</td><td data-l="Kas gali perskaityti">Tu, su pagrindiniu slaptažodžiu, ir studijos kompiuteriai, nes jiems jų reikia prisijungti tavo vardu. Asistentui nurodyta į juos nežiūrėti</td></tr>
         <tr><th scope="row">Programėlių duomenys</th><td data-l="Kur tai yra">Duomenų bazėje studijos kompiuteryje, o užšifruota kopija – slaptažodžių saugykloje</td><td data-l="Kas gali perskaityti">Tu ir žmonės, su kuriais daliniesi programėle</td></tr>
-        <tr><th scope="row">Ką asistentas apie tave prisimena</th><td data-l="Kur tai yra">Viename paprastame faile tavo studijoje</td><td data-l="Kas gali perskaityti">Tu. Bet kada gali perskaityti, pataisyti ar ištrinti</td></tr>
+        <tr><th scope="row">Ką asistentas apie tave prisimena</th><td data-l="Kur tai yra">Viename paprastame faile tavo studijoje ir privačioje „GitHub“ saugykloje</td><td data-l="Kas gali perskaityti">Tu, žmonės, kuriems suteiki prieigą prie tos saugyklos, ir tavo DI paslauga, kuri tai gauna su kiekvienu pokalbiu. Bet kada gali pataisyti ar ištrinti, tačiau ankstesnėse „GitHub“ versijose ištrinta eilutė lieka</td></tr>
       </tbody>
     </table>
     <h2 id="p2">Ką mato mūsų serveris</h2>
-    <p>Telefonas studiją pasiekia per mūsų tarpinį serverį, todėl namų tinkle nieko atverti nereikia. Serveris žino, kuriai studijai skirtas ryšys, ir perduoda jį toliau užšifruotą. Tam jis saugo kiekvienos studijos kompiuterių sąrašą, bet neregistruoja, kas kam skambino.</p>
+    <p>Telefonas studiją pasiekia per mūsų tarpinį serverį, todėl namų tinkle nieko atverti nereikia. Serveris žino, kuriai studijai skirtas ryšys, ir perduoda jį toliau užšifruotą. Tam jis turi kiekvienos studijos kompiuterių sąrašą, bet neregistruoja, kas kam skambino.</p>
     <h2 id="p3">Ar jis veikia visiškai be interneto?</h2>
     <p>Ne. Kalbos atpažinimas, balsas, failai ir programėlės yra studijos kompiuteryje, tačiau mąsto DI paslauga, kurios paskyrą prijungi. Jei tekstas negali palikti tavo kompiuterio, neduok jo jokiam asistentui, kuris naudojasi tokia paslauga, taip pat ir šiam.</p>
     <h2 id="p4">Penki būdai dalytis mažiau</h2>
@@ -92,7 +92,7 @@
       <li>Raktus įklijuok pradžios ekrane, o ne pokalbyje.</li>
     </ul>
     <h2 id="p5">Jei nuspręsi nebesinaudoti</h2>
-    <p>Studija yra saugykla tavo „GitHub“ paskyroje. Bet kada gali ją perkelti į kitą kompiuterį arba sustabdyti, o viskas, ką sukūrei, lieka tau. Jei nori pradėti, skaityk, <a href="../di-asistentas-telegram/">kaip susikurti asistentą „Telegram“ programėlėje</a>.</p>
+    <p>Studija yra saugykla tavo „GitHub“ paskyroje. Bet kada gali ją perkelti į kitą kompiuterį arba sustabdyti, o viskas, ką sukūrei, lieka tau. Dideli failai, pavyzdžiui, vaizdo įrašai, ir skambučių užrašai yra tik tavo kompiuteryje, todėl jei studiją šalinsi, pirma juos nusikopijuok. Jei nori pradėti, skaityk, <a href="../di-asistentas-telegram/">kaip susikurti asistentą „Telegram“ programėlėje</a>.</p>
   </article>
 </section>
 

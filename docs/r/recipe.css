@@ -16,6 +16,7 @@
 .part .msg { margin-top: 10px; width: fit-content; max-width: 100%; }
 .part li { position: relative; padding-left: 24px; }
 .part li + li { margin-top: 6px; }
+.part li small { display: block; font-size: 15px; }
 .part li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 9px; border-radius: 2px; background: #417ca7; }
 .send { margin-top: 28px; }
 .then { margin-top: 16px; }
