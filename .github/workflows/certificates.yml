@@ -1,0 +1,41 @@
+# The public list from which each studio sees whether somebody else has a certificate for its address (scripts/certificates.py):
+# four times an hour, on the branch "certificates", always as one commit. Studios read it from there (studio/certwatch.py).
+#
+# CERTSPOTTER_KEY is the key of our free account at sslmate.com (Certificate Search API). A run that fails sends its owner a mail:
+# the list did not answer, or there is a certificate that no studio asked for.
+name: certificates
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: certificates
+  cancel-in-progress: false
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # (the branch "certificates")
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The list as it is now
+        run: git fetch -q --depth 1 origin certificates && git show FETCH_HEAD:list.json >list.json || echo "The first one"
+      - name: What is new
+        id: new
+        env:
+          CERTSPOTTER_KEY: ${{ secrets.CERTSPOTTER_KEY }}
+        run: python3 scripts/certificates.py list.json
+      - name: Where studios read it
+        if: always() && hashFiles('list.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tree="$(printf '100644 blob %s\tlist.json\n' "$(git hash-object -w list.json)" | git mktree)"
+          git push -q --force origin "$(git commit-tree "$tree" -m "The certificates of all studios")":refs/heads/certificates
