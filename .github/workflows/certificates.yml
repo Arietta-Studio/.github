@@ -1,27 +1,30 @@
 # The public list from which each studio sees whether somebody else has a certificate for its address (scripts/certificates.py):
-# on the branch "certificates", always as one commit. Studios read it from there (studio/certwatch.py). GitHub starts a scheduled run
-# when it has time for it, often hours late: the file says up to when it is whole, and studios say how old it is.
+# on the branch "certificates", always as one commit. Studios read it from there (studio/certwatch.py). The file says up to when it is
+# whole, and studios say how old it is.
 #
-# CERTSPOTTER_KEY is the key of our free account at sslmate.com (Certificate Search API). A run that fails sends its owner a mail:
-# the list did not answer, or there is a certificate that no studio asked for.
+# GitHub starts a scheduled run when it has time for it: hours late, or never. So each run asks for the next one itself (job "again"),
+# and the schedule is there for when that chain has broken off. To stop it, cancel the run that waits.
+#
+# CERTSPOTTER_KEY is the key of our free account at sslmate.com (Certificate Search API). It answers ten questions an hour: four runs of
+# the chain and one of the schedule ask no more. A run fails when the list did not answer for hours, or when there is a certificate that
+# no studio asked for. GitHub sends nobody a mail about a run that a run started, so then the job "tell" opens an issue for its owner.
 name: certificates
 
 on:
   schedule:
-    - cron: "4,19,34,49 * * * *"
+    - cron: "19 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: certificates
-  cancel-in-progress: false
-
 jobs:
   list:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: certificates
+      cancel-in-progress: false
     permissions:
       contents: write # (the branch "certificates")
     steps:
@@ -46,3 +49,49 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           tree="$(printf '100644 blob %s\tlist.json\n' "$(git hash-object -w list.json)" | git mktree)"
           git push -q --force origin "$(git commit-tree "$tree" -m "The certificates of all studios")":refs/heads/certificates
+
+  tell:
+    needs: list
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: One issue, while none is open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUES: repos/${{ github.repository }}/issues
+          TITLE: The list of certificates needs a look
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open="$(gh api "$ISSUES?state=open&per_page=100" --jq '[.[] | select(.title == env.TITLE)] | length')"
+          if [ "$open" != 0 ]; then echo "It is open already"; exit 0; fi
+          gh api -X POST "$ISSUES" -f title="$TITLE" -f body="What happened: $RUN" -f "assignees[]=Gincioks" --jq .html_url
+
+  # It waits a quarter of an hour in the environment "later" (Settings → Environments: its wait timer, 15 minutes) and no computer runs
+  # meanwhile. Only the newest run goes on, so there is one chain, however many were started by hand or by the schedule.
+  again:
+    needs: list
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: later
+      deployment: false
+    permissions:
+      actions: write # (to start this workflow)
+    steps:
+      - name: The next one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: repos/${{ github.repository }}/actions
+        run: |
+          newest="$(gh api "$RUNS/workflows/certificates.yml/runs?per_page=1" --jq '.workflow_runs[0].id')"
+          if [ "$newest" != "$GITHUB_RUN_ID" ]; then echo "A newer run goes on"; exit 0; fi
+          began="$(date -d "$(gh api "$RUNS/runs/$GITHUB_RUN_ID" --jq .run_started_at)" +%s)"
+          if [ $(($(date +%s) - began)) -lt 600 ]; then
+            echo '::error::It did not wait: the environment "later" has no wait timer. No next run, or one would chase the other.'
+            exit 1
+          fi
+          gh api -X POST "$RUNS/workflows/certificates.yml/dispatches" -f ref="$GITHUB_REF_NAME"

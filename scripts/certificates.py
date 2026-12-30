@@ -8,13 +8,14 @@ script asks it for ours and writes what it says into one file, which every studi
 
     scripts/certificates.py <list.json>      brings the file up to date (CERTSPOTTER_KEY: the key of our account there)
 
-.github/workflows/certificates.yml runs it and puts the file on the branch "certificates". GitHub starts it when it has time for it, often
-hours after it should: "at" in the file is the time up to which it is whole, and studios say how old it is. It runs here and not on our own server, because the false page this is about would come from somebody who has taken that server.
+.github/workflows/certificates.yml runs it and puts the file on the branch "certificates". Each run asks for
+the next one: "at" in the file is the time up to which it is whole, and studios say how old it is. It runs here and
+not on our own server: what is checked should not do the checking.
 
 In the file: serial number, maker, and times. An address is there only as a hash, so that the file is no list of all studios;
 what is in it is public already, and nothing in it says whose studio it is.
 
-It ends with 1, so that GitHub writes to us, when a new certificate is for every studio at once or from a maker that studios never
+It ends with 1, so that we hear of it, when a new certificate is for every studio at once or from a maker that studios never
 ask, and when SSLMate has not answered for hours.
 """
 
