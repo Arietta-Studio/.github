@@ -1,0 +1,37 @@
+# Looks from outside, four times an hour, whether the website, the server, the bot and the installer answer. The bot tells us
+# what goes wrong on the server, but not that the server itself is gone: then this run fails, and GitHub sends its owner a mail.
+#
+# Run by hand with "alarm" on, it fails on purpose, to see that the mail comes. GitHub turns a schedule off after 60 days without
+# a change in this repository, and says so by mail.
+name: watch
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      alarm:
+        description: "Fail on purpose, to try the mail"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  answers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The website, the server, the bot and the installer
+        run: scripts/watch.sh
+      - name: A try of the alarm
+        if: inputs.alarm
+        run: |
+          echo "::error::Only a try: everything answers."
+          exit 1
