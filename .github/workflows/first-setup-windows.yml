@@ -1,4 +1,4 @@
-# 30 December: the live line with studio 0.16.0
+# 30 December, 12:30: the live line with studio 0.17.0, the first signed release
 # (29 December, after the server's last update) The first setup on a clean Windows computer, as a new person does it: WSL, Docker Desktop, then the live line in Ubuntu.
 name: first-setup-windows
 on:
@@ -76,6 +76,9 @@ jobs:
       - name: Afterwards
         if: ${{ !cancelled() }}
         run: wsl -d $env:DISTRO -- bash -lc 'cd; sh first/after.sh'; exit 0
+      - name: Is it the signed release
+        if: ${{ !cancelled() }}
+        run: wsl -d $env:DISTRO -- bash -lc 'cd; sh first/signed.sh'; exit $LASTEXITCODE
       - name: Every window closed - is Ubuntu, and with it the updater, still awake?
         if: ${{ !cancelled() }}
         run: Start-Sleep 100; wsl -l -v; & $env:CLI ps; schtasks /run /tn 'Arietta Studio updates'; Start-Sleep 10; wsl -d $env:DISTRO -- bash -lc 'uptime; ls -la ~/.arietta/update.log; cat ~/.arietta/update.log'; schtasks /query /tn 'Arietta Studio updates' /v /fo list | Select-String 'Last'; exit 0

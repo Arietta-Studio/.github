@@ -1,4 +1,4 @@
-# 30 December: the live line with studio 0.16.0
+# 30 December, 12:30: the live line with studio 0.17.0, the first signed release
 # (29 December, after the server's last update) The first setup on a clean Linux computer, as a new person does it: Docker from its own page, then the live line.
 name: first-setup-linux
 on:
@@ -47,6 +47,9 @@ jobs:
       - name: Afterwards
         if: ${{ !cancelled() }}
         run: ssh anna 'sh first/after.sh'
+      - name: Is it the signed release, and is a changed program put right
+        if: ${{ !cancelled() }}
+        run: ssh anna 'sh first/signed.sh change'
       - name: Docker starts again, as after a restart of the computer
         if: ${{ !cancelled() }}
         run: sudo systemctl restart docker; sleep 25; ssh anna '.arietta/bin/arietta status'
