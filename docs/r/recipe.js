@@ -9,7 +9,7 @@
   const WORDS = {
     en: {
       other: "Lietuviškai", home: "../", title: "A recipe for your assistant", unnamed: "A recipe for your assistant", when: "When", what: "What the assistant does", sample: "What you get",
-      asks: "It asks you first", needs: "It needs", services: { mail: "your mail", calendar: "your calendar", payments: "your payments", code: "your code" }, how: { message: "a message", voice: "a voice note", call: "a call" },
+      asks: "It asks you first", blank: "If you leave it empty:", needs: "It needs", services: { mail: "your mail", calendar: "your calendar", payments: "your payments", code: "your code" }, how: { message: "a message", voice: "a voice note", call: "a call" },
       day: "Every day", weekday: "Monday to Friday", month: (n) => (n === 31 ? "Every month, on its last day" : `Every month, on day ${n}`), days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], at: "at", as: "as",
       send: "Send it to my assistant", copy: "Copy the link", copied: "Copied", then: "Choose your assistant's chat in Telegram. It shows you this recipe, with a button to add it. You can change the days and the time.",
       safe: "This recipe came inside the link and was opened on your screen. We do not see it, and nothing is kept on a server. It was written by whoever sent it: read it first, as you would any advice.",
@@ -18,7 +18,7 @@
     },
     lt: {
       other: "English", home: "../lt/", title: "Receptas tavo asistentui", unnamed: "Receptas tavo asistentui", when: "Kada", what: "Ką asistentas daro", sample: "Ką gauni",
-      asks: "Pirmiausia tavęs paklaus", needs: "Reikia prijungti", services: { mail: "paštą", calendar: "kalendorių", payments: "mokėjimus", code: "kodą" }, how: { message: "žinutė", voice: "balso žinutė", call: "skambutis" },
+      asks: "Pirmiausia tavęs paklaus", blank: "Jei paliksi tuščią:", needs: "Reikia prijungti", services: { mail: "paštą", calendar: "kalendorių", payments: "mokėjimus", code: "kodą" }, how: { message: "žinutė", voice: "balso žinutė", call: "skambutis" },
       day: "Kasdien", weekday: "Pirmadieniais–penktadieniais", month: (n) => (n === 31 ? "Kas mėnesį, paskutinę dieną" : `Kas mėnesį, ${n} dieną`), days: ["Pr", "An", "Tr", "Kt", "Pn", "Št", "Sk"], at: "", as: "",
       send: "Siųsti mano asistentui", copy: "Kopijuoti nuorodą", copied: "Nukopijuota", then: "Telegrame pasirink pokalbį su savo asistentu. Jis parodys šį receptą ir mygtuką jam pridėti. Dienas ir laiką galėsi pakeisti.",
       safe: "Šis receptas atkeliavo pačioje nuorodoje ir atsidarė tavo ekrane. Mes jo nematome, serveryje nieko nelieka. Jį parašė tas, kas atsiuntė, todėl pirma perskaityk, kaip bet kurį patarimą.",
@@ -52,7 +52,7 @@
     const whole = {
       name: text(it.name, 40), about: text(it.about, 120), words: text(it.words, 1200), sample: text(it.sample, 400), icon: text(it.icon, 20),
       does: list(it.does, 4).map((one) => text(one, 120)).filter(Boolean), needs: list(it.needs, 4).filter((one) => Object.hasOwn(WORDS.en.services, one)),
-      asks: list(it.asks, 4).map((one) => long(one, ASK)).map((one) => ({ id: text(one.id, 20), label: text(one.label, 120) })).filter((one) => one.label),
+      asks: list(it.asks, 4).map((one) => long(one, ASK)).map((one) => ({ id: text(one.id, 20), label: text(one.label, 120), otherwise: one.required ? "" : text(one.otherwise, 300) })).filter((one) => one.label),
       every: every.split(","), day: Math.min(31, Math.max(1, Number(it.day) || 1)), at: /^\d\d:\d\d$/.test(it.at) ? it.at : "", how: Object.hasOwn(WORDS.en.how, it.how) ? it.how : "message",
     };
     if (!whole.name || !whole.words || !whole.every.every((one) => ["day", "weekday", "month", ...DAYS].includes(one))) throw new Error("not whole");
@@ -134,7 +134,7 @@
       el("p", { class: "when" }, icon(it.icon), el("span", {}, el("b", { text: when(it, say) }), el("small", { text: `${say.as} ${say.how[it.how]}`.trim() }))),
       part(say.what, told(it.words)),
       it.sample ? part(say.sample, el("p", { class: "msg", text: it.sample })) : null,
-      it.asks.length ? part(say.asks, el("ul", {}, ...it.asks.map((one) => el("li", { text: one.label })))) : null,
+      it.asks.length ? part(say.asks, el("ul", {}, ...it.asks.map((one) => el("li", {}, one.label, one.otherwise ? el("small", { text: `${say.blank} ${one.otherwise}` }) : null)))) : null,
       it.needs.length ? part(say.needs, el("p", { text: it.needs.map((one) => say.services[one]).join(", ") })) : null), send, el("p", { class: "safe", text: say.safe }), studio);
   }
   $("lang").addEventListener("click", () => { language = language === "lt" ? "en" : "lt"; draw(); });

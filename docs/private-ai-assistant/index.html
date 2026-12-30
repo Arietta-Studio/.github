@@ -70,17 +70,18 @@
     <table>
       <thead><tr><th scope="col">What</th><th scope="col">Where it is</th><th scope="col">Who can read it</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Your voice on a call</th><td data-l="Where it is">Encrypted from your phone to your studio’s computer, and turned into text there</td><td data-l="Who can read it">Nobody on the way, our relay included</td></tr>
+        <tr><th scope="row">Your voice on a call</th><td data-l="Where it is">Encrypted from your phone to your studio’s computer, and turned into text there</td><td data-l="Who can read it">Nobody on the way. Our relay passes it on and has no key to it. If you record a call, the recording goes to your own Telegram chat</td></tr>
         <tr><th scope="row">What you say and write, and pictures you show</th><td data-l="Where it is">Sent as text and pictures to the AI service you signed in with</td><td data-l="Who can read it">That service, under the terms of your own account</td></tr>
         <tr><th scope="row">Your Telegram messages</th><td data-l="Where it is">Go through Telegram to your own bot, which runs on your studio’s computer</td><td data-l="Who can read it">You and, as with every bot, Telegram</td></tr>
-        <tr><th scope="row">Files and finished work</th><td data-l="Where it is">On your studio’s computer and in a private repository in your GitHub account</td><td data-l="Who can read it">You, and people you let in</td></tr>
-        <tr><th scope="row">Passwords and keys</th><td data-l="Where it is">In an encrypted vault</td><td data-l="Who can read it">You, with your master password. Your assistant uses them without seeing them</td></tr>
+        <tr><th scope="row">Files and finished work</th><td data-l="Where it is">On your studio’s computer and in a private repository in your GitHub account. Large files are only on the computer</td><td data-l="Who can read it">You, people you let in and, as with every repository, GitHub. Your AI service gets what your assistant reads in them</td></tr>
+        <tr><th scope="row">Passwords and keys</th><td data-l="Where it is">In an encrypted vault</td><td data-l="Who can read it">You, with your master password, and your studio’s computers, which need them to sign in for you. Your assistant is told never to look at them</td></tr>
         <tr><th scope="row">Data in your small apps</th><td data-l="Where it is">In a database on your studio’s computer, with an encrypted copy in the vault</td><td data-l="Who can read it">You, and people you share an app with</td></tr>
-        <tr><th scope="row">What it remembers about you</th><td data-l="Where it is">In one plain file in your studio</td><td data-l="Who can read it">You. Read it, change it or delete it at any time</td></tr>
+        <tr><th scope="row">What it remembers about you</th><td data-l="Where it is">In one plain file in your studio and in your private GitHub repository</td><td data-l="Who can read it">You, people you let into that repository, and your AI service, which gets it with every conversation. You can change or delete it at any time, but older versions on GitHub keep a line you deleted</td></tr>
       </tbody>
     </table>
     <h2 id="p2">What our relay sees</h2>
     <p>Your phone reaches your studio through our relay, so you don’t have to open anything in your home network. The relay knows which studio a connection is for and passes it on, still encrypted. It keeps the list of each studio’s computers, which it needs for that, and no log of who called whom.</p>
+    <p>It has no key to what it passes on. But somebody who took that server over completely could show you a false page at your studio’s address, or get into its private network. So we protect it as if it had the key.</p>
     <h2 id="p3">Is it completely offline?</h2>
     <p>No. Hearing, speaking, your files and your apps are on your studio’s computer, but the thinking is done by the AI service whose account you connect. If a text must never leave your computer, don’t give it to an assistant that uses one, this one included.</p>
     <h2 id="p4">Five ways to share less</h2>
@@ -92,7 +93,7 @@
       <li>Paste keys on your home screen, never into the chat.</li>
     </ul>
     <h2 id="p5">If you want to leave</h2>
-    <p>Your studio is a repository in your own GitHub account. You can move it to another computer, or stop, and what you made is still yours. If you want to start, here is <a href="../ai-assistant-telegram/">how to set it up in Telegram</a>.</p>
+    <p>Your studio is a repository in your own GitHub account. You can move it to another computer, or stop, and what you made is still yours. Large files, such as videos, and the words of your calls are only on your computer, so copy them before you remove the studio. If you want to start, here is <a href="../ai-assistant-telegram/">how to set it up in Telegram</a>.</p>
   </article>
 </section>
 
