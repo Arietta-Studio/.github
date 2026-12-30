@@ -54,7 +54,7 @@
       on = button;
       button.classList.add("on");
       button.setAttribute("aria-pressed", "true");
-      voice.src = file(`voices/${button.dataset.voice}.mp3`);
+      voice.src = file(`voices/${button.dataset.voice}.mp3?2`);  // (one more when a sound changes: a browser may still have the old one)
       voice.play().catch(() => { if (on === button) quiet(); });
     });
   }
